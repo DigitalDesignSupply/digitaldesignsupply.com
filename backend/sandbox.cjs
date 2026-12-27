@@ -24,8 +24,8 @@ async function verifyStripe(){
   const a=await get('account');
   if(a.id!=='acct_1UnC0ACHLflCsYNH'){console.error('Stripe startup audit: wrong account');return}
   console.log('Stripe startup audit: live secret key authenticated to expected account; charges enabled='+String(a.charges_enabled===true));
-  const p=await get('prices/price_1UnDUYCHLflCsYNHTCEGq6YU');
-  console.log('Stripe startup audit: live Art Deco Wallpaper price verified='+String(p.active===true&&p.livemode===true&&p.type==='one_time'&&p.unit_amount===1800&&p.currency==='usd'));
+  // Active product prices and private delivery files are verified by production.cjs.
+  // Do not check a retired wallpaper price independently of the checkout catalog.
  }catch(e){console.error('Stripe startup audit: verification failed ('+(/^(HTTP [0-9]{3})$/.test(e.message)?e.message:'network or response error')+')')}
 }
 verifyStripe();

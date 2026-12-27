@@ -2125,6 +2125,7 @@ assert.equal(total(itemsFor([CANE_LISTING.id])),299);
 assert(testHomeHtml.includes(CANE_LISTING.name));
 assert.equal(checkoutForm(browser,itemsFor([CANE_LISTING.id])).get('line_items[0][price]'),PRODUCTS[CANE_LISTING.id].price);
 const sample=PRODUCTS.sample;assert(paid({...s,amount_total:0,metadata:{...s.metadata,items:'sample'},payment_status:'no_payment_required',payment_intent:null},{has_more:false,data:[{price:{id:sample.price},quantity:1,amount_total:0}]},browser));
+const audited=activeAuditItems();assert(audited.length>0);assert(audited.every(p=>validCart({ids:[p.id],requestId:crypto.randomUUID()})));assert(!audited.some(p=>['marble','deco-wallpaper','london','frame','crest'].includes(p.id)));assert(audited.some(p=>p.id==='carved-scroll-pilaster-capital'));assert(audited.some(p=>p.id==='metal-bundle'));for(const f of PRODUCTS['metal-bundle'].files)assert(uniqueFiles(audited).some(x=>x.file===f.file));assert(itemsFor(['marble','deco-wallpaper']));
 assert(!validCart({ids:['invalid'],requestId:crypto.randomUUID()}));assert(!validCart({ids:['frame'],requestId:crypto.randomUUID()}));assert(!validCart({ids:['crest'],requestId:crypto.randomUUID()}));assert(itemsFor(['frame','crest']));assert(!validCart({ids:['floral','floral'],requestId:crypto.randomUUID()}));assert(!validCart({ids:['floral'],requestId:crypto.randomUUID()}));assert(!validCart({ids:['wallpaper-bundle'],requestId:crypto.randomUUID()}));assert(!validCart({ids:['textures'],requestId:crypto.randomUUID()}));assert(!validCart({ids:['marble'],requestId:crypto.randomUUID()}));assert(itemsFor(['marble']));assert(!validCart({ids:['deco-wallpaper','metal-bundle'],requestId:crypto.randomUUID()}));assert(!validCart({ids:['deco-wallpaper'],requestId:crypto.randomUUID()}));assert(!validCart({ids:['deco-bundle'],requestId:crypto.randomUUID()}));assert(!validCart({ids:['lamps'],requestId:crypto.randomUUID()}));for(const retired of ['deco','georgian','ornament','victorian']){assert(!validCart({ids:[retired],requestId:crypto.randomUUID()}));assert(itemsFor([retired]));}assert(!validCart({ids:['victorian-bundle'],requestId:crypto.randomUUID()}));assert(itemsFor(['lamps','victorian-bundle']));assert(validCart({ids:['metal-bundle'],requestId:crypto.randomUUID()}));assert(itemsFor(['deco-wallpaper','deco-bundle']));
 const browserListings=JSON.parse(testHomeHtml.split('const SEED=')[1].split('; const live=')[0]);
 for(const id of ['london','victorian-bundle']){assert(!browserListings.some(p=>p.id===id));assert(!validCart({ids:[id],requestId:crypto.randomUUID()}));assert(itemsFor([id]));}
@@ -2264,7 +2265,24 @@ async function auditChair(token,listing=CHAIR_LISTING,preview=CHAIR_PREVIEW){
  }
  console.log(listing.name+' ZIP formats verified',Array.from(formats).filter(x=>/^[.][a-z0-9]{1,8}$/.test(x)).sort().join(','));
 }
-async function auditDelivery(){try{const items=Object.values(PRODUCTS).filter(p=>!['london','floral','wallpaper-bundle','textures','deco-wallpaper','deco-bundle','lamps','victorian-bundle','deco','georgian','ornament','victorian'].includes(p.id));await preflight(items);console.log('Stagefold catalog startup audit: '+items.length+' live prices and '+uniqueFiles(items).length+' private file metadata records verified (retired collections and affected bundles excluded)');
+// The startup audit must use the same eligibility rule as new checkout.
+// Retired standalone listings stay available for verification of historical orders;
+// bundle dependencies are included through each eligible bundle's private files.
+function activeAuditItems(){return Object.values(PRODUCTS).filter(p=>validCart({ids:[p.id],requestId:crypto.randomUUID()}))}
+async function auditActiveStorage(files){
+ const token=await dropboxToken();
+ for(let i=0;i<files.length;i+=4){
+  await Promise.all(files.slice(i,i+4).map(async f=>{
+   try{await checkFile(f,token)}catch(e){
+    const ids=activeAuditItems().filter(p=>p.files.some(x=>x.file===f.file)).map(p=>p.id);
+    console.error('Digital Design Supply active catalog metadata failure for '+ids.join(', ')+': '+(/^(Dropbox metadata failed HTTP [0-9]{3}|Delivery file mismatch)$/.test(e.message)?e.message:'network or response error'));
+    throw e;
+   }
+  }));
+ }
+ return token;
+}
+async function auditDelivery(){try{const items=activeAuditItems();await preflight(items,stripe,auditActiveStorage);console.log('Stagefold catalog startup audit: '+items.length+' live prices and '+uniqueFiles(items).length+' private file metadata records verified (checkout-eligible catalog including bundle dependencies)');
 const token=await dropboxToken();await Promise.all(Object.values(CENTRAL_PREVIEWS).map(f=>checkFile(f,token)));console.log('Centralized catalog preview metadata verified: '+Object.keys(CENTRAL_PREVIEWS).length+' images');auditChair(token).catch(()=>console.error('Chair ZIP directory or preview check failed'));auditChair(token,BENTWOOD_LISTING,BENTWOOD_PREVIEW).catch(()=>console.error('Bentwood chair ZIP directory or preview check failed'));await Promise.all([BENTWOOD_REAR_PREVIEW,BENTWOOD_CAD_PREVIEW].map(f=>checkFile(f,token)));console.log('Bentwood chair secondary preview metadata verified');
 await Promise.all([auditChair(token,SOFA_LISTING,SOFA_PREVIEW),checkFile(SOFA_CAD_PREVIEW,token),checkFile(SOFA_VIEWS_PREVIEW,token)]);
 console.log('Cognac sofa previews and download verified');
