@@ -1820,7 +1820,7 @@ function storefront(collection='',productId=null){
 #product-suggestions [role=option]:hover,#product-suggestions [aria-selected=true]{background:var(--ink);color:var(--white)}
 @media(max-width:760px){.collection-page .search-wrap{flex:1 1 100%;max-width:none}#product-suggestions{width:100%}}
 </style></head>`);
- if(!collection)raw=promo.decorate(raw);
+ if(!collection)raw=promo.decorate(raw).replace('Shop curated bundles</a>','Shop curated bundles</a><a class="btn custom-link" href="/custom-request">Request a custom item</a>').replace('</head>','<style>.hero .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hero .actions .custom-link{grid-column:1/-1;background:#d8ed79;color:#17211e;text-align:center;justify-content:center}.hero .actions .custom-link:hover{background:#c5e257}@media(max-width:640px){.hero .actions{grid-template-columns:1fr}}</style></head>');
  // The catalog layout is identical for every product in this collection during tests.
  if(testLayouts)testLayouts.set(layoutKey,raw);
  }
@@ -1892,6 +1892,7 @@ if(['GET','HEAD'].includes(req.method)&&[...Object.keys(SOFA_ART),'/preview/amis
 if(req.method==='POST'&&u.pathname==='/api/analytics')return receiveAnalytics(req,res);
 if(req.method==='GET'&&u.pathname==='/analytics-page.js'){res.writeHead(200,{...headers,'Content-Type':'application/javascript; charset=utf-8'});return res.end(analyticsScript())}
 if(req.method==='GET'&&u.pathname==='/healthz')return json(res,200,{status:'ok',mode:'production',configurationPresent:isConfigured(),checkoutEnabled:isEnabled(),analyticsAttributionVersion:2});
+if(['/custom-request','/custom-request.js'].includes(u.pathname))return await require('./custom.cjs')(req,res,u.pathname,{page,json,headers,surveyHost,upstream});
 if(req.method==='GET'&&u.pathname==='/feedback')return survey(req,res);
 if(req.method==='POST'&&u.pathname==='/feedback')return await submitSurvey(req,res);
 if(req.method==='GET'&&u.pathname==='/feedback/thanks')return page(res,200,'<h1>Thanks for your feedback.</h1><p>Your suggestions help us decide what to add and improve.</p><a class="btn" href="/#shop">Continue browsing</a>','Visitor feedback');
