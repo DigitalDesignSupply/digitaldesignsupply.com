@@ -11,6 +11,8 @@ const escapeHTML = value => String(value).replace(/[&<>"']/g, c =>
 function createSharing(listings, domain, collectionFor, summaryFor) {
   const byId = new Map();
   const art = new Map();
+  const brand = '/social/dds-store.jpg';
+  art.set(brand, fs.readFileSync(path.join(__dirname, '..', brand)));
   const links = [];
   for (const p of listings) {
     if (!p.active || !/^[a-z0-9-]+$/.test(p.id)) continue;
@@ -23,6 +25,7 @@ function createSharing(listings, domain, collectionFor, summaryFor) {
       art.set(asset, fs.readFileSync(file));
       image = asset;
     }
+    if (!image) image = brand;
     links.push([p.id, {url, image}]);
     const title = escapeHTML(p.name + ' | Digital Design Supply');
     const summary = summaryFor(p).replace(/\s+/g,' ').trim();
@@ -40,12 +43,12 @@ function createSharing(listings, domain, collectionFor, summaryFor) {
       '<meta name="twitter:description" content="' + description + '">'
     ];
     if (image) {
-      const alt = escapeHTML(p.name + ' digital download preview');
+      const alt = image === brand ? 'Digital Design Supply — From first concept to final drawing.' : escapeHTML(p.name + ' digital download preview');
       tags.push('<meta property="og:image" content="' + domain + image + '">',
         '<meta property="og:image:alt" content="' + alt + '">',
         '<meta name="twitter:image" content="' + domain + image + '">',
         '<meta name="twitter:image:alt" content="' + alt + '">');
-      if (art.has(asset)) tags.push('<meta property="og:image:type" content="image/jpeg">',
+      if (art.has(image)) tags.push('<meta property="og:image:type" content="image/jpeg">',
         '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">');
     }
     byId.set(p.id, tags.join('\n'));

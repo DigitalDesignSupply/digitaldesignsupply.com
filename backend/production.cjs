@@ -1819,6 +1819,11 @@ function seoTitle(p){return p.name+(p.category==='Furniture'||shopCollection(p)=
 function seoDescription(p){const base=productSpecs(p,true).replace(/\s+/g,' ').trim();const suffix=p.category==='Furniture'?' Digital 3D furniture asset. See included model, image and drafting formats.':' Digital design download for scenic and visual design.'; const all=base+suffix;return all.length<=165?all:all.slice(0,162).replace(/\s+\S*$/,'')+'…'}
 function seoHead(title,desc,canonical,image='',extra=''){
  const e=seoEscape;
+ const brand='/social/dds-store.jpg';
+ if(!image || /\.svg(?:\?|$)/.test(image)) image=brand;
+ const alt=image===brand?'Digital Design Supply — From first concept to final drawing.':title;
+ extra+='<meta property="og:image:alt" content="'+e(alt)+'"><meta name="twitter:image:alt" content="'+e(alt)+'">';
+ if(image===brand)extra+='<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">';
  return '<title>'+e(title)+'</title><meta name="description" content="'+e(desc)+'"><link rel="canonical" href="'+e(canonical)+'"><meta property="og:type" content="website"><meta property="og:site_name" content="Digital Design Supply"><meta property="og:title" content="'+e(title)+'"><meta property="og:description" content="'+e(desc)+'"><meta property="og:url" content="'+e(canonical)+'"><meta name="twitter:card" content="'+(image?'summary_large_image':'summary')+'">'+(image?'<meta property="og:image" content="'+e(storeDomain+image)+'"><meta name="twitter:image" content="'+e(storeDomain+image)+'">':'')+extra;
 }
 const seoCollections=['chairs','sofas','tables','bookcases','decorative-details'].map(slug=>({
@@ -1942,7 +1947,7 @@ function storefront(collection='',productId=null){
   const title=collection==='decorative-details'?'Decorative Details & Architectural Ornaments | Digital Design Supply':collection==='bookcases'?'3D Bookcase Models for SketchUp & Blender | Digital Design Supply':collection==='tables'?'3D Table Models for SketchUp & Blender | Digital Design Supply':collection==='chairs'?'3D Chair Models for SketchUp & Blender | Digital Design Supply':collection==='sofas'?'3D Sofa Models for SketchUp & Blender | Digital Design Supply':'3D Models, CAD & Set Design Assets | Digital Design Supply';
   const description=collection==='decorative-details'?'Shop decorative architectural details, pilaster capitals, cartouches, millwork and ornaments, with coordinated 3D models, CAD and image assets where included.':collection==='bookcases'?'Explore bookcase and bookshelf models for SketchUp and Blender with matching scaled CAD drawings and transparent PNG views.':collection==='tables'?'Shop dining and outdoor table models for SketchUp and Blender with scaled CAD drawings and transparent PNG views.':collection==='chairs'?'Shop digital dining, office, living room and outdoor chair models, with matching CAD and PNG views where included.':collection==='sofas'?'Shop digital sofa and sectional 3D furniture models for rendering, concept development and drafting.':'Shop coordinated 3D furniture models, scenic and set design assets, CAD drawings, textures and transparent images for theatre, film and landscape visualization.';
   const extra=productId?'<meta name="robots" content="noindex, follow">':seoJson({'@context':'https://schema.org','@type':'WebSite',name:'Digital Design Supply',url:storeDomain+'/'});
-  decorated=decorated.replace(/<title>[^<]*<\/title><meta name="description" content="[^"]*">/,()=>'<title>'+seoEscape(title)+'</title><meta name="description" content="'+seoEscape(description)+'"><link rel="canonical" href="'+canonical+'">'+extra);
+  decorated=decorated.replace(/<title>[^<]*<\/title><meta name="description" content="[^"]*">/,()=>!productId?seoHead(title,description,canonical,'',extra):'<title>'+seoEscape(title)+'</title><meta name="description" content="'+seoEscape(description)+'"><link rel="canonical" href="'+canonical+'">'+extra);
  }
  return decorated;
 }
@@ -2239,6 +2244,10 @@ assert.equal(checkoutForm(browser,itemsFor([NEWEL.id])).get('line_items[0][price
 assert(productSpecs(NEWEL).includes('202088458'));
 assert.equal(decorativeDetailType(NEWEL),'Newel Posts');
 for(const key of ['reference','views','cad'])assert(localCards.has('/preview/ball-top-newel-post-'+key+'.jpg'));
+for(const html of [testHomeHtml,testChairsHtml,testSofasHtml,testTablesHtml]){
+ assert(html.includes('<meta property="og:image" content="'+storeDomain+'/social/dds-store.jpg">'));
+ assert(html.includes('<meta name="twitter:card" content="summary_large_image">'));
+}
 const resolveCard=require('node:vm').runInNewContext(testHomeHtml.match(/const image=p=>.*?(?=;const safeJSON)/)[0]+';image');
 for(const p of [DOUBLE_SCROLL,OVAL_SCROLL,SCROLL_CAPITAL,CORINTHIAN_LEAF,NEWEL,OAK_NEWEL,FLAT_NEWEL,BARLEY_NEWEL])assert.equal(resolveCard({id:p.id}),p.image);
 assert.equal(total(itemsFor([DOUBLE_SCROLL.id])),349);
