@@ -594,7 +594,7 @@ async function verify(id,browser,call=stripe,recovered=false){return (await veri
 function recoveryLink(s){return origin+'/recover#'+signRecovery(s.id,s.created+maxAge)}
 function event(name,fields={}){if(process.argv.includes('--self-test'))return;console.log('SF_EVENT '+JSON.stringify({event:name,...fields}))}
 const orderRef=id=>hash(id).slice(0,24);
-function orderPage(order){const {items,s}=order,id=s.id;return '<div class="eyebrow">Order confirmed · secure delivery</div><h1>Thank you for your order.</h1><p>Your digital assets are ready to download.</p><p class="muted">Order total: $'+(total(items)/100).toFixed(2)+' USD · Access expires '+new Date((s.created+maxAge)*1000).toISOString().slice(0,10)+' UTC</p><h2>Your files</h2><ul class="files">'+uniqueFiles(items).map((f,i)=>'<li><span>'+safeHtml(customerFilename(f))+'<small>'+(f.size/1e6).toFixed(2)+' MB</small></span><a class="btn" href="/download?session_id='+encodeURIComponent(id)+'&amp;file='+i+'">Download file</a></li>').join('')+'</ul><div class="recovery"><h2>Access on another device</h2><p>Save this private link to reopen your order on any browser until it expires. Anyone with this link can access your order; do not share it publicly.</p><a href="'+safeHtml(recoveryLink(s))+'">Open or copy your private order link</a></div><p><a href="/">Continue shopping</a></p>'}
+function orderPage(order,purchase=false){const {items,s}=order,id=s.id;return '<span hidden id="dds-order" data-order="'+orderRef(id)+'" data-items="'+safeHtml(items.map(p=>p.id).join(','))+'" data-purchase="'+(purchase?'yes':'no')+'"></span><div class="eyebrow">Order confirmed · secure delivery</div><h1>Thank you for your order.</h1><p>Your digital assets are ready to download.</p><p class="muted">Order total: $'+(total(items)/100).toFixed(2)+' USD · Access expires '+new Date((s.created+maxAge)*1000).toISOString().slice(0,10)+' UTC</p><h2>Your files</h2><ul class="files">'+uniqueFiles(items).map((f,i)=>'<li><span>'+safeHtml(customerFilename(f))+'<small>'+(f.size/1e6).toFixed(2)+' MB</small></span><a class="btn" href="/download?session_id='+encodeURIComponent(id)+'&amp;file='+i+'">Download file</a></li>').join('')+'</ul><div class="recovery"><h2>Access on another device</h2><p>Save this private link to reopen your order on any browser until it expires. Anyone with this link can access your order; do not share it publicly.</p><a href="'+safeHtml(recoveryLink(s))+'">Open or copy your private order link</a></div><p><a href="/">Continue shopping</a></p>'}
 const emailConfigured=()=>Boolean(process.env.RESEND_API_KEY&&process.env.RECEIPT_FROM&&process.env.STRIPE_WEBHOOK_SECRET);
 async function sendReceipt(order,call=stripe){
  if(!emailConfigured())throw Error('Receipt email not configured');
@@ -782,7 +782,7 @@ function analyticsDevice(ua){
  return /ipad|tablet|android(?!.*mobile)/i.test(ua)?'tablet':/iphone|ipod|android|mobile/i.test(ua)?'mobile':/windows|macintosh|x11|linux|cros/i.test(ua)?'desktop':'unknown';
 }
 function analyticsScript(){
- return '('+analyticsBrowser.toString()+')('+JSON.stringify(attributionCampaigns)+','+normalizeTraffic.toString()+','+coarseReferrer.toString()+');';
+ return '('+analyticsBrowser.toString()+')('+JSON.stringify(attributionCampaigns)+','+normalizeTraffic.toString()+','+coarseReferrer.toString()+','+JSON.stringify(Object.fromEntries(Object.values(PRODUCTS).map(p=>[p.id,[p.name,p.amount]]))).replaceAll('<','\\u003c')+');';
 }
 async function receiveAnalytics(req,res){
  const finish=()=>{res.writeHead(204,headers);res.end()};
@@ -808,7 +808,7 @@ async function receiveAnalytics(req,res){
  event('analytics_'+d.type,{visitor,visit,newVisit:!priorVisit,page:d.page,...(d.type==='page_view'?{}:{product:d.id}),...normalizeTraffic(d,attributionCampaigns),device:analyticsDevice(req.headers['user-agent']),city:location.city||null,state:location.state||null,country:location.country||null});
  return finish();
 }
-function analyticsBrowser(campaigns,normalize,referrerCategory){
+function analyticsBrowser(campaigns,normalize,referrerCategory,products){
  const owner=location.hash==='#dds-owner';
  if(owner){
   let saved=false;
@@ -823,25 +823,89 @@ function analyticsBrowser(campaigns,normalize,referrerCategory){
   note.textContent=saved?'Analytics off for this browser. Your visits are excluded.':'Analytics off for this page only. Enable site storage to remember this setting.';
   document.body.prepend(note);
  }
+ const measurement='G-NQ55P0H2R8';
+ let frame,ready=false,pending=[],testing=false;
+ // Explicit, one-page diagnostics. Never change the stored owner preference.
+ if(location.hash==='#dds-check-tag'&&location.pathname==='/'){
+  const check=document.createElement('button');
+  check.textContent='Send GA4 test events for this page only';
+  check.style.cssText='background:#143a33;color:white;padding:16px;width:100%';
+  document.body.prepend(check);
+  check.onclick=()=>{
+   if(navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'){check.textContent='Browser privacy setting active';return}
+   testing=true;check.disabled=true;check.textContent='Checking the Google tag…';
+   window.addEventListener('message',e=>{
+    if(frame&&e.source===frame.contentWindow&&e.origin===location.origin&&e.data==='dds-loaded')check.textContent='Google tag loaded · test mode ends on navigation';
+   });
+   emit('dds_tag_test');emit('page_view');
+  };
+ }
+ function emit(name,data={}){
+  if(disabled()||!measurement||!['digitaldesignsupply.com','www.digitaldesignsupply.com'].includes(location.hostname))return;
+  if(!frame){
+   frame=document.createElement('iframe');frame.hidden=true;frame.title='Store analytics';
+   frame.referrerPolicy='no-referrer';frame.src=testing?'/dds-measure#testing':'/dds-measure';
+   window.addEventListener('message',e=>{
+    if(!frame||e.origin!==location.origin||e.source!==frame.contentWindow||e.data!=='dds-ready'||disabled())return;
+    ready=true;for(const msg of pending)frame.contentWindow.postMessage(msg,location.origin);pending=[];
+   });
+   document.body.appendChild(frame);
+  }
+  const source=traffic.referrer;
+  const ref=source&&source!=='internal'&&source!=='other-external'?('https://'+new URL(document.referrer).hostname+'/'):'';
+  const msg={name,data:{page_location:location.origin+location.pathname,page_title:document.title,page_referrer:ref,...data}};
+  if(testing){msg.data.debug_mode=true;msg.data.page_title='DDS verification';msg.data.page_location=location.origin+'/analytics-verification'}
+  if(traffic.utm_source)msg.data.campaign_source=traffic.utm_source;
+  if(traffic.utm_medium)msg.data.campaign_medium=traffic.utm_medium;
+  if(traffic.utm_campaign)msg.data.campaign_name=traffic.utm_campaign;
+  if(ready)frame.contentWindow.postMessage(msg,location.origin);else pending.push(msg);
+ }
+ function commerce(name,ids,extra={}){
+  const items=ids.filter(key=>Object.hasOwn(products,key)).map(key=>({item_id:key,item_name:products[key][0],price:products[key][1]/100,quantity:1}));
+  if(items.length)emit(name,{currency:'USD',value:items.reduce((n,p)=>n+Math.round(p.price*100),0)/100,items,...extra});
+ }
+ window.ddsCheckout=ids=>commerce('begin_checkout',ids);window.ddsFreeDownload=()=>{emit('file_download',{file_name:'free-sample',file_extension:'zip'})};
+
  let queue=Promise.resolve();
  const params=new URLSearchParams(location.search);
  const traffic=normalize({utm_source:params.get('utm_source'),utm_medium:params.get('utm_medium'),utm_campaign:params.get('utm_campaign'),referrer:referrerCategory(document.referrer)},campaigns);
  // Send only the normalized categories; unknown tagged traffic is represented without its original value.
  const outbound={utm_source:traffic.utm_source||(traffic.traffic_source==='other-tagged'?'other-tagged':null),utm_medium:traffic.utm_medium,utm_campaign:traffic.utm_campaign,referrer:traffic.referrer};
- function disabled(){try{return owner||navigator.webdriver===true||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||localStorage.getItem('sf-analytics-off')==='1'}catch{return true}}
+ function disabled(){try{return owner||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||(!testing&&(navigator.webdriver===true||localStorage.getItem('sf-analytics-off')==='1'))}catch{return true}}
  function send(type,id='',page='storefront'){
   if(disabled())return;
+  try{
+   if(type==='page_view')emit('page_view');
+   if(type==='product_view'||type==='add_to_cart')commerce(type==='product_view'?'view_item':'add_to_cart',[id]);
+  }catch{}
+  if(testing)return;
   queue=queue.catch(()=>{}).then(()=>fetch('/api/analytics',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,id,page,...outbound}),keepalive:true})).catch(()=>{});
  }
  window.sfAnalytics=send;
  const button=document.getElementById('sf-analytics-toggle');
- if(button){const label=()=>{button.textContent=disabled()?'Analytics off':'Opt out of analytics'};label();button.addEventListener('click',()=>{try{localStorage.setItem('sf-analytics-off','1')}catch{}label()})}
- if(location.pathname==='/checkout/return')send('page_view','','order_confirmation');
+ if(button){const label=()=>{button.textContent=disabled()?'Analytics off':'Opt out of analytics'};label();button.addEventListener('click',()=>{try{localStorage.setItem('sf-analytics-off','1')}catch{}pending=[];frame?.remove();frame=null;label()})}
+ if(location.pathname==='/checkout/return'){
+  send('page_view','','order_confirmation');
+  const order=document.getElementById('dds-order');
+  if(order&&!disabled()){
+   const ids=order.dataset.items.split(','),tx=order.dataset.order;
+   const key='dds-purchase-'+tx;
+   if(!localStorage.getItem(key)&&order.dataset.purchase==='yes'){
+    commerce('purchase',ids,{transaction_id:tx});localStorage.setItem(key,'1');
+   }
+   document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="/download?"]');if(!a)return;
+    const file=a.parentElement.querySelector('span')?.firstChild?.textContent||'order.zip';
+    emit('file_download',{file_name:file,file_extension:file.split('.').pop()});
+   },true);
+  }
+ }
+ else if(location.pathname==='/custom-request')send('page_view');
  else if(location.pathname==='/recover')send('page_view','','order_recovery');
  else if(/^\/products\/[a-z0-9-]+$/.test(location.pathname)){send('page_view');send('product_view',location.pathname.split('/')[2])}
  else if(['/3d-furniture','/set-design-assets','/landscape-design-assets','/cad-drafting-assets'].includes(location.pathname))send('page_view');
 }
-const analyticsNotice='<p style="font:12px/1.5 Arial,sans-serif;text-align:center;padding:12px 24px;color:inherit">Digital Design Supply uses first-party analytics for page views and visits with approximate city, state and country; analytics cookies expire after 30 days or 30 minutes of inactivity for visits. Broad referral source, approved campaign tags and device type may also be recorded. We do not store raw IP addresses, full referrer URLs or arbitrary query values in analytics records. <button id="sf-analytics-toggle" type="button" style="font:inherit;text-decoration:underline;background:transparent;color:inherit;border:0;cursor:pointer">Opt out of analytics</button> · IP geolocation by <a href="https://db-ip.com" rel="noreferrer">DB-IP</a>.</p>';
+const analyticsNotice='<p style="font:12px/1.5 Arial,sans-serif;text-align:center;padding:12px 24px;color:inherit">Digital Design Supply uses Google Analytics 4 for traffic sources, page and product views, cart actions, checkout, purchases and download clicks. Google Analytics uses cookies for up to 30 days. We also use first-party analytics for page views and visits with approximate city, state and country; analytics cookies expire after 30 days or 30 minutes of inactivity for visits. Broad referral source, approved campaign tags and device type may also be recorded. We do not store raw IP addresses, full referrer URLs or arbitrary query values in analytics records. <button id="sf-analytics-toggle" type="button" style="font:inherit;text-decoration:underline;background:transparent;color:inherit;border:0;cursor:pointer">Opt out of analytics</button> · IP geolocation by <a href="https://db-ip.com" rel="noreferrer">DB-IP</a>.</p>';
 
 
 /* Customer-facing aliases never replace the original Dropbox filenames, IDs or byte sizes. */
@@ -1828,7 +1892,7 @@ function storefront(collection='',productId=null){
  }else{
   raw=raw.replace('<span id="count" aria-live="polite"></span></div><div class="filters"','<span id="count" aria-live="polite"></span></div><p class="collection-intro">From concept to final drawing, explore coordinated models, images and drafting assets. See each product for its complete list of included formats.</p><div class="filters"');
  }
- const script='<script>catalog=SEED;bag=bag.filter(id=>catalog.some(p=>p.id===id&&p.active));save("sf-bag",bag);const originalCart=cart;cart=function(){originalCart();const b=$("checkout");if(b){b.textContent="Checkout";const p=b.parentElement.querySelector("p.muted");if(p)p.textContent="USD · digital downloads after verified checkout."}};$("cartBtn").onclick=cart;checkout=async function(){const msg=$("checkoutMessage"),b=$("checkout");b.disabled=true;try{const requestId=crypto.randomUUID();const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ids:bag,requestId})});const d=await r.json();if(!r.ok)throw Error(d.error);location.assign(d.url)}catch(e){msg.textContent=e.message;b.disabled=false}};const owner=$("adminBtn");if(owner)owner.style.display="none";$("demoBanner").textContent='+JSON.stringify(enabled()?'Secure Stripe checkout · instant digital delivery.':'Checkout is temporarily closed.')+';initFilters();render();</script>';
+ const script='<script>catalog=SEED;bag=bag.filter(id=>catalog.some(p=>p.id===id&&p.active));save("sf-bag",bag);const originalCart=cart;cart=function(){originalCart();const b=$("checkout");if(b){b.textContent="Checkout";const p=b.parentElement.querySelector("p.muted");if(p)p.textContent="USD · digital downloads after verified checkout."}};$("cartBtn").onclick=cart;checkout=async function(){const msg=$("checkoutMessage"),b=$("checkout");b.disabled=true;try{window.ddsCheckout(bag)}catch{}try{const requestId=crypto.randomUUID();const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ids:bag,requestId})});const d=await r.json();if(!r.ok)throw Error(d.error);if(d.url==="/free-sample"){try{window.ddsFreeDownload()}catch{}}location.assign(d.url)}catch(e){msg.textContent=e.message;b.disabled=false}};const owner=$("adminBtn");if(owner)owner.style.display="none";$("demoBanner").textContent='+JSON.stringify(enabled()?'Secure Stripe checkout · instant digital delivery.':'Checkout is temporarily closed.')+';initFilters();render();</script>';
  raw=raw.replace(/<footer\b/i,()=>feedbackInvite+'<footer').replace(/function track\(type,id=''\)\{[^\n]+\}/,()=> 'function track(type,id=\'\'){if(window.sfAnalytics)window.sfAnalytics(type,id);else (window.sfPendingAnalytics=window.sfPendingAnalytics||[]).push([type,id])}').replace('</body>',script+'<script>('+productImageViewer.toString()+')();</script>'+analyticsNotice+'<script>'+analyticsScript()+'for(const a of (window.sfPendingAnalytics||[]))window.sfAnalytics(...a);delete window.sfPendingAnalytics;</script><script>('+installWebsiteShare.toString()+')();</script></body>');
  raw=raw.replace('</head>',()=>seoStyles+(collection?'':'<meta name="google-site-verification" content="gWCZIO1Kxx2k1DbDAsIvuOODFqIVJ4X3ebeufmwTCG0">')+'</head>').replace('<section class="section bundle-section" id="bundles">',()=>seoDirectory(collection)+'<section class="section bundle-section" id="bundles">');
  raw=raw.replace('</head>',`<style>
@@ -1909,6 +1973,27 @@ if(['GET','HEAD'].includes(req.method)&&/^\/preview\/catalog\/(gold|metal-bundle
 if(['GET','HEAD'].includes(req.method)&&[...Object.keys(SOFA_ART),'/preview/amish-shaker-chair.jpg',CHAIR_LISTING.image,FLORAL_ARCHIVE_LISTING.image,WINGBACK_LISTING.image,CANE_LISTING.image,CLUB_LISTING.image,BENTWOOD_LISTING.image,BENTWOOD_LEGACY_URL,BENTWOOD_REAR_URL,BENTWOOD_CAD_URL].includes(u.pathname)){
  stage='public catalog preview';if(localCards.has(u.pathname))return sendPublicPreview(req,res,localCards.get(u.pathname),'image/jpeg');const f=SOFA_ART[u.pathname]||((u.pathname===BENTWOOD_LISTING.image||u.pathname===BENTWOOD_LEGACY_URL)?BENTWOOD_PREVIEW:u.pathname===BENTWOOD_REAR_URL?BENTWOOD_REAR_PREVIEW:u.pathname===BENTWOOD_CAD_URL?BENTWOOD_CAD_PREVIEW:u.pathname===CLUB_LISTING.image?CLUB_PREVIEW:u.pathname===CANE_LISTING.image?CANE_PREVIEW:u.pathname===WINGBACK_LISTING.image?WINGBACK_PREVIEW:u.pathname===FLORAL_ARCHIVE_LISTING.image?FLORAL_ARCHIVE_PREVIEW:CHAIR_PREVIEW);return sendPublicPreview(req,res,await previewCache.get(f),f===BENTWOOD_CAD_PREVIEW?'image/png':'image/jpeg')}
 if(req.method==='POST'&&u.pathname==='/api/analytics')return receiveAnalytics(req,res);
+if(req.method==='GET'&&u.pathname==='/dds-measure'){
+ res.writeHead(200,{...headers,'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"frame-ancestors 'self'"});
+ return res.end(`<!doctype html><meta name="referrer" content="no-referrer"><script>
+ if(parent!==window&&(localStorage.getItem('sf-analytics-off')!=='1'||location.hash==='#testing')){
+ const diagnostic=location.hash==='#testing';
+ const id='G-NQ55P0H2R8';
+ window.dataLayer=[];function tag(){window.dataLayer.push(arguments)}
+ tag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ tag('js',new Date());
+ tag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:2592000});
+ addEventListener('message',e=>{
+ if(e.source!==parent||e.origin!==location.origin||(!diagnostic&&localStorage.getItem('sf-analytics-off')==='1'))return;
+ const {name,data}=e.data||{};
+ if(diagnostic&&(!data?.debug_mode||name==='purchase'))return;
+ if(['dds_tag_test','page_view','view_item','add_to_cart','begin_checkout','purchase','file_download'].includes(name))tag('event',name,data);
+ });
+ const script=document.createElement('script');script.src='https://www.googletagmanager.com/gtag/js?id='+id;if(diagnostic)script.onload=()=>parent.postMessage('dds-loaded',location.origin);document.head.append(script);
+ parent.postMessage('dds-ready',location.origin);
+ }
+ </script>`);
+}
 if(req.method==='GET'&&u.pathname==='/analytics-page.js'){res.writeHead(200,{...headers,'Content-Type':'application/javascript; charset=utf-8'});return res.end(analyticsScript())}
 if(req.method==='GET'&&u.pathname==='/healthz')return json(res,200,{status:'ok',mode:'production',configurationPresent:isConfigured(),checkoutEnabled:isEnabled(),analyticsAttributionVersion:2});
 if(['/custom-request','/custom-request.js','/custom-request/mail'].includes(u.pathname))return await require('./custom.cjs')(req,res,u.pathname,{page,json,headers,surveyHost,upstream});
@@ -1959,7 +2044,7 @@ const f=PRODUCTS.sample.files[0],token=await storage([f]),body=await download(f,
 res.writeHead(200,{...headers,'Content-Type':'application/zip','Content-Disposition':'attachment; filename="'+customerFilename(f)+'"','Content-Length':String(f.size)});await pipeline(Readable.fromWeb(body),res);event((req.headers['user-agent']==='StudioSupply-Synthetic-Monitor/1.0'&&internalTraffic(req))?'synthetic_free_download_completed':'free_download_completed');return}
 if(req.method==='GET'&&u.pathname==='/checkout/return'){
 stage='order confirmation';const id=u.searchParams.get('session_id'),recovered=recoveryId(recoveryCookie(req))===id&&validSession(id),order=isConfigured()&&await verifyOrder(id,browser,call,recovered);if(!order){event((req.headers['user-agent']==='StudioSupply-Synthetic-Monitor/1.0'&&internalTraffic(req))?'synthetic_order_verification_denied':'order_verification_denied');return page(res,403,'<div class="eyebrow">Order verification</div><h1>Order access not verified</h1><p>Use the original checkout browser or open the private link from your order receipt. If payment is pending, reload after confirmation.</p><a href="/">Return to Digital Design Supply</a>')}
-event('order_verified',{order:orderRef(id),amount:total(order.items),products:order.items.map(p=>p.id)});return page(res,200,orderPage(order))}
+event('order_verified',{order:orderRef(id),amount:total(order.items),products:order.items.map(p=>p.id)});return page(res,200,orderPage(order,!recovered))}
 if(req.method==='GET'&&u.pathname==='/download'){
 stage='paid download verification';const id=u.searchParams.get('session_id'),recovered=recoveryId(recoveryCookie(req))===id&&validSession(id),items=isConfigured()&&await verify(id,browser,call,recovered);if(!items)return json(res,403,{error:'Payment or browser authorization not verified.'});
 const index=u.searchParams.get('file');if(!/^(0|[1-9][0-9]*)$/.test(index||''))return json(res,404,{error:'File not found.'});const f=uniqueFiles(items)[Number(index)];if(!f)return json(res,404,{error:'File not found.'});
