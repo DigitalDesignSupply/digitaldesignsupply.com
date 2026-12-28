@@ -837,7 +837,22 @@ function analyticsBrowser(campaigns,normalize,referrerCategory,products){
    window.addEventListener('message',e=>{
     if(frame&&e.source===frame.contentWindow&&e.origin===location.origin&&e.data==='dds-loaded')check.textContent='Google tag loaded · test mode ends on navigation';
    });
-   emit('dds_tag_test');emit('page_view');
+   emit('dds_tag_test');send('page_view');
+   const sample=document.createElement('button');
+   sample.textContent='Test free sample checkout and download';
+   sample.style.cssText=check.style.cssText;
+   sample.onclick=async()=>{
+    sample.disabled=true;
+    try{
+     window.ddsCheckout(['sample']);
+     const response=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids:['sample'],requestId:crypto.randomUUID()})});
+     if(!response.ok||(await response.json()).url!=='/free-sample')throw Error();
+     const file=await fetch('/free-sample');
+     if(!file.ok||!file.headers.get('content-type')?.includes('application/zip')||!(await file.blob()).size)throw Error();
+     window.ddsFreeDownload();sample.textContent='Free sample received · original bag unchanged';
+    }catch{sample.textContent='Free sample check failed'}
+   };
+   check.after(sample);
   };
  }
  function emit(name,data={}){
@@ -854,7 +869,7 @@ function analyticsBrowser(campaigns,normalize,referrerCategory,products){
   const source=traffic.referrer;
   const ref=source&&source!=='internal'&&source!=='other-external'?('https://'+new URL(document.referrer).hostname+'/'):'';
   const msg={name,data:{page_location:location.origin+location.pathname,page_title:document.title,page_referrer:ref,...data}};
-  if(testing){msg.data.debug_mode=true;msg.data.page_title='DDS verification';msg.data.page_location=location.origin+'/analytics-verification'}
+  if(testing){msg.data.debug_mode=true;msg.data.page_title='DDS checkout verification';msg.data.page_location=location.origin+'/analytics-verification'}
   if(traffic.utm_source)msg.data.campaign_source=traffic.utm_source;
   if(traffic.utm_medium)msg.data.campaign_medium=traffic.utm_medium;
   if(traffic.utm_campaign)msg.data.campaign_name=traffic.utm_campaign;
@@ -1981,6 +1996,7 @@ if(req.method==='GET'&&u.pathname==='/dds-measure'){
  const id='G-NQ55P0H2R8';
  window.dataLayer=[];function tag(){window.dataLayer.push(arguments)}
  tag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ tag('set','send_page_view',false);
  tag('js',new Date());
  tag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:2592000});
  addEventListener('message',e=>{
