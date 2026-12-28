@@ -1267,9 +1267,13 @@ function productRoom(p){
 // existing detail window, share links and focus return for all entry points.
 function decorativeDetailsMenu(items){
  const labels=['Capitals','Corbels','Cartouches','Moldings','Ornaments'];
- const button=(label,count,value,active=false)=>'<li><button type="button" data-detail-type="'+safeHtml(value)+'" aria-pressed="'+String(active)+'">'+safeHtml(label)+' <span class="room-count">'+count+'</span></button></li>';
- const sections=button('All Decorative Details',items.length,'',true)+labels.map(label=>button(label,items.filter(p=>decorativeDetailType(p)===label).length,label)).join('');
- return '<details class="collection-browser" open><summary>Browse by type</summary><nav class="collection-nav" aria-label="Decorative Details by type"><h2>Browse by type</h2><ul class="detail-type-list">'+sections+'</ul></nav></details><script>('+installDecorativeDetailFilters.toString()+')();</script>';
+ const filter=(label,value,active=false)=>'<button type="button" class="detail-type-filter" data-detail-type="'+safeHtml(value)+'" aria-pressed="'+String(active)+'">'+safeHtml(label)+'</button>';
+ const sections=labels.map(label=>{
+  const products=items.filter(p=>decorativeDetailType(p)===label).sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true,sensitivity:'base'}));
+  const entries=products.map(p=>'<li><button type="button" data-open="'+safeHtml(p.id)+'" aria-haspopup="dialog">'+safeHtml(p.name)+'</button></li>').join('');
+  return '<details><summary>'+safeHtml(label)+' <span class="room-count">'+products.length+'</span></summary><ul><li>'+filter('View all '+label,label)+'</li>'+entries+(entries?'':'<li class="detail-empty">No products yet</li>')+'</ul></details>';
+ }).join('');
+ return '<details class="collection-browser" open><summary>Browse by type</summary><nav class="collection-nav" aria-label="Decorative Details by type"><h2>Browse by type</h2><div class="detail-type-reset">'+filter('All Decorative Details ('+items.length+')','',true)+'</div>'+sections+'</nav></details><script>('+installDecorativeDetailFilters.toString()+')();</script>';
 }
 function installDecorativeDetailFilters(){
  const menu=document.querySelector('.collection-browser'),narrow=matchMedia('(max-width: 760px)');
@@ -1573,11 +1577,11 @@ const collectionStyle=`<style>
 .collection-nav button{display:flex;align-items:center;gap:8px;justify-content:space-between;width:100%;text-align:left;overflow-wrap:anywhere;color:var(--teal);background:transparent;padding:9px 8px;min-height:42px;border-radius:6px;font-size:13px;font-weight:520;line-height:1.4;text-wrap:pretty}
 .collection-nav button::after{content:"";display:block;flex:none;width:5px;height:5px;border:solid var(--muted);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
 .collection-nav button:hover{text-decoration:underline;text-underline-offset:3px;color:var(--teal)}
-.collection-nav .detail-type-list{border-left:0;padding:5px 8px;margin:3px 0}
-.collection-nav .detail-type-list li+li{border-top:1px solid var(--line)}
-.collection-nav .detail-type-list button{padding:12px 10px;font-size:14px}
-.collection-nav .detail-type-list button[aria-pressed="true"]{background:var(--surface);font-weight:700;color:var(--teal);box-shadow:inset 3px 0 var(--teal)}
-.collection-nav .detail-type-list button::after{display:none}
+.collection-nav .detail-type-reset{padding:6px 9px;border-bottom:1px solid var(--line)}
+.collection-nav .detail-type-filter{font-weight:650}
+.collection-nav .detail-type-filter[aria-pressed="true"]{background:var(--surface);font-weight:700;color:var(--teal);box-shadow:inset 3px 0 var(--teal)}
+.collection-nav .detail-type-filter::after{display:none}
+.collection-nav .detail-empty{color:var(--muted);font-size:13px;padding:10px 8px}
 .collection-browser :is(summary,button):focus-visible{outline:3px solid #739b37;outline-offset:-3px}
 @media(min-width:761px) and (max-width:1150px){.collection-layout .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
@@ -2046,6 +2050,14 @@ assert.deepEqual(groupsHome.products,[FLORAL_ARCHIVE_LISTING]);
  const decorativeMenu=decorativeDetailsMenu(storefrontCatalog.filter(p=>p.active&&p.kind!=='bundle'&&shopCollection(p)==='decorative-details'));
  assert(decorativeMenu.includes('data-detail-type="Moldings"'));
  assert(decorativeMenu.includes('data-detail-type="" aria-pressed="true"'));
+ for(const label of ['Capitals','Corbels','Cartouches','Moldings','Ornaments']){
+  const section=decorativeMenu.split('</details>').find(block=>block.includes('<summary>'+label+' '));
+  assert(section,'Missing decorative type dropdown: '+label);
+  const items=storefrontCatalog.filter(p=>p.active&&p.kind!=='bundle'&&shopCollection(p)==='decorative-details'&&decorativeDetailType(p)===label);
+  assert(section.includes('<span class="room-count">'+items.length+'</span>'));
+  for(const p of items)assert(section.includes('data-open="'+safeHtml(p.id)+'" aria-haspopup="dialog">'+safeHtml(p.name)+'</button>'));
+  if(!items.length)assert(section.includes('No products yet'));
+ }
  for(const [,code] of detailsHtml.matchAll(/<script>([\s\S]*?)<\/script>/g))new (require('node:vm').Script)(code);
  assert(seoSitemap().includes(storeDomain+'/decorative-details</loc>'));
 for(const {id,items} of groupsHome.groups){
