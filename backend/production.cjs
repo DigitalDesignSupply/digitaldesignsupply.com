@@ -1241,7 +1241,17 @@ const specStyle=`<style>
 </style>`;
 function isChair(p){return p.category==='Furniture'&&/chair/i.test(p.name)}
 function isSofa(p){return p.category==='Furniture'&&/\b(?:sofa|sectional|couch)\b/i.test(p.name)&&!isChair(p)}
-function shopCollection(p){if(p.room==='Millwork'||p.category==='Ornament'||p.category==='Decorative Details')return 'decorative-details';if(p.category==='Furniture'&&/\bbook\s*(?:cases?|shelf|shelves)\b/i.test(p.name))return 'bookcases';return isChair(p)?'chairs':isSofa(p)?'sofas':p.category==='Furniture'&&/\btables?\b/i.test(p.name)?'tables':''}
+function decorativeDetailType(p){
+ const type=String(p.subcategory||'').toLowerCase(),name=String(p.name||'');
+ const exact={capital:'Capitals',capitals:'Capitals',corbel:'Corbels',corbels:'Corbels',cartouche:'Cartouches',cartouches:'Cartouches',molding:'Moldings',moldings:'Moldings',moulding:'Moldings',mouldings:'Moldings',ornament:'Ornaments',ornaments:'Ornaments'};
+ if(Object.hasOwn(exact,type))return exact[type];
+ if(/\bcapitals?\b/i.test(name))return 'Capitals';
+ if(/\bcorbels?\b/i.test(name))return 'Corbels';
+ if(/\bcartouches?\b/i.test(name))return 'Cartouches';
+ if(/\b(?:mouldings?|moldings?|cornices?)\b/i.test(name))return 'Moldings';
+ return 'Ornaments';
+}
+function shopCollection(p){if(p.room==='Millwork'||p.category==='Ornament'||p.category==='Decorative Details'||(p.category==='Architecture'&&(decorativeDetailType(p)!=='Ornaments'||/\b(?:ornaments?|rosettes?|onlays?|appliques?)\b/i.test(p.name||''))))return 'decorative-details';if(p.category==='Furniture'&&/\bbook\s*(?:cases?|shelf|shelves)\b/i.test(p.name))return 'bookcases';return isChair(p)?'chairs':isSofa(p)?'sofas':p.category==='Furniture'&&/\btables?\b/i.test(p.name)?'tables':''}
 // New listings can supply any room label. Keep untagged pieces discoverable too.
 function productRoom(p){
  if(p.room?.trim())return p.room.trim();
@@ -1255,7 +1265,23 @@ function productRoom(p){
 
 // The index is independent of the filtered grid. Using data-open keeps the
 // existing detail window, share links and focus return for all entry points.
+function decorativeDetailsMenu(items){
+ const labels=['Capitals','Corbels','Cartouches','Moldings','Ornaments'];
+ const button=(label,count,value,active=false)=>'<li><button type="button" data-detail-type="'+safeHtml(value)+'" aria-pressed="'+String(active)+'">'+safeHtml(label)+' <span class="room-count">'+count+'</span></button></li>';
+ const sections=button('All Decorative Details',items.length,'',true)+labels.map(label=>button(label,items.filter(p=>decorativeDetailType(p)===label).length,label)).join('');
+ return '<details class="collection-browser" open><summary>Browse by type</summary><nav class="collection-nav" aria-label="Decorative Details by type"><h2>Browse by type</h2><ul class="detail-type-list">'+sections+'</ul></nav></details><script>('+installDecorativeDetailFilters.toString()+')();</script>';
+}
+function installDecorativeDetailFilters(){
+ const menu=document.querySelector('.collection-browser'),narrow=matchMedia('(max-width: 760px)');
+ const fit=()=>{menu.open=!narrow.matches;};
+ fit();narrow.addEventListener('change',fit);
+ const buttons=[...menu.querySelectorAll('[data-detail-type]')];
+ const setType=type=>buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.detailType===type)));
+ for(const button of buttons)button.addEventListener('click',()=>{setType(button.dataset.detailType);render();});
+ document.addEventListener('click',e=>{if(e.target.closest('[data-reset-filters]'))setType('');},true);
+}
 function collectionMenu(items,title){
+ if(title==='Decorative Details')return decorativeDetailsMenu(items);
  const rooms=new Map();
  const browseLabel=title==='Decorative Details'?'type':'room';
  for(const p of items){
@@ -1420,7 +1446,8 @@ function createProductSearch(){
  hide();
  return function search(list,q,filtered){
   const terms=words(q);
-  matches=list.filter(p=>!collectionPage||shopCollection(p)===collectionPage);
+  const detailType=collectionPage==='decorative-details'?(document.querySelector('[data-detail-type][aria-pressed="true"]')?.getAttribute('data-detail-type')||''):'';
+   matches=list.filter(p=>(!collectionPage||shopCollection(p)===collectionPage)&&(!detailType||decorativeDetailType(p)===detailType));
   if(q){
    const ranked=fuzzy=>matches.map(p=>({p,rank:score(p,terms,fuzzy)}))
     .filter(x=>x.rank).sort((a,b)=>b.rank-a.rank||a.p.name.localeCompare(b.p.name)).map(x=>x.p);
@@ -1428,7 +1455,7 @@ function createProductSearch(){
    matches=exact.length||!terms.length?exact:ranked(true);
   }
   suggest();
-  if(q||filtered)return {products:matches,groups:[],count:matches.length};
+  if(q||filtered||detailType)return {products:matches,groups:[],count:matches.length};
   return groupShopItems(list,catalog,collectionPage);
  };
 }
@@ -1546,6 +1573,11 @@ const collectionStyle=`<style>
 .collection-nav button{display:flex;align-items:center;gap:8px;justify-content:space-between;width:100%;text-align:left;overflow-wrap:anywhere;color:var(--teal);background:transparent;padding:9px 8px;min-height:42px;border-radius:6px;font-size:13px;font-weight:520;line-height:1.4;text-wrap:pretty}
 .collection-nav button::after{content:"";display:block;flex:none;width:5px;height:5px;border:solid var(--muted);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
 .collection-nav button:hover{text-decoration:underline;text-underline-offset:3px;color:var(--teal)}
+.collection-nav .detail-type-list{border-left:0;padding:5px 8px;margin:3px 0}
+.collection-nav .detail-type-list li+li{border-top:1px solid var(--line)}
+.collection-nav .detail-type-list button{padding:12px 10px;font-size:14px}
+.collection-nav .detail-type-list button[aria-pressed="true"]{background:var(--surface);font-weight:700;color:var(--teal);box-shadow:inset 3px 0 var(--teal)}
+.collection-nav .detail-type-list button::after{display:none}
 .collection-browser :is(summary,button):focus-visible{outline:3px solid #739b37;outline-offset:-3px}
 @media(min-width:761px) and (max-width:1150px){.collection-layout .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
@@ -1677,7 +1709,7 @@ function storefront(collection='',productId=null){
  const title=collection==='decorative-details'?'Decorative Details':collection==='bookcases'?'Bookcases':collection==='tables'?'Tables':collection==='sofas'?'Sofas':'Chairs';
  const singular=title.toLowerCase().slice(0,-1);
  raw=publicTemplate.replace("${members.slice(0,4).map",()=>"${p.id===\"spool-201-202-outdoor-set\"?'<img style=\"grid-column:1/-1;object-fit:contain;background:white\" src=\"/preview/spool-201-202-outdoor-set.jpg\" alt=\"Woven Outdoor Lounge Set\">':members.slice(0,4).map").replace("${members.length} collections",()=>"${members.length} ${p.id===\"spool-201-202-outdoor-set\"?\"pieces\":\"collections\"}").replace('<button type="button" data-cat="Wallpaper"', '<button type="button" data-cat="Furniture" aria-pressed="false">Furniture</button><button type="button" data-cat="Wallpaper"').replace('<button type="button" class="bag" id="cartBtn" aria-label="Shopping bag">Bag <span id="bagCount">0</span></button>','<div class="nav-actions"><button type="button" id="websiteShare" class="website-share" aria-label="Share website" title="Share website"><svg class="share-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M8 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg><svg class="share-confirmation" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></button><button type="button" class="bag" id="cartBtn" aria-label="Shopping bag">Bag <span id="bagCount">0</span></button></div>').replace('</head>',()=>specStyle+collectionStyle+'<script>('+previewRecovery.toString()+')();</script></head>')
- .replace('function initFilters(){',()=>[createProductSearch,isChair,isSofa,shopCollection,groupShopItems,collectionCards,chairCollectionCard,sofaCollectionCard,tableCollectionCard,bookcaseCollectionCard,decorativeDetailsCollectionCard].map(f=>f.toString()).join('\n')+'\nconst bookcaseCropIds='+JSON.stringify(Object.keys(BOOKCASE_COLLECTION_CROPS))+';\nconst tableCropIds='+JSON.stringify(Object.keys(TABLE_COLLECTION_CROPS))+';\nconst collectionPage='+JSON.stringify(collection)+';\nconst searchProducts=createProductSearch();\nfunction initFilters(){')
+ .replace('function initFilters(){',()=>[createProductSearch,isChair,isSofa,decorativeDetailType,shopCollection,groupShopItems,collectionCards,chairCollectionCard,sofaCollectionCard,tableCollectionCard,bookcaseCollectionCard,decorativeDetailsCollectionCard].map(f=>f.toString()).join('\n')+'\nconst bookcaseCropIds='+JSON.stringify(Object.keys(BOOKCASE_COLLECTION_CROPS))+';\nconst tableCropIds='+JSON.stringify(Object.keys(TABLE_COLLECTION_CROPS))+';\nconst collectionPage='+JSON.stringify(collection)+';\nconst searchProducts=createProductSearch();\nfunction initFilters(){')
  .replace("catalog.filter(p=>p.active&&p.kind!=='bundle').map(p=>p[k])","catalog.filter(p=>p.active&&p.kind!=='bundle'&&(!collectionPage||shopCollection(p)===collectionPage)).map(p=>p[k])")
  .replace("&&(!q||[p.name,p.era,p.category,p.material,p.desc].join(' ').toLowerCase().includes(q)));$('count').textContent=list.length+' '+(list.length===1?'collection':'collections');",
   " );const filtered=!!(era||mat||cat!=='All');const grouped=searchProducts(list,q,filtered);list=grouped.products;const displayCount=grouped.count;const noun=q||filtered?'products':collectionPage==='decorative-details'?'decorative details':collectionPage||'collections';$('count').textContent=displayCount+' '+(displayCount===1?noun.slice(0,-1):noun);")
@@ -2003,6 +2035,17 @@ assert.deepEqual(groupsHome.products,[FLORAL_ARCHIVE_LISTING]);
  assert(detailsHtml.includes('<h1>Decorative Details</h1>'));
  assert(detailsHtml.includes('const collectionPage="decorative-details";'));
  assert(detailsHtml.includes('Browse by type'));
+ for(const label of ['Capitals','Corbels','Cartouches','Moldings','Ornaments'])assert(detailsHtml.includes('data-detail-type="'+label+'"'));
+ assert.equal(decorativeDetailType(SCROLL_CAPITAL),'Capitals');
+ assert.equal(decorativeDetailType(DOUBLE_SCROLL),'Corbels');
+ assert.equal(decorativeDetailType(OVAL_SCROLL),'Cartouches');
+ assert.equal(decorativeDetailType({name:'Acanthus Moulding'}),'Moldings');
+ assert.equal(decorativeDetailType({name:'Gold Acanthus Ornaments'}),'Ornaments');
+ assert.equal(shopCollection({category:'Architecture',name:'Acanthus Molding'}),'decorative-details');
+ assert.equal(shopCollection({category:'Architecture',name:'Art Deco Railings'}),'');
+ const decorativeMenu=decorativeDetailsMenu(storefrontCatalog.filter(p=>p.active&&p.kind!=='bundle'&&shopCollection(p)==='decorative-details'));
+ assert(decorativeMenu.includes('data-detail-type="Moldings"'));
+ assert(decorativeMenu.includes('data-detail-type="" aria-pressed="true"'));
  for(const [,code] of detailsHtml.matchAll(/<script>([\s\S]*?)<\/script>/g))new (require('node:vm').Script)(code);
  assert(seoSitemap().includes(storeDomain+'/decorative-details</loc>'));
 for(const {id,items} of groupsHome.groups){
@@ -2044,6 +2087,16 @@ for(const [page,name] of [[testChairsHtml,'Chairs'],[testSofasHtml,'Sofas'],[tes
   document:{createElement:element},$:element,shopCollection,collectionPage:'',catalog:entries,groupShopItems
  });
  const ids=q=>Array.from(search(entries,q,false).products,p=>p.id);
+ let chosenType='Capitals';
+ const detailSearch=require('node:vm').runInNewContext('('+createProductSearch.toString()+')()',{
+  document:{createElement:element,querySelector:()=>({getAttribute:()=>chosenType})},$:element,shopCollection,decorativeDetailType,collectionPage:'decorative-details',catalog:entries,groupShopItems
+ });
+ assert(Array.from(detailSearch(entries,'',false).products,p=>p.id).includes(SCROLL_CAPITAL.id));
+ assert(detailSearch(entries,'',false).products.every(p=>decorativeDetailType(p)==='Capitals'));
+ chosenType='Corbels';assert(Array.from(detailSearch(entries,'',false).products,p=>p.id).includes(DOUBLE_SCROLL.id));
+ chosenType='Cartouches';assert(Array.from(detailSearch(entries,'',false).products,p=>p.id).includes(OVAL_SCROLL.id));
+ chosenType='Moldings';assert(detailSearch(entries,'',false).products.every(p=>decorativeDetailType(p)==='Moldings'));
+ chosenType='';assert.equal(detailSearch(entries,'',false).count,entries.filter(p=>shopCollection(p)==='decorative-details').length);
  assert(search(entries,'',false).groups.length>0);
  assert.equal(search(entries,'',true).groups.length,0);
  assert.deepEqual(ids('chair bentwood'),[BENTWOOD_LISTING.id]);
