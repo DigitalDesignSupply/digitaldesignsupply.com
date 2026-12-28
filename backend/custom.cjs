@@ -1,6 +1,5 @@
 'use strict';
 const crypto=require('node:crypto');
-const owner=process.env.CUSTOM_REQUEST_TO||'eric.luchen@gmail.com';
 const maxBytes=8*1024*1024;
 const limits=new Map();
 const nextSteps="We'll email you after reviewing your request to confirm whether we can create the item in your chosen formats by your deadline and to give you an exact price. Once the item is ready, we'll email you a link to pay and download your files.";
@@ -46,7 +45,7 @@ function client(){
   const data=Object.fromEntries(new FormData(f)),files=[...f.elements.photos.files];
   if(files.length>5||files.reduce((n,x)=>n+x.size,0)>8388608){notice.textContent='Use up to five images totaling 8 MB or less.';return}
   if(!files.length&&!data.links.trim()){notice.textContent='Add a supporting link or image.';return}
-  button.disabled=true;notice.textContent='Submitting your request…';
+  button.disabled=true;notice.textContent='Sending your request. This can take about a minute. Please keep this page open.';
   try{
    data.photos=await Promise.all(files.map(file=>new Promise((resolve,reject)=>{
     const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=reject;r.readAsDataURL(file);
@@ -71,7 +70,54 @@ function limited(key,max){
  if(!limits.has(key))limits.set(key,{until:now+3600000,n:0});
  return ++limits.get(key).n>max;
 }
+
+// Pending submissions stay in memory only until Google confirms delivery or the request times out.
+const pending=new Map(),delivered=new Map();
+const verifier='4ab1964f21617ddf138c6e40c4589dbd3f9ee724f3c769b257f5e94e2fa3d69d';
+function deliver(job){
+ const now=Date.now();
+ for(const [id,expiry] of delivered)if(expiry<=now)delivered.delete(id);
+ if(delivered.has(job.id))return 'both';
+ if(pending.has(job.id))return pending.get(job.id).promise;
+ if(pending.size>=5)return 'busy';
+ let resolve;
+ const promise=new Promise(done=>{resolve=done});
+ const entry={job,promise,lease:0,deadline:now+95000,finish(status){
+  clearTimeout(entry.timer);
+  pending.delete(job.id);
+  if(status==='both')delivered.set(job.id,Date.now()+21600000);
+  resolve(status);
+ }};
+ entry.timer=setTimeout(()=>entry.finish('timeout'),95000);
+ pending.set(job.id,entry);
+ return promise;
+}
+async function exchange(req,res,json){
+ const key=(req.headers.authorization||'').match(/^Bearer ([a-f0-9-]{72})$/i)?.[1];
+ if(req.method!=='POST'||!key||!crypto.timingSafeEqual(crypto.createHash('sha256').update(key).digest(),Buffer.from(verifier,'hex')))return json(res,403,{});
+ let data,str='';
+ try{
+  for await(const chunk of req){str+=chunk;if(str.length>512)return json(res,413,{})}
+  data=JSON.parse(str);
+ }catch{return json(res,400,{})}
+ if(data?.action==='next'){
+  const now=Date.now();
+  for(const entry of pending.values())if(entry.lease<now&&entry.deadline>now+7000){
+   entry.lease=now+25000;
+   return json(res,200,entry.job);
+  }
+  return json(res,200,{});
+ }
+ if(data?.action==='ack'&&['owner','both','busy','invalid'].includes(data.status)){
+  const entry=pending.get(data.id);
+  if(entry&&entry.lease)entry.finish(data.status);
+  return json(res,200,{});
+ }
+ return json(res,400,{});
+}
+
 async function handle(req,res,path,{page,json,headers,surveyHost,upstream}){
+ if(path==='/custom-request/mail')return exchange(req,res,json);
  const fail=(status,error)=>json(res,status,{error});
  if(path==='/custom-request.js'){
   res.writeHead(200,{...headers,'Content-Type':'application/javascript'});return res.end('('+client.toString()+')()');
@@ -110,21 +156,13 @@ async function handle(req,res,path,{page,json,headers,surveyHost,upstream}){
   if(!ext||a.length<24||a.toString('base64')!==content||size>maxBytes)return fail(422,'Use JPG, PNG or WebP images totaling 8 MB or less.');
   attachments.push({filename:'reference-'+(attachments.length+1)+'.'+ext,content});
  }
- const {RESEND_API_KEY,RECEIPT_FROM}=process.env;
- if(!RESEND_API_KEY||!RECEIPT_FROM)return fail(503,'Email service unavailable. Please try later.');
- if(limited('mail:'+b.email.toLowerCase(),6))return fail(429,'Please try again in an hour.');
- const id='DDS-'+crypto.createHmac('sha256',RESEND_API_KEY).update(JSON.stringify([b,d.photos,new Date().toISOString().slice(0,10)])).digest('hex').slice(0,16).toUpperCase();
- async function send(key,mail){
-  try{
-   const r=await upstream('Custom request','https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':id+'-'+key},body:JSON.stringify({from:RECEIPT_FROM.replace(/^(?:Studio Supply|Stagefold)(?=\s*<)/i,'Digital Design Supply'),...mail})});
-   if(r.ok)return true;
-   console.warn('Custom request',id,key,r.status);
-  }catch{console.warn('Custom request',id,key,'unavailable')}
-  return false;
- }
+ if(limited('mail:'+b.email.toLowerCase(),6)||limited('all',40))return fail(429,'Please try again in an hour.');
+ const id='DDS-'+crypto.createHash('sha256').update(JSON.stringify([b,d.photos,new Date().toISOString().slice(0,10)])).digest('hex').slice(0,16).toUpperCase();
  const text=['Review request '+id,'Reply to confirm feasibility, deadline and price. When complete, send the payment and download link.', 'Customer: '+b.first+' '+b.last,'Email: '+b.email,'Needed by: '+b.due,'Item: '+b.item,'Specifications: '+b.specs,'Formats: '+b.formats,'References: '+b.links,'Notes: '+b.notes].join('\n\n');
- if(!await send('owner',{to:[owner],reply_to:b.email,subject:'Custom item request '+id+' · due '+b.due,text,attachments}))return fail(503,'We could not confirm receipt. Please try again later.');
- const sent=await send('customer',{to:[b.email],reply_to:owner,subject:'Digital Design Supply received your request '+id,text:['Thank you for your custom item request. Your reference is '+id+'.','Requested delivery date: '+b.due,'This confirms receipt only. Your deadline is pending review. '+price+' No payment is due now.',nextSteps,'Reply to this email if you need to update your request.','Digital Design Supply'].join('\n\n')});
+ const receipt=['Thank you for your custom item request. Your reference is '+id+'.','Requested delivery date: '+b.due,'This confirms receipt only. Your deadline is pending review. '+price+' No payment is due now.',nextSteps,'Reply to this email if you need to update your request.','Digital Design Supply'].join('\n\n');
+ const result=await deliver({id,email:b.email,due:b.due,files:attachments,details:text,receipt});
+ if(result!=='owner'&&result!=='both')return fail(503,'We could not confirm receipt. Check your inbox before retrying.');
+ const sent=result==='both';
  return json(res,200,{id,steps:nextSteps,message:sent?'Check your inbox for a confirmation email. Your deadline is pending review.':'We received your request but could not confirm the email was sent. Keep your request number. There is no need to resubmit.'});
 }
 module.exports=handle;

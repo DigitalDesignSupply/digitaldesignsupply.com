@@ -1897,7 +1897,7 @@ if(['GET','HEAD'].includes(req.method)&&[...Object.keys(SOFA_ART),'/preview/amis
 if(req.method==='POST'&&u.pathname==='/api/analytics')return receiveAnalytics(req,res);
 if(req.method==='GET'&&u.pathname==='/analytics-page.js'){res.writeHead(200,{...headers,'Content-Type':'application/javascript; charset=utf-8'});return res.end(analyticsScript())}
 if(req.method==='GET'&&u.pathname==='/healthz')return json(res,200,{status:'ok',mode:'production',configurationPresent:isConfigured(),checkoutEnabled:isEnabled(),analyticsAttributionVersion:2});
-if(['/custom-request','/custom-request.js'].includes(u.pathname))return await require('./custom.cjs')(req,res,u.pathname,{page,json,headers,surveyHost,upstream});
+if(['/custom-request','/custom-request.js','/custom-request/mail'].includes(u.pathname))return await require('./custom.cjs')(req,res,u.pathname,{page,json,headers,surveyHost,upstream});
 if(req.method==='GET'&&u.pathname==='/feedback')return survey(req,res);
 if(req.method==='POST'&&u.pathname==='/feedback')return await submitSurvey(req,res);
 if(req.method==='GET'&&u.pathname==='/feedback/thanks')return page(res,200,'<h1>Thanks for your feedback.</h1><p>Your suggestions help us decide what to add and improve.</p><a class="btn" href="/#shop">Continue browsing</a>','Visitor feedback');
