@@ -26,7 +26,7 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          import io, json, os, re, time, uuid, zipfile
+          import json, os, re, time, uuid
           from html import unescape
           from html.parser import HTMLParser
           from http.cookiejar import CookieJar
@@ -150,19 +150,14 @@ jobs:
               request("/download?session_id=cs_live_invalid&file=0", opener=build_opener(), expected=403)
               note("PASS: anonymous paid download rejected")
               if os.environ.get("RUN_CHECKOUT") == "true":
-                  stage = "free sample checkout"
-                  _, body = request("/api/checkout", {"ids": ["sample"], "requestId": str(uuid.uuid4())})
-                  check(json.loads(body).get("url") == "/free-sample", "Wrong free checkout destination")
-                  stage = "free sample ZIP delivery"
-                  headers, body = request("/free-sample", max_bytes=2_000_000)
-                  check(headers.get("Content-Type", "").split(";")[0] == "application/zip", "Wrong download type")
-                  check("Digital_Design_Supply_Free_Sample.zip" in headers.get("Content-Disposition", ""), "Wrong download filename")
-                  check(int(headers.get("Content-Length", "-1")) == len(body) and len(body) > 0, "Truncated download")
-                  with zipfile.ZipFile(io.BytesIO(body)) as archive:
-                      check(bool(archive.namelist()) and archive.testzip() is None, "Corrupt/empty ZIP")
-                  note("PASS: free checkout through complete real Dropbox ZIP delivery (%d bytes; file CRC verified)" % len(body))
+                  stage = "retired standalone listings"
+                  for retired in ("sample", "railings"):
+                      request("/api/checkout", {"ids": [retired], "requestId": str(uuid.uuid4())}, expected=400)
+                      request("/products/" + retired, expected=404)
+                  request("/free-sample", expected=410)
+                  note("PASS: retired items rejected at checkout and sample download closed")
               else:
-                  note("SKIP: free checkout on deployment-only verification")
+                  note("SKIP: retired checkout probes on deployment-only verification")
               if os.environ.get("RUN_PAID") == "true":
                   stage = "paid checkout session creation (no payment)"
                   _, body = request("/api/checkout", {"ids": ["amish-shaker-chair"], "requestId": str(uuid.uuid4())})
