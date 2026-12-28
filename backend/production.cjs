@@ -809,12 +809,26 @@ async function receiveAnalytics(req,res){
  return finish();
 }
 function analyticsBrowser(campaigns,normalize,referrerCategory){
+ const owner=location.hash==='#dds-owner';
+ if(owner){
+  let saved=false;
+  try{
+   localStorage.setItem('sf-analytics-off','1');
+   saved=localStorage.getItem('sf-analytics-off')==='1';
+   if(saved)history.replaceState(history.state,'',location.pathname+location.search);
+  }catch{}
+  const note=document.createElement('div');
+  note.setAttribute('role','status');
+  note.style.cssText='background:#163a34;color:white;padding:14px;text-align:center;font:16px system-ui';
+  note.textContent=saved?'Analytics off for this browser. Your visits are excluded.':'Analytics off for this page only. Enable site storage to remember this setting.';
+  document.body.prepend(note);
+ }
  let queue=Promise.resolve();
  const params=new URLSearchParams(location.search);
  const traffic=normalize({utm_source:params.get('utm_source'),utm_medium:params.get('utm_medium'),utm_campaign:params.get('utm_campaign'),referrer:referrerCategory(document.referrer)},campaigns);
  // Send only the normalized categories; unknown tagged traffic is represented without its original value.
  const outbound={utm_source:traffic.utm_source||(traffic.traffic_source==='other-tagged'?'other-tagged':null),utm_medium:traffic.utm_medium,utm_campaign:traffic.utm_campaign,referrer:traffic.referrer};
- function disabled(){try{return navigator.webdriver===true||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||localStorage.getItem('sf-analytics-off')==='1'}catch{return true}}
+ function disabled(){try{return owner||navigator.webdriver===true||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||localStorage.getItem('sf-analytics-off')==='1'}catch{return true}}
  function send(type,id='',page='storefront'){
   if(disabled())return;
   queue=queue.catch(()=>{}).then(()=>fetch('/api/analytics',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,id,page,...outbound}),keepalive:true})).catch(()=>{});
