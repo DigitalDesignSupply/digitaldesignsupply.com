@@ -19,8 +19,9 @@ const form=`<style>
 <div class="steps"><strong>What happens next?</strong><ol><li>You'll receive an email confirming we received your request.</li><li>We'll follow up by email to confirm whether we can create the item by your deadline and what it will cost.</li><li>Once it's ready, we'll email you a link to pay and download your files.</li></ol></div>
 <form id="brief" action="/custom-request" method="post">
 <h2>Tell us about one item</h2>
+<small id="period-brief">For a period piece, tell us the year and setting. Include reference photos and dimensions if you have them, and flag any estimates.</small>
 <label>Item name<input name="item" required maxlength="120" placeholder="e.g. Victorian oak writing desk"></label>
-<label>Specifications<textarea name="specs" required maxlength="3500" rows="4" placeholder="Dimensions and units, materials, finishes and details to match"></textarea></label>
+<label>Specifications<textarea name="specs" aria-describedby="period-brief" required maxlength="3500" rows="4" placeholder="Dimensions and units, materials, finishes and details to match"></textarea></label>
 <label>File formats and views<input name="formats" required maxlength="300" placeholder="e.g. SketchUp 2024, DXF, transparent PNG"><small>List all formats, software versions and views you need.</small></label>
 <label>Needed by<input type="date" name="due" required></label>
 <h2>Reference material</h2>

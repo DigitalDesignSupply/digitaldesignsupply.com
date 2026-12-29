@@ -2136,7 +2136,49 @@ function productCardFiles(p){
   (notes.length?'<li class="card-size">'+esc(notes.join(' · '))+'</li>':'')+'</ul>'+licenceLink;
 }
 const fileCards=Object.fromEntries(publicListings.map(p=>[p.id,productCardFiles(p)]));
-const fileCardsJson=JSON.stringify(fileCards).replace(/</g,'\\u003c');
+function periodNote(collection){
+ const detail=collection==='chairs'
+  ?'We modeled the Victorian and Shaker chairs from reference photos. See each card for dimensions.'
+  :'Model cards show sources and dimensions, including estimates from reference photos.';
+ return '<p id="period-note"><strong>Period labels describe the style.</strong> '+detail+'</p>';
+}
+const periodStyle=`<style>
+.collection-page .filters{flex-wrap:wrap;row-gap:9px}
+#period-note{margin:0;font-size:14px;line-height:1.45;text-wrap:pretty}
+#period-note strong,.model-source b,.model-source a{color:var(--teal)}
+.model-source{font-size:13px;line-height:1.5;margin:0 0 10px;overflow-wrap:anywhere}
+.model-source a{text-decoration:underline;text-underline-offset:3px}
+</style>`;
+// Keep photo estimates and model dimensions distinct from published product sizes.
+const modelReferences={
+ [CHAIR_LISTING.id]:{source:'Reference photo of the ladder-back chair',estimate:true,size:'18.1″ W × 20.1″ D × 43.1″ H'},
+ [CANE_LISTING.id]:{source:'Reference photo and CAD elevations. The model omits the casters.'},
+ [WINGBACK_LISTING.id]:{source:'Reference photo',estimate:true},
+ [BENTWOOD_LISTING.id]:{source:'Reference photo',estimate:true},
+ [CLUB_LISTING.id]:{source:'Front photo of the chair',estimate:true},
+ [SOFA_LISTING.id]:{source:'Matching rolled-arm club chair model'},
+ [TUFTED_LISTING.id]:{source:'Wayfair product drawing'},
+ [SECTIONAL_LISTING.id]:{estimate:true}
+};
+function modelSource(p){
+ const spec=productSpecs(p,'data'),record=modelReferences[p.id]||{};
+ const size=spec.size||record.size;
+ if(!size)return '';
+ let source=esc(record.source);
+ if(spec.reference){
+  const host=new URL(spec.reference).hostname.replace(/^www\./,'');
+  const store=spec.referenceStore||(host==='wayfair.com'?'Wayfair':host);
+  source='<a href="'+esc(spec.reference)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(store+' reference for '+p.name+' (opens in a new tab)')+'">'+esc(store)+' ↗</a>';
+ }
+ const label=record.estimate?'Estimated size':spec.reference?'Listed size':'Model size';
+ return '<div class="model-source"><b>'+label+'</b> '+esc(record.estimate?size.replace(/^Approx\. /,''):size)+
+  (source?'<br><b>Source</b> '+source:'')+'</div>';
+}
+function fileCardsJson(items){
+ const cards={...fileCards};
+ for(const p of items)cards[p.id]=modelSource(p)+cards[p.id];
+ return JSON.stringify(cards).replace(/</g,'\\u003c');
+}
 
 function productPageTitles(p){
  let suffix='';
@@ -2359,7 +2401,7 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
  .replace('<div class="card-actions">',actions=>'${fileCards[p.id]||""}'+actions)
  .replace('</p><span class="price">','</p>${fileCards[p.id]||""}<span class="price">')
  .replace('Review product format and license details before purchase.','')
- .replace('function render(){',()=> 'const licenceLink='+JSON.stringify(licenceLink)+';\nconst fileCards='+fileCardsJson+';\nconst setLinks='+JSON.stringify(setLinkMarkup).replace(/</g,'\\u003c')+';\nfunction render(){')
+ .replace('function render(){',()=> 'const licenceLink='+JSON.stringify(licenceLink)+';\nconst fileCards='+fileCardsJson(items)+';\nconst setLinks='+JSON.stringify(setLinkMarkup).replace(/</g,'\\u003c')+';\nfunction render(){')
  .replace('</button></div></div></article>',()=>'</button></div>${setLinks[p.id]||""}</div></article>')
  .replace('alt="${esc(p.name)} catalog"','alt="${esc(previewAlt(p))}"')
  .replace('alt="${esc(p.name)} preview"','alt="${esc(previewAlt(p))}"')
@@ -2382,6 +2424,9 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
    .replace('</head>','<style>.collection-layout #products:empty{min-height:100vh}</style></head>');
  }
  if(collection){
+  raw=raw.replace('</head>',periodStyle+'</head>')
+   .replace('<select id="era"','<select id="era" aria-describedby="period-note"')
+   .replace('</select></div></div>','</select></div>'+periodNote(collection)+'</div>');
   raw=raw.replace('<div class="grid" id="products"></div>',grid=>items.length?
     '<div class="collection-layout">'+collectionMenu(items,title)+grid+'</div>':grid);
   raw=raw.replace('<body>','<body class="collection-page '+collection+'-page">').replace(/<section class="hero">[\s\S]*?<\/section>/,'').replace('<title>Digital Design Supply | Digital design assets created by designers, for designers.</title>','<title>'+title+' | Digital Design Supply</title>').replace('<meta name="description" content="Digital design assets created by designers, for designers.">','<meta name="description" content="Shop individual digital ' +singular+' models, drafting views and 3D design assets at Digital Design Supply.">').replace('href="#" aria-label="Digital Design Supply home"','href="/" aria-label="Digital Design Supply home"').replace('<a href="#shop">Collections</a>','<a href="/#shop">Collections</a>').replace('<a href="#bundles">Bundles</a>','<a href="/#bundles">Bundles</a>').replace('<a href="#about">About</a>','<a href="/#about">About</a>').replace('<div class="section-head"><h2>Shop collections</h2>','<a class="collection-back" href="/#shop">← All collections</a><div class="section-head"><h1>'+title+'</h1>').replaceAll('Search assets','Search '+title.toLowerCase());
@@ -2760,9 +2805,26 @@ assert.equal((about.match(/class="study-image"/g)||[]).length,4);
 assert(!testChairsHtml.includes('id="reading-room"'));
 assert(!promo.withDeliveries(testHomeHtml,0).includes('class="study-count"'));
 assert(promo.withDeliveries(testHomeHtml,2435).includes('2,435 assets delivered</strong>'));
-for(const {path} of seoCollections){
+assert(!testHomeHtml.includes('id="period-note"')&&!testHomeHtml.includes('model-source'));
+for(const {path,filter} of seoCollections){
  const html=storefront(path.slice(1));
  assert(html.includes('<p class="collection-intro"><strong>'+importPromise+'</strong> We tested FBX and OBJ imports in Blender 4.3. '+licenceLink+'</p>'));
+ assert.match(html,/<select id="era" aria-describedby="period-note"[^>]*>.*?<\/select><\/div><p id="period-note">/);
+ assert.equal(html.split('id="period-note"').length,2);
+ const cards=JSON.parse(html.match(/const fileCards=(.*);/)[1]);
+ for(const p of publicListings.filter(filter)){
+  const spec=productSpecs(p,'data'),card=cards[p.id];
+  assert(card.endsWith(fileCards[p.id]),p.id);
+  if(p.id==='gold'){assert(!card.includes('model-source'));continue}
+  assert(card.includes('<b>Source</b> '),p.id);
+  if(spec.size)assert(card.includes(esc(spec.size.replace(/^Approx\. /,''))),p.id);
+  if(spec.reference)assert(card.includes('href="'+esc(spec.reference)+'"'),p.id);
+ }
+ if(path==='/chairs'){
+  assert(html.includes('Victorian and Shaker chairs from reference photos'));
+  assert(cards[CHAIR_LISTING.id].includes('<b>Estimated size</b> 18.1″ W × 20.1″ D × 43.1″ H'));
+  assert(cards[CANE_LISTING.id].includes('Reference photo and CAD elevations'));
+ }
  assert(!html.includes('See each product for its complete list of included formats.'));
  assert(html.includes('${fileCards[p.id]||""}<div class="card-actions">'));
 }
@@ -3251,6 +3313,8 @@ for(const suffix of ['','/']){
 {
  const requestPage=await (await fetch(base+'/custom-request')).text();
  assertHomeNav(requestPage);
+ assert(requestPage.includes('id="period-brief"')&&requestPage.includes('aria-describedby="period-brief"'));
+ assert(requestPage.includes('year and setting')&&requestPage.includes('reference photos and dimensions'));
  assert(hasShopFooter(requestPage));
  assert(hasCompareNav(requestPage));
  const missing=await fetch(base+'/products/not-a-real-product',{headers:{Accept:'text/html'}});
