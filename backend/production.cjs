@@ -561,7 +561,9 @@ const enabled=()=>configured()&&process.env.CHECKOUT_ENABLED==='true';
 const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
 function json(res,status,value){res.writeHead(status,{...headers,'Content-Type':'application/json'});res.end(JSON.stringify(value))}
 const brandCss=":root{--ink:#17211e;--teal:#153b35;--paper:#f7f7f2;--gold:#d8ed79;--line:#d9dfd7;--muted:#65716a}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Arial,sans-serif}a{color:var(--teal)}.topline{background:var(--ink);color:white;text-align:center;padding:7px 12px;font-size:11px;font-weight:650}header{border-bottom:1px solid var(--line);padding:18px max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{display:block;min-width:0}.brand img{display:block;width:231px;max-width:100%;height:auto}.nav{color:var(--ink);font-size:13px;font-weight:650;white-space:nowrap;text-decoration:none;background:#e9ede5;padding:8px 12px;border-radius:6px}main{max-width:850px;margin:34px auto;padding:0 18px}.panel{border:1px solid var(--line);border-radius:14px;background:#fff;padding:clamp(22px,5vw,42px);box-shadow:0 12px 36px #101b1510}h1{font-size:clamp(30px,5vw,47px);line-height:1.08;font-weight:760;letter-spacing:-.05em;margin:8px 0 16px}h2{font-size:24px;font-weight:750;letter-spacing:-.04em;color:var(--ink)}p{margin:12px 0 20px}.eyebrow{font-size:11px;font-weight:720;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}.btn{display:inline-block;background:var(--ink);color:#fff;padding:12px 17px;text-decoration:none;border:0;border-radius:7px;font:inherit;font-weight:700;cursor:pointer}.btn:hover{background:var(--teal)}.files{list-style:none;padding:0;margin:18px 0}.files li{border-top:1px solid var(--line);padding:15px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;overflow-wrap:anywhere}.files small{display:block;color:var(--muted)}.muted{color:var(--muted);font-size:13px}.recovery{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}footer{text-align:center;padding:24px;color:var(--muted);font-size:12px}a:focus-visible,button:focus-visible{outline:3px solid #739b37;outline-offset:3px}@media(max-width:450px){header{gap:10px;padding-block:14px}.nav{font-size:12px;padding:8px}.panel{padding:20px}.files li .btn{width:100%;text-align:center}}";
-function page(res,status,body,title='Orders &amp; Downloads'){res.writeHead(status,{...headers,'Content-Type':'text/html; charset=utf-8',...(title==='Visitor feedback'?{'Referrer-Policy':'same-origin'}:{}),'Content-Security-Policy':"default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"});res.end('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="/dds-mark.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'+(title==='Request a custom item'?seoHead('Custom 3D Models & CAD Drawings | Digital Design Supply','Request a custom digital design asset. Share reference images, dimensions, file formats and your deadline for a 3D model, CAD drawing or rendering.',storeDomain+'/custom-request'):'<title>Digital Design Supply | '+title+'</title>')+'<style>'+brandCss+'</style><body><div class="topline">Digital design assets created by designers, for designers.</div><header><a class="brand" href="/" aria-label="Digital Design Supply home"><img src="/dds-logo.svg" width="588" height="112" alt="Digital Design Supply"></a><a class="nav" href="/">Back to shop</a></header><main><section class="panel">'+body+'</section></main><footer>Digital Design Supply · Secure digital delivery</footer>'+ (status===200&&title!=='Visitor feedback'?analyticsNotice+'<script src="/analytics-page.js" defer></script>':'')+'</body></html>')}
+function page(res,status,body,title='Orders &amp; Downloads'){
+ const isCustomRequest=title==='Request a custom item';
+ res.writeHead(status,{...headers,'Content-Type':'text/html; charset=utf-8',...(title==='Visitor feedback'?{'Referrer-Policy':'same-origin'}:{}),'Content-Security-Policy':"default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"});res.end('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="/dds-mark.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'+(isCustomRequest?seoHead('Custom 3D Models & CAD Drawings | Digital Design Supply','Request a custom digital design asset. Share reference images, dimensions, file formats and your deadline for a 3D model, CAD drawing or rendering.',storeDomain+'/custom-request'):'<title>Digital Design Supply | '+title+'</title>')+'<style>'+brandCss+'</style>'+(isCustomRequest?compareNavStyle:'')+'<body><div class="topline">Digital design assets created by designers, for designers.</div><header><a class="brand" href="/" aria-label="Digital Design Supply home"><img src="/dds-logo.svg" width="588" height="112" alt="Digital Design Supply"></a>'+shopNavigation('<a class="nav" href="/">Back to shop</a>',isCustomRequest)+'</header><main><section class="panel">'+body+'</section></main><footer>Digital Design Supply · Secure digital delivery</footer>'+ (status===200&&title!=='Visitor feedback'?analyticsNotice+'<script src="/analytics-page.js" defer></script>':'')+'</body></html>')}
 // Retry only transient upstream failures; never retry a rejected authorization or changed file.
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 async function upstream(label,url,options,retry=true){
@@ -1857,6 +1859,33 @@ const seoGroups=[
 ];
 const comparison=require('./furniture-comparison.cjs');
 const seoGuides=[...seoGroups,comparison];
+const compareLink=`<a class="compare-link" href="${comparison.path}" aria-label="${seoEscape(comparison.heading)}">
+ <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12l-3-3m3 9H2l3 3"/></svg>Compare</a>`;
+const compareNavStyle=`<style>
+header a.compare-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:9px 12px;border-radius:7px;color:var(--ink);background:var(--gold);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+header a.compare-link:hover,header a.compare-link:focus-visible{background:#c5e257}
+.shop-links{display:flex;align-items:center;gap:10px}
+.shop-links a.nav{display:inline-flex;justify-content:center;align-items:center;min-height:42px}
+.hero .workflow-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px}
+.hero .workflow-note a{display:inline-flex;align-items:center;gap:6px;min-height:32px;color:var(--gold);font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.hero .workflow-note a:hover{color:white}
+@media(max-width:760px){
+ body:not(.seo-page) header .shell.nav{row-gap:3px}
+ .hero .workflow-note a{min-height:42px;font-size:13px}
+}
+@media(max-width:540px){
+ header:has(.shop-links){flex-direction:column;gap:10px;padding-block:12px}
+ header:has(.shop-links) .brand img{width:190px}
+ .shop-links{width:100%;max-width:360px}
+ .shop-links a{flex:1}
+}
+@media(max-width:359px){
+ .links .compare-link svg{display:none}
+}
+</style>`;
+function shopNavigation(link,showCompare){
+ return showCompare?'<nav class="shop-links" aria-label="Shop">'+link+compareLink+'</nav>':link;
+}
 const seoJson=value=>'<script type="application/ld+json">'+JSON.stringify(value).replace(/</g,'\\u003c')+'</script>';
 const organization={
  '@context':'https://schema.org','@type':'Organization','@id':storeDomain+'/#organization',
@@ -1924,7 +1953,7 @@ a.dds-full-set:focus-visible{outline:3px solid #94ba35;outline-offset:2px}
 .sf-preview-panel:has(.dds-full-set) .sf-preview-trigger img{max-height:min(60dvh,max(105px,calc(92dvh - 250px)))}
 @media(max-width:760px){.sf-preview-panel .dds-full-set{margin:0 0 18px}.sf-preview-panel:has(.dds-full-set) .sf-preview-trigger img{max-height:min(44dvh,max(100px,calc(94dvh - 245px)))}}
 </style>`;
-const seoStyles=setLinkStyles+'<style>.seo-browse{display:flex;gap:8px 18px;flex-wrap:wrap;margin:14px 0}.seo-browse a{font-size:13px;font-weight:650;color:var(--teal);text-decoration:underline;text-underline-offset:3px}.seo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0;list-style:none}.seo-grid a{display:block;text-decoration:none;height:100%;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;color:var(--ink)}.seo-grid a:hover{border-color:var(--teal);text-decoration:underline}.seo-grid img{display:block;width:100%;aspect-ratio:1.5;object-fit:contain;background:#f3eee7}.seo-grid div{padding:12px;line-height:1.4}.seo-grid strong{display:block}.seo-grid small{color:var(--muted)}.seo-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}.seo-detail img{width:100%;height:auto;max-height:550px;object-fit:contain;background:#f3eee7;border-radius:10px}.seo-detail h1{margin:8px 0 16px}.seo-detail .price{font-size:24px;font-weight:800;margin:8px 0}.seo-detail .btn{display:block;text-align:center}.seo-directory{padding-block:20px;border-top:1px solid var(--line)}.seo-directory summary{cursor:pointer;font-weight:700;color:var(--teal);padding:9px 0}.seo-directory ul{columns:2;list-style:none;padding:0;margin:9px 0}.seo-directory li{break-inside:avoid;padding:4px 0}.seo-directory li a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}.seo-page main{max-width:1180px}.seo-page .panel{padding:clamp(18px,4vw,38px)}.seo-page .file-specs .spec-facts{background:#f7f7f2}@media(max-width:740px){.seo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.seo-detail{grid-template-columns:1fr;gap:17px}.seo-directory ul{columns:1}}@media(max-width:360px){.seo-grid{grid-template-columns:1fr}}</style>';
+const seoStyles=setLinkStyles+compareNavStyle+'<style>.seo-browse{display:flex;gap:8px 18px;flex-wrap:wrap;margin:14px 0}.seo-browse a{font-size:13px;font-weight:650;color:var(--teal);text-decoration:underline;text-underline-offset:3px}.seo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0;list-style:none}.seo-grid a{display:block;text-decoration:none;height:100%;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;color:var(--ink)}.seo-grid a:hover{border-color:var(--teal);text-decoration:underline}.seo-grid img{display:block;width:100%;aspect-ratio:1.5;object-fit:contain;background:#f3eee7}.seo-grid div{padding:12px;line-height:1.4}.seo-grid strong{display:block}.seo-grid small{color:var(--muted)}.seo-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}.seo-detail img{width:100%;height:auto;max-height:550px;object-fit:contain;background:#f3eee7;border-radius:10px}.seo-detail h1{margin:8px 0 16px}.seo-detail .price{font-size:24px;font-weight:800;margin:8px 0}.seo-detail .btn{display:block;text-align:center}.seo-directory{padding-block:20px;border-top:1px solid var(--line)}.seo-directory summary{cursor:pointer;font-weight:700;color:var(--teal);padding:9px 0}.seo-directory ul{columns:2;list-style:none;padding:0;margin:9px 0}.seo-directory li{break-inside:avoid;padding:4px 0}.seo-directory li a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}.seo-page main{max-width:1180px}.seo-page .panel{padding:clamp(18px,4vw,38px)}.seo-page .file-specs .spec-facts{background:#f7f7f2}@media(max-width:740px){.seo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.seo-detail{grid-template-columns:1fr;gap:17px}.seo-directory ul{columns:1}}@media(max-width:360px){.seo-grid{grid-template-columns:1fr}}</style>';
 function seoDirectory(collection){
  const items=collection?publicListings.filter(p=>shopCollection(p)===collection):publicListings;
  return '<section class="shell seo-directory" aria-label="Find digital assets"><h2 style="font-size:22px">Find assets for your project</h2>'+seoBrowseLinks()+'<details><summary>Browse individual '+(collection==='decorative-details'?'decorative details':collection||'design assets')+'</summary><ul>'+items.map(p=>'<li><a href="'+productPath(p)+'">'+seoEscape(p.name)+'</a></li>').join('')+'</ul></details></section>';
@@ -1934,7 +1963,7 @@ function seoCards(items){
 }
 function seoPage(title,desc,route,body,structured,image='',pageCss=''){
  const head=seoHead(title,desc,storeDomain+route,image,[].concat(structured).map(seoJson).join(''));
- return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/dds-mark.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'+head+'<style>'+brandCss+pageCss+'</style>'+specStyle+seoStyles+'</head><body class="seo-page"><div class="topline">Digital design assets created by designers, for designers.</div><header><a class="brand" href="/" aria-label="Digital Design Supply home"><img src="/dds-logo.svg" width="588" height="112" alt="Digital Design Supply"></a><a class="nav" href="/#shop">Shop collections</a></header><main>'+body+'</main><footer>Digital Design Supply · Digital downloads, not physical products'+independentNotice+'</footer>'+analyticsNotice+'<script src="/analytics-page.js" defer></script></body></html>';
+ return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/dds-mark.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'+head+'<style>'+brandCss+pageCss+'</style>'+specStyle+seoStyles+'</head><body class="seo-page"><div class="topline">Digital design assets created by designers, for designers.</div><header><a class="brand" href="/" aria-label="Digital Design Supply home"><img src="/dds-logo.svg" width="588" height="112" alt="Digital Design Supply"></a>'+shopNavigation('<a class="nav" href="/#shop">Shop collections</a>',route!==comparison.path)+'</header><main>'+body+'</main><footer>Digital Design Supply · Digital downloads, not physical products'+independentNotice+'</footer>'+analyticsNotice+'<script src="/analytics-page.js" defer></script></body></html>';
 }
 function seoComparisonPage(){
  const chair=seoById.get(CHESTNUT_ARMCHAIR.id);
@@ -1982,6 +2011,7 @@ function storefront(collection='',productId=null){
  const title=collection==='decorative-details'?'Decorative Details':collection==='bookcases'?'Bookcases':collection==='tables'?'Tables':collection==='sofas'?'Sofas':'Chairs';
  const singular=title.toLowerCase().slice(0,-1);
  raw=publicTemplate
+ .replace('<a href="#about">About</a>',about=>about+compareLink)
  .replace('function render(){',()=> 'const setLinks='+JSON.stringify(setLinkMarkup).replace(/</g,'\\u003c')+';\nfunction render(){')
  .replace('</button></div></div></article>',()=>'</button></div>${setLinks[p.id]||""}</div></article>')
  .replace('alt="${esc(p.name)} catalog"','alt="${esc(previewAlt(p))}"')
@@ -2004,7 +2034,7 @@ function storefront(collection='',productId=null){
  if(!collection){
   raw=raw.replace('<h1>Build worlds. <em>Down to the detail.</em></h1>','<h1>From first concept <em>to final drawing.</em></h1>')
    .replace('Patterns, textures, ornament and architecture for scenic, production and visual design.','More than a 3D model, a CAD drawing or an image. Our coordinated digital assets support the entire design process, from the first idea to the final documentation.')
-   .replace('</div></div></div></section>\n<section class="section" id="shop">','</div></div><div class="workflow" aria-label="The complete design workflow"><div class="workflow-stage"><strong>Concept</strong><span class="workflow-desktop">Explore ideas and build mood boards with reference images and textures.</span><span class="workflow-mobile">Images &amp; textures</span></div><div class="workflow-stage"><strong>3D modeling</strong><span class="workflow-desktop">Develop your design with ready-to-use models in multiple formats.</span><span class="workflow-mobile">Multi-format models</span></div><div class="workflow-stage"><strong>Rendering</strong><span class="workflow-desktop">Bring your vision to life with textured models and transparent image assets.</span><span class="workflow-mobile">Textured models &amp; PNGs</span></div><div class="workflow-stage"><strong>Drafting</strong><span class="workflow-desktop">Communicate your design with matching, scaled CAD views.</span><span class="workflow-mobile">Scaled CAD views</span></div></div><p class="workflow-note"><span class="workflow-desktop">Our multi-format furniture packs bring these stages together. Included formats vary by product.</span><span class="workflow-mobile">Coordinated furniture packs. Formats vary by product.</span></p></div></section>\n<section class="section" id="shop">')
+   .replace('</div></div></div></section>\n<section class="section" id="shop">','</div></div><div class="workflow" aria-label="The complete design workflow"><div class="workflow-stage"><strong>Concept</strong><span class="workflow-desktop">Explore ideas and build mood boards with reference images and textures.</span><span class="workflow-mobile">Images &amp; textures</span></div><div class="workflow-stage"><strong>3D modeling</strong><span class="workflow-desktop">Develop your design with ready-to-use models in multiple formats.</span><span class="workflow-mobile">Multi-format models</span></div><div class="workflow-stage"><strong>Rendering</strong><span class="workflow-desktop">Bring your vision to life with textured models and transparent image assets.</span><span class="workflow-mobile">Textured models &amp; PNGs</span></div><div class="workflow-stage"><strong>Drafting</strong><span class="workflow-desktop">Communicate your design with matching, scaled CAD views.</span><span class="workflow-mobile">Scaled CAD views</span></div></div><p class="workflow-note"><span class="workflow-desktop">Our multi-format furniture packs bring these stages together. Included formats vary by product.</span><span class="workflow-mobile">Coordinated furniture packs. Formats vary by product.</span><a href="'+comparison.path+'">Compare DDS with 3dsky and TurboSquid <span aria-hidden="true">→</span></a></p></div></section>\n<section class="section" id="shop">')
    .replace('<h2>Built for the creative process.</h2>','<h2>One asset. Every stage of design.</h2>')
    .replace('Digital Design Supply brings together digital design resources for scenic designers, production designers, artists and visual storytellers.','Digital Design Supply was created by designers, for designers. We know that a single project moves between inspiration, 3D modeling, visualization and technical drafting. You shouldn’t have to source the same object again at every stage.')
    .replace('Browse a collection, combine styles or preview the free sample collection.','Our multi-format furniture packs bring together coordinated 3D models, transparent images and, where listed, CAD drawings, with many formats derived from the same master geometry. That means a consistent design from concept to presentation to documentation, with less time spent rebuilding assets and more time spent designing. Explore each product to see exactly what is included.')
@@ -2241,7 +2271,12 @@ assert(seoSitemap().includes(storeDomain+'/custom-request</loc>'));
 for(const group of seoCollections)assert(seoDirectory('').includes('href="'+group.path+'"'));
 assert(seoRobots().includes('Sitemap: '+storeDomain+'/sitemap.xml'));
 const readSchema=html=>[...html.slice(0,html.indexOf('</head>')).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
-assert(testHomeHtml.includes('href="'+comparison.path+'"'));
+const hasCompareNav=html=>html.slice(0,html.indexOf('</header>')).includes(compareLink);
+for(const html of [testHomeHtml,...seoCollections.map(c=>storefront(c.path.slice(1))),...seoGroups.map(seoCategoryPage)]){
+ assert(hasCompareNav(html));
+}
+assert(testHomeHtml.match(/<section class="hero">[\s\S]*?<\/section>/)[0].includes('href="'+comparison.path+'"'));
+assert(seoDirectory('').includes('href="'+comparison.path+'"'));
 assert(seoSitemap().includes('<loc>'+storeDomain+comparison.path+'</loc>'));
 assert(analyticsScript().includes(JSON.stringify(comparison.path)));
 const homeBlocks=readSchema(testHomeHtml);
@@ -2254,6 +2289,7 @@ assert(org.sameAs.length>0&&org.sameAs.every(url=>new URL(url).protocol==='https
 assert.deepEqual(readSchema(testChairsHtml).map(x=>x['@type']),['WebSite']);
 for(const p of publicListings){
  const page=seoProductPage(p,true),url=storeDomain+productPath(p);
+ assert(hasCompareNav(page));
  assert(page.includes('href="'+url+'"'));
  assert(seoSitemap().includes(url));
  assert(storefront(shopCollection(p),p.id).includes('<link rel="canonical" href="'+url+'">'));
@@ -2683,12 +2719,14 @@ for(const suffix of ['','/']){
  }
  const sitemapResponse=await fetch(base+'/sitemap.xml');assert.equal(sitemapResponse.status,200);assert((await sitemapResponse.text()).includes(storeDomain+'/products/antique-bronze-patio-chair'));
 {
+ assert(hasCompareNav(await (await fetch(base+'/custom-request')).text()));
  const response=await fetch(base+comparison.path);
  assert.equal(response.status,200);
  const html=await response.text();
  assert(html.includes('<link rel="canonical" href="'+storeDomain+comparison.path+'">'));
  assert(html.includes('href="'+productPath(CHESTNUT_ARMCHAIR)+'"'));
  assert(html.includes(seoPrice(CHESTNUT_ARMCHAIR))&&html.includes('3dsky')&&html.includes('TurboSquid'));
+ assert(!hasCompareNav(html));
  const [faq]=readSchema(html);
  assert.equal(faq['@type'],'FAQPage');
  assert(faq.mainEntity.length>0);
