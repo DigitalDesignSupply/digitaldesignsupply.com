@@ -45,7 +45,7 @@ jobs:
                   with urlopen(req,timeout=12) as res:
                       revision=res.headers.get('X-Catalogue-Revision')
                       print('REVISION',revision,'edge',res.headers.get('server'),'render',bool(res.headers.get('x-render-origin-server') or res.headers.get('rndr-id')),flush=True)
-                  if revision==target or title('/chairs')[0]==expected['/chairs']:
+                  if all(title(p)[0]==expected[p] for p in ('/chairs','/decorative-details')):
                       break
               except Exception as e: print(str(e)[:80])
               time.sleep(8)
@@ -72,6 +72,10 @@ jobs:
               if not 30<=len(name)<=60:bad.append(path)
           print('SHARES',len(aliases),'checked',len(bad),'bad total')
           
+          for p in ('/chairs','/decorative-details'):
+              for n in range(3):
+                  assert title(p)[0]==expected[p],p
+              print("Rechecked",p,expected[p])
           assert not bad, bad
           assert len(results)==len(set(results.values()))
           assert all(results.get(k)==v for k,v in expected.items()), [(k,v,results.get(k)) for k,v in expected.items() if results.get(k)!=v]
