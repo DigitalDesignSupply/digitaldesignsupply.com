@@ -9,22 +9,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Identify storefront build and stable SDK
+      - name: Verify Node SDK exports, opt-out semantics and production target
         run: |
-          ls -1 .github/workflows/ backend/
-          git ls-files | grep -E '(package.*json|deploy|render|AGENTS.md)' | head -80
-          curl -sSI --max-time 15 https://digitaldesignsupply.com/changelog | grep -iE 'HTTP/|x-catalogue-revision|content-security-policy' || true
-          cd "$RUNNER_TEMP"
-          version=$(npm view @heycatch/sdk version)
-          echo "Stable version $version"
-          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          npm init -y >/dev/null
-          npm install --ignore-scripts --no-audit --no-fund --save-exact @heycatch/sdk@"$version"
-          cat node_modules/@heycatch/sdk/package.json
-          ls -R node_modules/@heycatch/sdk/dist | head -100
-          find node_modules/@heycatch/sdk -name '*.d.*ts' | head -30 | xargs grep -hE '(optOutCapturing|init\(|collectIp|trackEvent\(|setIdentity\(|optInCapturing|before_send|mask|[pP]rivacy)' | cut -c1-300 | head -110
-          cat package-lock.json | head -160
-          curl --fail -sSL --max-time 20 "https://esm.sh/@heycatch/sdk@$version" | head -c 700
+          npm ci --ignore-scripts --no-audit --no-fund
+          dist=node_modules/@heycatch/sdk/dist
+          grep -A140 '^interface HeyCatchConfig' $dist/shared*.d.ts | head -150
+          head -120 $dist/server.d.ts
+          grep -iE 'before_send|person_properties|url.?filter|filter.?url|optOutCapturingByDefault|requestBatching|current_url|sanitize|^function init\(' $dist/index.js | cut -c1-190 | tail -60
+          grep -iE 'require\(|server event|fetch\(|abort|timeout|tracing' $dist/server.cjs | cut -c1-190 | head -50
+          node -e 'const {analytics}=require("@heycatch/sdk"); analytics.init({projectKey:"hck_pk_XmpBQKlJVE8epobdXVntGoeuNFZpN2w1"});console.log(Object.keys(analytics))'
+          curl -fsSL "https://esm.sh/@heycatch/sdk@0.8.6/es2022/sdk.mjs" > "$RUNNER_TEMP/sdk.mjs"
+          wc -c "$RUNNER_TEMP/sdk.mjs" "$dist/server.cjs"
+          head -c 180 "$RUNNER_TEMP/sdk.mjs"
+          tail -c 520 "$RUNNER_TEMP/sdk.mjs"
