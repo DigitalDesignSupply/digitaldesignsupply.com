@@ -1958,7 +1958,6 @@ const furnitureTemplate=catalogTemplate(cardCatalog.map(p=>{
  return p.id==='gold'?{...p,image:'/preview/catalog/gold.webp'}:p;
 }));
 const promo=require('./promo.cjs');
-const sharing=require('./sharing.cjs').createSharing(storefrontCatalog,storeDomain,shopCollection,p=>productSpecs(p,'data').intro);
 
 const seoEscape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Product specs are also used in the server-rendered pages, with the same HTML escaping.
@@ -1976,10 +1975,10 @@ const seoImage=p=>{
  return /^\/preview\/[a-z0-9-]+\.(?:jpg|png|webp|svg)$/.test(p.image)?p.image:'';
 };
 const seoGroups=[
- {path:'/3d-furniture',title:'3D Furniture Models for SketchUp & Blender',heading:'3D furniture models',description:'Download digital chair, sofa and patio furniture models for SketchUp, Blender and other 3D software. Explore matching images and CAD drawings where included.',intro:'Build furnished scenes without modeling each chair, sofa or table from scratch. Our furniture assets are designed for scenic designers, interior designers, architectural visualizers and 3D artists. Select a model for its exact available file formats, dimensions and matching views.',filter:p=>p.category==='Furniture'},
- {path:'/set-design-assets',title:'Scenic & Set Design Assets for Theatre and Film',heading:'Scenic and set design assets',description:'Digital scenery, furniture, wallpaper, ornament and drafting resources for theatrical scenic design, film production design and immersive environments.',intro:'Develop stage sets, film environments and immersive spaces with digital assets built by designers, for designers. Explore furniture for blocking and renderings, architectural railings, and decorative patterns and ornament for concept boards and scenic artwork. Review each asset’s file formats before purchase.',filter:p=>p.category==='Furniture'||['Architecture','Ornament','Wallpaper','Bundles','Lighting'].includes(p.category)},
- {path:'/landscape-design-assets',title:'Outdoor Furniture 3D Models & Landscape Design Assets',heading:'Outdoor and landscape design assets',description:'Outdoor patio dining furniture models and architectural details for garden, terrace, courtyard and landscape visualization. Explore SketchUp, Blender, CAD and PNG formats where available.',intro:'Furnish patios, courtyards, terraces and garden scenes with digital outdoor furniture and architectural details. Our current landscape visualization selection focuses on patio seating, tables, dining sets and railing artwork rather than plant, terrain or site-survey models.',filter:p=>p.room==='Outdoor'||p.id==='railings'},
- {path:'/cad-drafting-assets',title:'CAD Furniture Drawings & 2D Design Assets',heading:'CAD and drafting assets',description:'Explore furniture packs with DXF CAD views and transparent PNGs for technical drafting, presentation and visualization.',intro:'Move between presentation and technical documentation with matching CAD and image assets. These furniture packs list DXF drawings and digital images as included formats. Check the exact views, dimensions and scale on each product page.',filter:p=>p.category==='Furniture'&&/\bDXF\b/i.test(p.desc||'')}
+ {path:'/3d-furniture',title:'3D Furniture Models for SketchUp',socialTitle:'3D Furniture Models for SketchUp & Blender',heading:'3D furniture models',description:'Download digital chair, sofa and patio furniture models for SketchUp, Blender and other 3D software. Explore matching images and CAD drawings where included.',intro:'Build furnished scenes without modeling each chair, sofa or table from scratch. Our furniture assets are designed for scenic designers, interior designers, architectural visualizers and 3D artists. Select a model for its exact available file formats, dimensions and matching views.',filter:p=>p.category==='Furniture'},
+ {path:'/set-design-assets',title:'Set Design Assets for Theatre & Film',socialTitle:'Scenic & Set Design Assets for Theatre and Film',heading:'Scenic and set design assets',description:'Digital scenery, furniture, wallpaper, ornament and drafting resources for theatrical scenic design, film production design and immersive environments.',intro:'Develop stage sets, film environments and immersive spaces with digital assets built by designers, for designers. Explore furniture for blocking and renderings, architectural railings, and decorative patterns and ornament for concept boards and scenic artwork. Review each asset’s file formats before purchase.',filter:p=>p.category==='Furniture'||['Architecture','Ornament','Wallpaper','Bundles','Lighting'].includes(p.category)},
+ {path:'/landscape-design-assets',title:'Landscape Design Assets & Furniture',socialTitle:'Outdoor Furniture 3D Models & Landscape Design Assets',heading:'Outdoor and landscape design assets',description:'Outdoor patio dining furniture models and architectural details for garden, terrace, courtyard and landscape visualization. Explore SketchUp, Blender, CAD and PNG formats where available.',intro:'Furnish patios, courtyards, terraces and garden scenes with digital outdoor furniture and architectural details. Our current landscape visualization selection focuses on patio seating, tables, dining sets and railing artwork rather than plant, terrain or site-survey models.',filter:p=>p.room==='Outdoor'||p.id==='railings'},
+ {path:'/cad-drafting-assets',title:'CAD Furniture Drawings & PNG Views',socialTitle:'CAD Furniture Drawings & 2D Design Assets',heading:'CAD and drafting assets',description:'Explore furniture packs with DXF CAD views and transparent PNGs for technical drafting, presentation and visualization.',intro:'Move between presentation and technical documentation with matching CAD and image assets. These furniture packs list DXF drawings and digital images as included formats. Check the exact views, dimensions and scale on each product page.',filter:p=>p.category==='Furniture'&&/\bDXF\b/i.test(p.desc||'')}
 ];
 const comparison=require('./furniture-comparison.cjs');
 const seoGuides=[...seoGroups,comparison,comparison.warehouse,licence];
@@ -2197,24 +2196,66 @@ function fileCardsJson(items){
  return JSON.stringify(cards).replace(/</g,'\\u003c');
 }
 
-function productPageTitles(p){
+// Only the HTML title is length-limited. Keep full headings and social cards.
+const titleBrand=' | Digital Design Supply';
+const titleLength=value=>Array.from(value).length;
+const titleBudget=60-titleLength(titleBrand);
+const shortNames=new Map([
+ ['GULLSUDARE Rice Paper Pendant Shade','GULLSUDARE Pendant Shade'],
+ ['Chestnut Chesterfield Living Room Set','Chestnut Chesterfield Set'],
+ ['Stone Gray Modular Sectional with Ottoman','Stone Gray Sectional with Ottoman'],
+ ['Caramel Tufted Mid-Century Armchair','Caramel Mid-Century Armchair'],
+ ['Cognac Leather Rolled-Arm Club Chair','Cognac Leather Club Chair']
+]);
+function productPageTitles(p,warn=console.warn){
  let suffix='';
  if(p.id==='gold')suffix=' – SVG Vector Artwork';
  else if(p.category==='Lighting'||p.category==='Furniture'||shopCollection(p)==='decorative-details')suffix=' 3D Model';
  const fallback=p.id==='sample'?'':' Digital Design Asset';
- return {heading:p.name+suffix,title:p.name+(suffix||fallback)+' | Digital Design Supply'};
+ const heading=p.name+suffix;
+ const original=p.name+(suffix||fallback);
+ const name=p.name.replace(/\s+/g,' ').trim();
+ let compact=shortNames.get(name)||name;
+ if(titleLength(compact)>titleBudget){
+  warn('[c_title] '+p.id+' needs a shorter name ('+titleLength(name)+' characters): '+name);
+  const limit=titleBudget-(suffix===' 3D Model'?3:0);
+  const chars=Array.from(name);
+  const prefix=chars.slice(0,limit).join('').trimEnd();
+  const words=chars[limit]===' '?prefix:prefix.replace(/\s+\S*$/,'');
+  compact=titleLength(words)>=6?words:prefix;
+ }
+ const listingName=titleLength(name)>titleBudget?compact:name;
+ const listingTitle=(titleLength(listingName)<6?listingName+' Download':listingName)+titleBrand;
+ const candidates=[original];
+ if(suffix===' 3D Model')candidates.push(compact+suffix,'3D '+compact);
+ if(p.id==='gold')candidates.push(compact+' – SVG');
+ if(p.category==='Wallpaper')candidates.push(compact+' Wallpaper Pack');
+ candidates.push(compact);
+ const base=candidates.find(s=>titleLength(s)>=6&&titleLength(s)<=titleBudget);
+ return {heading,title:(base||compact+' Asset')+titleBrand,listingTitle,socialTitle:original+titleBrand};
 }
+// Resolve the catalogue once so a new overlong name is flagged once per build.
+const productTitles=new Map(publicListings.map(p=>[p.id,productPageTitles(p)]));
+const sharing=require('./sharing.cjs').createSharing(storefrontCatalog,storeDomain,shopCollection,p=>productSpecs(p,'data').intro,p=>productTitles.get(p.id).listingTitle);
 function seoDescription(p,summary){const base=summary.replace(/\s+/g,' ').trim();const suffix=p.category==='Furniture'?' Digital 3D furniture asset. See included model, image and drafting formats.':' Digital design download for scenic and visual design.'; const all=base+suffix;return all.length<=165?all:all.slice(0,162).replace(/\s+\S*$/,'')+'…'}
-function seoHead(title,desc,canonical,image='',extra=''){
+function seoHead(titles,desc,canonical,image='',extra=''){
+ const {title,socialTitle}=typeof titles==='string'?{title:titles,socialTitle:titles}:titles;
  const e=seoEscape;
  const brand='/social/dds-store.jpg';
  if(!image || /\.svg(?:\?|$)/.test(image)) image=brand;
- const alt=image===brand?'Digital Design Supply — From first concept to final drawing.':title;
+ const alt=image===brand?'Digital Design Supply — From first concept to final drawing.':socialTitle;
  extra+='<meta property="og:image:alt" content="'+e(alt)+'"><meta name="twitter:image:alt" content="'+e(alt)+'">';
  if(image===brand)extra+='<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">';
- return '<title>'+e(title)+'</title><meta name="description" content="'+e(desc)+'"><link rel="canonical" href="'+e(canonical)+'"><meta property="og:type" content="website"><meta property="og:site_name" content="Digital Design Supply"><meta property="og:title" content="'+e(title)+'"><meta property="og:description" content="'+e(desc)+'"><meta property="og:url" content="'+e(canonical)+'"><meta name="twitter:card" content="'+(image?'summary_large_image':'summary')+'">'+(image?'<meta property="og:image" content="'+e(storeDomain+image)+'"><meta name="twitter:image" content="'+e(storeDomain+image)+'">':'')+extra;
+ return '<title>'+e(title)+'</title><meta name="description" content="'+e(desc)+'"><link rel="canonical" href="'+e(canonical)+'"><meta property="og:type" content="website"><meta property="og:site_name" content="Digital Design Supply"><meta property="og:title" content="'+e(socialTitle)+'"><meta property="og:description" content="'+e(desc)+'"><meta property="og:url" content="'+e(canonical)+'"><meta name="twitter:card" content="'+(image?'summary_large_image':'summary')+'">'+(image?'<meta property="og:image" content="'+e(storeDomain+image)+'"><meta name="twitter:image" content="'+e(storeDomain+image)+'">':'')+extra;
 }
 // Register collections once for the shop, its routes and both public indexes.
+const collectionTitles={
+ 'chairs':'3D Chair Models (SketchUp & Blender)',
+ 'sofas':'3D Sofa Models (SketchUp & Blender)',
+ 'tables':'3D Table Models (SketchUp & Blender)',
+ 'bookcases':'3D Bookcase Models for SketchUp',
+ 'decorative-details':'Decorative Details & Ornaments'
+};
 const collectionSlugs=['chairs','sofas','tables','bookcases','decorative-details'];
 const seoCollections=collectionSlugs.map(slug=>({
  path:'/'+slug,heading:slug.replaceAll('-', ' ').replace(/\b[a-z]/g,c=>c.toUpperCase()),
@@ -2359,7 +2400,8 @@ function seoComparisonPage(guide=comparison){
 function seoCategoryPage(group){
  const items=publicListings.filter(group.filter);
  const breadcrumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:storeDomain+'/'},{'@type':'ListItem',position:2,name:group.heading,item:storeDomain+group.path}]};
- return seoPage(group.title+' | Digital Design Supply',group.description,group.path,'<section class="panel"><h1>'+seoEscape(group.heading)+'</h1><p>'+seoEscape(group.intro)+'</p>'+seoCards(items)+'<h2>Browse other design assets</h2>'+seoBrowseLinks()+'</section>',breadcrumbs);
+ const titles={title:group.title+titleBrand,socialTitle:(group.socialTitle||group.title)+titleBrand};
+ return seoPage(titles,group.description,group.path,'<section class="panel"><h1>'+seoEscape(group.heading)+'</h1><p>'+seoEscape(group.intro)+'</p>'+seoCards(items)+'<h2>Browse other design assets</h2>'+seoBrowseLinks()+'</section>',breadcrumbs);
 }
 const formatList=new Intl.ListFormat('en-US');
 function productSchema(p,canCheckout,{intro,groups}=productSpecs(p,'data'),image=seoImage(p)){
@@ -2382,13 +2424,13 @@ function productSchema(p,canCheckout,{intro,groups}=productSpecs(p,'data'),image
 function seoProductPage(p,canCheckout){
  const category=seoCollections.find(g=>g.filter(p))||seoGroups.find(g=>g.path===(p.room==='Outdoor'?'/landscape-design-assets':p.category==='Furniture'?'/3d-furniture':'/set-design-assets'));
  const specs=productSpecs(p,'data');
- const {heading,title}=productPageTitles(p);
+ const titles=productTitles.get(p.id),{heading}=titles;
  const image=seoImage(p),route=productPath(p),description=seoDescription(p,specs.intro);
  const product=productSchema(p,canCheckout,specs,image);
  const breadcrumb={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:storeDomain+'/'},{'@type':'ListItem',position:2,name:category.heading,item:storeDomain+category.path},{'@type':'ListItem',position:3,name:p.name,item:storeDomain+route}]};
  const related=publicListings.filter(x=>x.id!==p.id&&category.filter(x)).slice(0,6);
  const body='<p><a href="/">Home</a> / <a href="'+category.path+'">'+seoEscape(category.heading)+'</a></p><section class="panel seo-detail"><div>'+(image?'<img src="'+seoEscape(image)+'" alt="'+seoEscape(p.name+' digital design asset preview')+'">':'')+'<p class="price">'+seoPrice(p)+'</p><a class="btn" href="'+seoEscape(listingPath(p))+'">View listing &amp; add to bag</a>'+fullSetLinks(p)+'<p class="muted">Digital download only. '+(canCheckout?'Secure checkout on the storefront.':'Checkout is temporarily unavailable.')+'</p></div><div><div class="eyebrow">'+seoEscape(p.era+' / '+p.category)+'</div><h1>'+seoEscape(heading)+'</h1>'+productSpecs(p)+'</div></section><section><h2>More '+seoEscape(category.heading.toLowerCase())+'</h2>'+seoCards(related)+seoBrowseLinks()+'</section>';
- return seoPage(title,description,route,body,[product,breadcrumb],image);
+ return seoPage(titles,description,route,body,[product,breadcrumb],image);
 }
 // Include ungrouped downloads as well as bundles. Retired IDs stay out of
 // both files even when their old orders or release dates still exist.
@@ -2508,11 +2550,12 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
   decorated=decorated.replace(/<link rel="canonical" href="[^"]*">/,()=>'<link rel="canonical" href="'+storeDomain+productPath(product)+'">'+seoJson(productSchema(product,canCheckout)));
  }else{
   const canonical=storeDomain+'/'+collection;
-  const title=collection==='decorative-details'?'Decorative Details & Architectural Ornaments | Digital Design Supply':collection==='bookcases'?'3D Bookcase Models for SketchUp & Blender | Digital Design Supply':collection==='tables'?'3D Table Models for SketchUp & Blender | Digital Design Supply':collection==='chairs'?'3D Chair Models for SketchUp & Blender | Digital Design Supply':collection==='sofas'?'3D Sofa Models for SketchUp & Blender | Digital Design Supply':'3D Models, CAD & Set Design Assets | Digital Design Supply';
+  const socialTitle=collection==='decorative-details'?'Decorative Details & Architectural Ornaments | Digital Design Supply':collection==='bookcases'?'3D Bookcase Models for SketchUp & Blender | Digital Design Supply':collection==='tables'?'3D Table Models for SketchUp & Blender | Digital Design Supply':collection==='chairs'?'3D Chair Models for SketchUp & Blender | Digital Design Supply':collection==='sofas'?'3D Sofa Models for SketchUp & Blender | Digital Design Supply':'3D Models, CAD & Set Design Assets | Digital Design Supply';
+  const title=collectionTitles[collection]?collectionTitles[collection]+titleBrand:socialTitle;
   const description=collection==='decorative-details'?'Shop decorative architectural details, pilaster capitals, cartouches, millwork and ornaments, with coordinated 3D models, CAD and image assets where included.':collection==='bookcases'?'Explore bookcase and bookshelf models for SketchUp and Blender with matching scaled CAD drawings and transparent PNG views.':collection==='tables'?'Shop dining and outdoor table models for SketchUp and Blender with scaled CAD drawings and transparent PNG views.':collection==='chairs'?'Shop digital dining, office, living room and outdoor chair models, with matching CAD and PNG views where included.':collection==='sofas'?'Shop digital sofa and sectional 3D furniture models for rendering, concept development and drafting.':'Shop coordinated 3D furniture models, scenic and set design assets, CAD drawings, textures and transparent images for theatre, film and landscape visualization.';
   let extra=productId?'<meta name="robots" content="noindex, follow">':collection?seoJson(website):homeSchema;
   if(collection&&!productId)extra+=items.map(p=>seoJson(productSchema(p,canCheckout))).join('');
-  decorated=decorated.replace(/<title>[^<]*<\/title><meta name="description" content="[^"]*">/,()=>!productId?seoHead(title,description,canonical,'',extra):'<title>'+seoEscape(title)+'</title><meta name="description" content="'+seoEscape(description)+'"><link rel="canonical" href="'+canonical+'">'+extra);
+  decorated=decorated.replace(/<title>[^<]*<\/title><meta name="description" content="[^"]*">/,()=>!productId?seoHead({title,socialTitle},description,canonical,'',extra):'<title>'+seoEscape(title)+'</title><meta name="description" content="'+seoEscape(description)+'"><link rel="canonical" href="'+canonical+'">'+extra);
  }
  return decorated;
 }
@@ -2747,6 +2790,31 @@ new (require('node:vm').Script)(analyticsScript());
 // below still exercise the real storefront handlers independently.
 const testHomeHtml=storefront(),testChairsHtml=storefront('chairs'),testSofasHtml=storefront('sofas'),testTablesHtml=storefront('tables');
 for(const html of [testHomeHtml,testChairsHtml,testSofasHtml,testTablesHtml]){assert(html.includes('id="websiteShare"'));assert(/<div class="nav-actions"><button[^>]*id="websiteShare"[\s\S]*?<button[^>]*id="cartBtn"/.test(html));assert(!html.includes('aria-label="Share website">Share</button>'));assert(html.includes('navigator.share'));assert(html.includes('navigator.clipboard.writeText'))}
+// Measure decoded text, including the brand, and reject collisions at release.
+const titleOwners=new Map();
+function checkTitle(html,route){
+ const tags=[...html.split('<body',1)[0].matchAll(/<title>([^<]*)<\/title>/g)];
+ assert.equal(tags.length,1,route);
+ const title=tags[0][1].replace(/&(?:amp|lt|gt|quot|#39);/g,s=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'"}[s])).replace(/\s+/g,' ').trim();
+ const n=titleLength(title);
+ assert(n>=30&&n<=60,'[c_title] '+route+' ('+n+'): '+title);
+ assert(!titleOwners.has(title),'[c_title] Duplicate title on '+route+' and '+titleOwners.get(title));
+ titleOwners.set(title,route);
+}
+{
+ const warnings=[];
+ const sample=productPageTitles({id:'test-long',category:'Furniture',name:'Walnut Dining Table with Eight Matching Chairs'},s=>warnings.push(s));
+ assert.equal(warnings.length,1);
+ assert(warnings[0].includes('test-long'));
+ assert(titleLength(sample.title)<=60&&titleLength(sample.listingTitle)<=60);
+ assert.equal(sample.heading,'Walnut Dining Table with Eight Matching Chairs 3D Model');
+}
+checkTitle(testHomeHtml,'/');
+for(const group of seoCollections)checkTitle(storefront(group.path.slice(1)),group.path);
+for(const group of seoGroups)checkTitle(seoCategoryPage(group),group.path);
+for(const guide of [comparison,comparison.warehouse])checkTitle(seoComparisonPage(guide),guide.path);
+checkTitle(licencePage(),licence.path);
+checkTitle(changelogPage(),changelog.path);
 assert(testHomeHtml.includes('3D Models, CAD &amp; Set Design Assets'));
 assert(testHomeHtml.includes('href="/landscape-design-assets"'));
 assert(testChairsHtml.includes('href="/products/amish-shaker-chair"'));
@@ -2811,6 +2879,8 @@ for(const p of publicListings){
  assert(page.includes('href="'+url+'"'));
  assert(seoSitemap().includes(url));
  const shared=storefront(shopCollection(p),p.id,true);
+ checkTitle(page,productPath(p));
+ checkTitle(shared,listingPath(p));
  assert(shared.includes('<link rel="canonical" href="'+url+'">'));
  const blocks=readSchema(page);
  assert.deepEqual(blocks.map(x=>x['@type']),['Product','BreadcrumbList']);
@@ -2851,7 +2921,7 @@ for(const p of publicListings){
  if(p.id==='gold'){
   assert.deepEqual(formats,['SVG','TXT']);
   assert(page.includes('<h1>Gold Acanthus Ornaments – SVG Vector Artwork</h1>'));
-  assert(page.includes('<title>Gold Acanthus Ornaments – SVG Vector Artwork | Digital Design Supply</title>'));
+  assert(page.includes('<title>Gold Acanthus Ornaments – SVG | Digital Design Supply</title>'));
  }
 }
 assert(!seoSitemap().includes('/products/marble'));
@@ -3327,7 +3397,9 @@ if(origin===storeDomain){
 for(const name of ['Chairs','Sofas','Tables','Bookcases']){
  for(const suffix of ['','/']){
   const r=await fetch(base+'/'+name.toLowerCase()+suffix);assert.equal(r.status,200);
-  const body=await r.text();assert(body.includes('<title>3D '+name.slice(0,-1)+' Models for SketchUp &amp; Blender | Digital Design Supply</title>'));
+  const body=await r.text();
+  const expectedTitle=name==='Bookcases'?'3D Bookcase Models for SketchUp':'3D '+name.slice(0,-1)+' Models (SketchUp &amp; Blender)';
+  assert(body.includes('<title>'+expectedTitle+' | Digital Design Supply</title>'));
   assert(body.includes('<h1>'+name+'</h1>'));assert(body.includes('const collectionPage="'+name.toLowerCase()+'";'));
   assert(!body.includes('data:image/webp;base64,'),'Unexpected inline catalog previews');
   assert(body.includes('${tileAttributes(p,index,columns)}'));
@@ -3424,6 +3496,7 @@ for(const suffix of ['','/']){
 }
 {
  const requestPage=await (await fetch(base+'/custom-request')).text();
+ checkTitle(requestPage,'/custom-request');
  assertHomeNav(requestPage);
  assert(requestPage.includes('id="period-brief"')&&requestPage.includes('aria-describedby="period-brief"'));
  assert(requestPage.includes('year and setting')&&requestPage.includes('reference photos or drawings')&&requestPage.includes('mark any estimates'));

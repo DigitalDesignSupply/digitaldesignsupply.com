@@ -8,7 +8,7 @@ const escapeHTML = value => String(value).replace(/[&<>"']/g, c =>
 
 // Use the public listing only. Never derive a shared URL from location.href,
 // checkout data, a request header or a customer-supplied query string.
-function createSharing(listings, domain, collectionFor, summaryFor) {
+function createSharing(listings, domain, collectionFor, summaryFor, listingTitleFor) {
   const byId = new Map();
   const art = new Map();
   const brand = '/social/dds-store.jpg';
@@ -31,7 +31,7 @@ function createSharing(listings, domain, collectionFor, summaryFor) {
     const summary = summaryFor(p).replace(/\s+/g,' ').trim();
     const description = escapeHTML(summary.length > 180 ? summary.slice(0,177).replace(/\s+\S*$/, '') + '…' : summary);
     const tags = [
-      '<title>' + title + '</title>',
+      '<title>' + escapeHTML(listingTitleFor(p)) + '</title>',
       '<meta name="description" content="' + description + '">',
       '<link rel="canonical" href="' + url + '">',
       '<meta property="og:type" content="website">',
