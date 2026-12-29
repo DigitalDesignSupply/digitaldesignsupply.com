@@ -2138,8 +2138,8 @@ function productCardFiles(p){
 const fileCards=Object.fromEntries(publicListings.map(p=>[p.id,productCardFiles(p)]));
 function periodNote(collection){
  const detail=collection==='chairs'
-  ?'We modeled the Victorian and Shaker chairs from reference photos. See each card for dimensions.'
-  :'Model cards show sources and dimensions, including estimates from reference photos.';
+  ?'We modeled the Victorian and Shaker chairs from reference photos. Both cards show estimated dimensions.'
+  :'We use photos and drawings of real pieces to match period details. Each model card lists its source and dimensions.';
  return '<p id="period-note"><strong>Period labels describe the style.</strong> '+detail+'</p>';
 }
 const periodStyle=`<style>
@@ -2152,7 +2152,7 @@ const periodStyle=`<style>
 // Keep photo estimates and model dimensions distinct from published product sizes.
 const modelReferences={
  [CHAIR_LISTING.id]:{source:'Reference photo of the ladder-back chair',estimate:true,size:'18.1″ W × 20.1″ D × 43.1″ H'},
- [CANE_LISTING.id]:{source:'Reference photo and CAD elevations. The model omits the casters.'},
+ [CANE_LISTING.id]:{source:'Reference photo and CAD elevations. The model omits the casters.',estimate:true},
  [WINGBACK_LISTING.id]:{source:'Reference photo',estimate:true},
  [BENTWOOD_LISTING.id]:{source:'Reference photo',estimate:true},
  [CLUB_LISTING.id]:{source:'Front photo of the chair',estimate:true},
@@ -2821,10 +2821,11 @@ for(const {path,filter} of seoCollections){
   if(spec.reference)assert(card.includes('href="'+esc(spec.reference)+'"'),p.id);
  }
  if(path==='/chairs'){
-  assert(html.includes('Victorian and Shaker chairs from reference photos'));
+  assert(html.includes('Victorian and Shaker chairs from reference photos. Both cards show estimated dimensions.'));
   assert(cards[CHAIR_LISTING.id].includes('<b>Estimated size</b> 18.1″ W × 20.1″ D × 43.1″ H'));
+  assert(cards[CANE_LISTING.id].includes('<b>Estimated size</b> 26.3″ W × 27.4″ D × 41″ H'));
   assert(cards[CANE_LISTING.id].includes('Reference photo and CAD elevations'));
- }
+ }else assert(html.includes('Each model card lists its source and dimensions.'));
  assert(!html.includes('See each product for its complete list of included formats.'));
  assert(html.includes('${fileCards[p.id]||""}<div class="card-actions">'));
 }
@@ -3314,7 +3315,7 @@ for(const suffix of ['','/']){
  const requestPage=await (await fetch(base+'/custom-request')).text();
  assertHomeNav(requestPage);
  assert(requestPage.includes('id="period-brief"')&&requestPage.includes('aria-describedby="period-brief"'));
- assert(requestPage.includes('year and setting')&&requestPage.includes('reference photos and dimensions'));
+ assert(requestPage.includes('year and setting')&&requestPage.includes('reference photos or drawings')&&requestPage.includes('mark any estimates'));
  assert(hasShopFooter(requestPage));
  assert(hasCompareNav(requestPage));
  const missing=await fetch(base+'/products/not-a-real-product',{headers:{Accept:'text/html'}});
