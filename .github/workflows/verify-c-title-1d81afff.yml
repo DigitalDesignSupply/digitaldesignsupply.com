@@ -1,0 +1,59 @@
+name: Verify DDS page titles
+on:
+  push:
+    branches: [verify-c-title-1d81afff]
+permissions: {}
+jobs:
+  titles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Read public titles
+        shell: python
+        run: |
+          from html import unescape
+          from urllib.request import Request, urlopen
+          from urllib.parse import urlsplit
+          from xml.etree.ElementTree import fromstring
+          import re, sys, time, collections, json
+          
+          site = 'https://digitaldesignsupply.com'
+          audit = ["/chairs","/sofas","/tables","/bookcases","/decorative-details","/3d-furniture","/set-design-assets","/landscape-design-assets","/cad-drafting-assets","/products/gullsudare-pendant-shade","/products/low-arm-sectional-with-chaise","/products/chestnut-chesterfield-armchair","/products/chestnut-chesterfield-loveseat","/products/chestnut-chesterfield-set","/products/carved-scroll-pilaster-capital","/products/geometric-half-moon-bookcase-set","/products/antinomia-dining-table","/products/lyncohome-walnut-lift-top-coffee-table","/products/antique-bronze-patio-dining-set","/products/flows-3-seater-outdoor-sofa","/products/stone-gray-cloud-sectional-with-ottoman","/products/cognac-tufted-mid-century-sofa","/products/cognac-leather-rolled-arm-sofa","/products/caramel-tufted-mid-century-armchair","/products/black-quilted-executive-chair"]
+          def read(path):
+              assert path.startswith('/') and not path.startswith('//')
+              for i in range(4):
+                  try:
+                      req = Request(site+path, headers={'User-Agent':'DDS-Title-Check-Bot/1.0', 'Cache-Control':'no-cache'})
+                      with urlopen(req,timeout=18) as res:
+                          assert res.status == 200 and res.url == site+path, (res.status,res.url)
+                          return res.read().decode('utf-8')
+                  except Exception:
+                      if i==3: raise
+                      time.sleep(2**i)
+          
+          def title(path):
+              page = read(path)
+              match = re.findall(r'<title>(.*?)</title>',page.split('<body',1)[0],re.I|re.S)
+              assert len(match)==1, (path,match)
+              name = ' '.join(unescape(match[0]).split())
+              return name,page
+          paths = [e.text[len(site):] for e in fromstring(read('/sitemap.xml')).findall('.//{*}loc') if e.text.startswith(site+'/')]
+          assert paths and set(audit).issubset(paths), set(audit)-set(paths)
+          results = {}
+          aliases = []
+          for path in paths:
+              name,page=title(path)
+              results[path]=name
+              print('TITLE',len(name),path,name,flush=True)
+              if path.startswith('/products/'):
+                  link = re.search(r'href="(/(?:[a-z-]+)?\?product=[a-z0-9-]+)"',page)
+                  assert link, path
+                  aliases.append(link.group(1))
+          dupes=[k for k,v in collections.Counter(results.values()).items() if v>1]
+          bad=[k for k,v in results.items() if not 30<=len(v)<=60]
+          print('SUMMARY',len(results),'pages',len(bad),'bad',dupes,'duplicates')
+          for path in aliases:
+              name,page=title(path)
+              print('SHARE',len(name),path,name,flush=True)
+              if not 30<=len(name)<=60:bad.append(path)
+          print('SHARES',len(aliases),'checked',len(bad),'bad total')
