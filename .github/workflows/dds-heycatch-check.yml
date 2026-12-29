@@ -1,24 +1,64 @@
-name: Verify HeyCatch integration
+name: Verify public DDS HeyCatch deployment
 on:
   push:
     branches: [verify-heycatch-dds-20261229]
-permissions:
-  contents: read
+permissions: {}
 jobs:
-  storefront:
+  public:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          persist-credentials: false
-      - name: Verify pinned SDK and storefront tests
+      - name: Check the public app, channel redirects and pinned SDK
+        shell: python
         run: |
-          node -v
-          node --check backend/production.cjs
-          node --check backend/heycatch-client.mjs
-          node --check backend/sandbox.cjs
-          npm ci --omit=dev --ignore-scripts --no-audit --no-fund
-          node -e 'const sdk=require("@heycatch/sdk"); console.log("HeyCatch target",sdk.STAGE,sdk.SDK_VERSION);if(sdk.STAGE!=="prod"||sdk.SDK_VERSION!==require("./package.json").dependencies["@heycatch/sdk"])process.exit(1)'
-          node --test backend/*.test.cjs
-          PUBLIC_ORIGIN=https://digitaldesignsupply.com node backend/production.cjs --self-test
+          import http.client, time, json, re, base64, hashlib
+          from xml.etree import ElementTree as ET
+          from urllib.parse import urlsplit
+          def request(path, method='GET', host='digitaldesignsupply.com'):
+              for attempt in range(3):
+                  conn = http.client.HTTPSConnection(host, timeout=15)
+                  try:
+                      conn.request(method, path, headers={'User-Agent':'DDS-Deployment-Check-Bot/1.0', 'Cache-Control':'no-cache'})
+                      r=conn.getresponse()
+                      if r.status < 500 or attempt == 2:
+                          return r.status, dict((k.lower(), v) for k,v in r.getheaders()), r.read().decode()
+                  except OSError:
+                      if attempt == 2: raise
+                  finally: conn.close()
+                  time.sleep(1)
+          sources={'x':'x','f':'facebook','i':'instagram','r':'reddit','l':'linkedin','t':'tiktok','y':'youtube','h':'threads','p':'pinterest'}
+          for _ in range(52):
+              status, h, body = request('/x')
+              if status == 302 and 'utm_source=x' in h.get('location',''): break
+              time.sleep(5)
+          print('Live /x',status,h.get('location'))
+          print('Live version', request('/changelog','HEAD')[1].get('x-catalogue-revision'))
+          state=json.loads(request('/healthz')[2])
+          print('Health',state.get('status'),'checkout',state.get('checkoutEnabled'))
+          assert state.get('status')=='ok'
+          for c in 'xfirltyhpabcdegjkmnoqsuvwz0123456789':
+              target='/?'+('utm_source='+sources[c]+'&' if c in sources else '')+'utm_campaign=heycatch&utm_content='+c
+              status,h,body = request('/'+c)
+              assert status==302 and h.get('location')==target, (c,status,h.get('location'))
+          print('All 36 live channel shortcuts verified.')
+          sitemap=ET.fromstring(request('/sitemap.xml')[2])
+          pages=[urlsplit(x.text).path for x in sitemap.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+          assert '/chairs' in pages and '/custom-request' in pages and '/' in pages
+          pages += ['/feedback','/feedback/thanks','/recover']
+          for path in pages:
+              assert re.fullmatch('/[a-z0-9/-]*',path)
+              status, h, html = request(path)
+              assert status==200, (path,status)
+              head=html.split('</head>',1)[0]
+              assert head.count('analytics.init(')==1 and html.count('analytics.init(')==1,path
+              code=next(s for s in re.findall(r'<script type="module">([\s\S]*?)</script>',head) if 'analytics.init(' in s)
+              assert "import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.6'" in code and "projectKey: 'hck_pk_XmpBQKlJVE8epobdXVntGoeuNFZpN2w1'" in code and 'requestBatching: false' in code
+              policy=h.get('content-security-policy','')
+              if policy:
+                  digest=base64.b64encode(hashlib.sha256(code.encode()).digest()).decode()
+                  script=next(d for d in policy.split(';') if 'script-src' in d)
+                  assert 'https://esm.sh' in script and 'sha256-'+digest in script and 'in.heycatch.ai' not in script
+                  assert "connect-src 'self' https://in.heycatch.ai" in policy
+          print('Single matching install in HTML head, valid CSP where used:',len(pages),'public pages and forms.')
+          assert 'analytics.init(' not in request('/dds-measure')[2]
+          print('No additional tracker in the existing GA frame.')
