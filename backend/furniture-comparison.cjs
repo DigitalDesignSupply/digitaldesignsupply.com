@@ -138,7 +138,7 @@ function render({chair, chairPath, price, setPrice, previews, formats, skp, esca
   const body = `<article class="panel compare">
     ${breadcrumb}
     <h1>${heading}</h1>
-    <p class="intro">All three Chesterfield armchairs come with a 3D model. Only the ${price} Digital Design Supply pack lists both transparent PNGs for your mood board and a scaled DXF for your ground plan.</p>
+    <p class="intro">A coordinated furniture pack is a 3D model bundled with matching images or drawings of the same piece. All three Chesterfield armchairs come with a 3D model. Only the ${price} Digital Design Supply pack lists both transparent PNGs for your mood board and a scaled DXF for your ground plan.</p>
     <h2 id="chairs">Price and file formats</h2>
     <p>We checked these three listings on <time datetime="2026-12-28">December 28, 2026</time>. Prices are in USD and vary by listing.</p>
     ${formatTable(listings)}
@@ -175,7 +175,7 @@ function renderWarehouse({chair, chairPath, price, skp, escape}) {
   const body = `<article class="panel compare">
     ${breadcrumb}
     <h1>${warehouse.heading}</h1>
-    <p class="intro">Trying out a seating layout in SketchUp? Start with a free 3D Warehouse model. If you also need a cutout for your mood board and a scaled plan and elevation, look for a pack that includes all three views of the same chair.</p>
+    <p class="intro">3D Warehouse is a library of 3D models for SketchUp. A coordinated furniture pack is a download that pairs a model with matching files, such as a cutout for your mood board and a scaled plan and elevation of the same chair.</p>
     <h2 id="downloads">Which files will you need to make?</h2>
     <p>3D Warehouse downloads vary. This example compares a SketchUp model on its own with the ${price} Chestnut Chesterfield Armchair pack.</p>
     ${detailTable('downloads', ['3D Warehouse', 'Digital Design Supply'], rows)}
