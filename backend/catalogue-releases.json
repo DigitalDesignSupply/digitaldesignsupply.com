@@ -6,7 +6,9 @@
     ]
   },
   "2026-12-27": {
-    "collections": ["/decorative-details"],
+    "collections": [
+      "/decorative-details"
+    ],
     "packs": [
       "barley-twist-oak-newel-post",
       "flat-cap-oak-newel-post",
@@ -26,11 +28,17 @@
     ]
   },
   "2026-12-25": {
-    "collections": ["/bookcases"],
-    "packs": ["geometric-half-moon-bookcase-set"]
+    "collections": [
+      "/bookcases"
+    ],
+    "packs": [
+      "geometric-half-moon-bookcase-set"
+    ]
   },
   "2026-12-24": {
-    "collections": ["/tables"],
+    "collections": [
+      "/tables"
+    ],
     "packs": [
       "lyncohome-walnut-lift-top-coffee-table",
       "sunmory-tree-bookcase",
@@ -49,7 +57,10 @@
     ]
   },
   "2026-12-23": {
-    "collections": ["/sofas", "/chairs"],
+    "collections": [
+      "/sofas",
+      "/chairs"
+    ],
     "packs": [
       "black-quilted-executive-chair",
       "stone-gray-cloud-sectional-with-ottoman",
@@ -59,15 +70,30 @@
     ]
   },
   "2026-12-21": {
-    "packs": ["cognac-leather-rolled-arm-club-chair", "victorian-cane-back-armchair"]
+    "packs": [
+      "cognac-leather-rolled-arm-club-chair",
+      "victorian-cane-back-armchair"
+    ]
   },
   "2026-12-20": {
-    "packs": ["burgundy-wingback-chair"]
+    "packs": [
+      "burgundy-wingback-chair"
+    ]
   },
   "2026-12-19": {
-    "packs": ["amish-shaker-chair"]
+    "packs": [
+      "amish-shaker-chair"
+    ]
   },
   "2026-12-16": {
-    "packs": ["floral-archive", "gold"]
+    "packs": [
+      "floral-archive",
+      "gold"
+    ]
+  },
+  "2026-12-29": {
+    "packs": [
+      "gullsudare-pendant-shade"
+    ]
   }
 }
