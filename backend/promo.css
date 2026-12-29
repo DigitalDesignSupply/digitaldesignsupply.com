@@ -64,3 +64,54 @@
   .dds-film.blocked:not(:fullscreen) .dds-film-tools button {height:32px;min-width:24px}
   .dds-film.blocked:not(:fullscreen) [data-sound] {flex:1 0 auto;padding:0 4px;justify-content:center}
 }
+
+/* The four small previews form a single link below the promo. */
+.study-link {
+  display:grid;grid-template-columns:minmax(230px,1.5fr) repeat(4,1fr);
+  align-items:center;gap:clamp(8px,1.5vw,24px);line-height:1.35;
+}
+.study-link strong {display:block;color:var(--gold);font-size:clamp(16px,1.5vw,20px);letter-spacing:-.025em}
+.study-link:hover strong,.study-link:focus-visible strong {text-decoration:underline;text-underline-offset:4px}
+.study-summary {display:block;max-width:34ch;margin-top:5px;color:#e0ece6;font-size:13px}
+.study-step {display:flex;align-items:center;gap:10px;color:var(--paper);font-weight:650;font-size:14px}
+.study-step img {width:48%;height:auto;border-radius:5px}
+.study {scroll-margin-top:110px;outline:none}
+.study::after {content:"";display:block;border-bottom:1px solid var(--line);margin:clamp(32px,4vw,56px) 0}
+.study-head,.study-pack {display:flex;gap:24px;align-items:center;justify-content:space-between}
+.study-credit {color:var(--teal);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.study h2 {margin:6px 0 10px}
+.study p {margin:0;max-width:71ch;color:#425149;font-size:16px;text-wrap:pretty}
+.study-count {font-size:13px;color:#425149;max-width:34ch;border-left:3px solid #789332;padding-left:14px}
+.study-count strong {display:block;color:var(--teal);font-size:19px;letter-spacing:-.02em}
+.study-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.6vw,24px);margin:24px 0}
+.study figure {margin:0}
+.study-image {display:block;position:relative;cursor:zoom-in;border-radius:var(--radius);background:var(--surface)}
+.study-image img {display:block;width:100%;height:auto;border-radius:inherit;outline:1px solid #153b3520;outline-offset:-1px}
+.study-image svg {position:absolute;right:8px;top:8px;width:32px;padding:6px;border-radius:50%;background:var(--teal);stroke:white;fill:none;stroke-width:1.8}
+.study-image:is(:hover,:focus-visible) svg {background:var(--gold);stroke:var(--teal)}
+.study figcaption {font-size:14px;line-height:1.52;color:#425149}
+.study h3 {display:flex;align-items:center;gap:10px;margin:14px 0 5px;font-size:19px;letter-spacing:-.025em;color:var(--teal)}
+.study h3 span {border-bottom:2px solid #aec34e;font-size:13px;letter-spacing:.06em}
+.study-pack {justify-content:start;color:#425149;font-size:14px;gap:14px;flex-wrap:wrap}
+.study-pack .btn {gap:10px}
+@media(max-width:1100px) {
+  .study-step {flex-direction:column;font-size:13px;gap:5px}
+  .study-step img {width:min(90px,100%)}
+  .study-grid {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+}
+@media(max-width:760px) {
+  .study-link {grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+  .study-link>span:first-child {grid-column:1/-1}
+  .study-summary {display:none}
+  .study-step {font-size:clamp(11px,3vw,13px)}
+  .study-head {align-items:start;flex-direction:column;gap:16px}
+  .study h2 {font-size:32px}
+  .study p {font-size:15px}
+  .study-pack {gap:10px}
+}
+@media(max-width:580px) {
+  .study-credit {font-size:11px;letter-spacing:.065em}
+  .study-grid {grid-template-columns:1fr;margin:20px 0}
+  .study-image svg {width:36px}
+  .study h3 {margin-top:10px}
+}
