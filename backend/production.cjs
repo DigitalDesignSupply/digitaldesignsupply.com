@@ -809,7 +809,10 @@ function analyticsDevice(ua){
 }
 function analyticsScript(){
  const guidePaths=seoGuides.map(g=>g.path);
- return '('+analyticsBrowser.toString()+')('+JSON.stringify(attributionCampaigns)+','+normalizeTraffic.toString()+','+coarseReferrer.toString()+','+JSON.stringify(Object.fromEntries(Object.values(PRODUCTS).map(p=>[p.id,[p.name,p.amount]]))).replaceAll('<','\\u003c')+','+JSON.stringify(guidePaths)+');';
+ // Keep retired order records on the server, out of the public page source.
+ const campaigns=attributionCampaigns.filter(id=>id!=='sample'&&id!=='free-sample');
+ const products=Object.values(PRODUCTS).filter(p=>p.id!=='sample');
+ return '('+analyticsBrowser.toString()+')('+JSON.stringify(campaigns)+','+normalizeTraffic.toString()+','+coarseReferrer.toString()+','+JSON.stringify(Object.fromEntries(products.map(p=>[p.id,[p.name,p.amount]]))).replaceAll('<','\\u003c')+','+JSON.stringify(guidePaths)+');';
 }
 async function receiveAnalytics(req,res){
  const finish=()=>{res.writeHead(204,headers);res.end()};
@@ -892,7 +895,7 @@ function analyticsBrowser(campaigns,normalize,referrerCategory,products,guidePat
   const items=ids.filter(key=>Object.hasOwn(products,key)).map(key=>({item_id:key,item_name:products[key][0],price:products[key][1]/100,quantity:1}));
   if(items.length)emit(name,{currency:'USD',value:items.reduce((n,p)=>n+Math.round(p.price*100),0)/100,items,...extra});
  }
- window.ddsCheckout=ids=>commerce('begin_checkout',ids);window.ddsFreeDownload=()=>{emit('file_download',{file_name:'free-sample',file_extension:'zip'})};
+ window.ddsCheckout=ids=>commerce('begin_checkout',ids);
 
  let queue=Promise.resolve();
  const params=new URLSearchParams(location.search);
@@ -1299,10 +1302,6 @@ function productSpecs(p,mode='html') {
     marble:{
       intro:'A deep teal surface with a marbled pattern.',
       size:'1254 × 1254 px',download:'2.2 MB',groups:[['Included file',[['PNG','One marble texture']]]]
-    },
-    sample:{
-      intro:'Try the sage damask pattern in two formats.',
-      download:'393 KB ZIP',groups:[['Included files',[['PNG','2400 × 2400 px artwork'],['SVG','Sage damask artwork'],['TXT','License']]]]
     },
     'metal-bundle':{
       intro:'Gold ornament, railings and decorative accents for period interiors.',
@@ -1893,7 +1892,7 @@ function bestValueBundle(listings){
 }
 const bestBundle=bestValueBundle(storefrontCatalog);
 const cardCatalog=storefrontCatalog.map(p=>p.active?{...p,priceNote:cardPriceNote(p),bestValue:p===bestBundle}:p);
-const storeTemplate=(template.slice(0,seedStart)+JSON.stringify(cardCatalog).replaceAll('<','\\u003c')+template.slice(seedEnd)).replace(/<button\b[^>]*data-open="sample"[^>]*>[^<]*<\/button>/g,'');
+const storeTemplate=template.slice(0,seedStart)+JSON.stringify(cardCatalog).replaceAll('<','\\u003c')+template.slice(seedEnd);
 
 const publicTemplate=storeTemplate
  .replace('<button id="adminBtn"',button=>licenceLink+button)
@@ -2238,13 +2237,12 @@ function storefront(collection='',productId=null){
    .replace('</div></div></div></section>\n<section class="section" id="shop">','</div></div><div class="workflow" aria-label="The complete design workflow"><div class="workflow-stage"><strong>Concept</strong><span class="workflow-desktop">Explore ideas and build mood boards with reference images and textures.</span><span class="workflow-mobile">Images &amp; textures</span></div><div class="workflow-stage"><strong>3D modeling</strong><span class="workflow-desktop">Develop your design with ready-to-use models in multiple formats.</span><span class="workflow-mobile">Multi-format models</span></div><div class="workflow-stage"><strong>Rendering</strong><span class="workflow-desktop">Bring your vision to life with textured models and transparent image assets.</span><span class="workflow-mobile">Textured models &amp; PNGs</span></div><div class="workflow-stage"><strong>Drafting</strong><span class="workflow-desktop">Communicate your design with matching, scaled CAD views.</span><span class="workflow-mobile">Scaled CAD views</span></div></div><p class="workflow-note"><span class="workflow-desktop">Our multi-format furniture packs bring these stages together. Included formats vary by product.</span><span class="workflow-mobile">Coordinated furniture packs. Formats vary by product.</span><a href="'+comparison.path+'">Compare DDS with 3dsky and TurboSquid <span aria-hidden="true">→</span></a></p></div></section>\n<section class="section" id="shop">')
    .replace('<h2>Built for the creative process.</h2>','<h2>One asset. Every stage of design.</h2>')
    .replace('Digital Design Supply brings together digital design resources for scenic designers, production designers, artists and visual storytellers.','Digital Design Supply was created by designers, for designers. We know that a single project moves between inspiration, 3D modeling, visualization and technical drafting. You shouldn’t have to source the same object again at every stage.')
-   .replace('Browse a collection, combine styles or preview the free sample collection.','Our furniture packs include 3D models and transparent PNG views. Each card shows which views also come as scaled DXF drawings. Many of these files come from the same master model, so the piece you use in a rendering matches the one in your drawing.')
    .replace('<title>Digital Design Supply | Digital design assets created by designers, for designers.</title>','<title>Digital Design Supply | Design Assets from Concept to Drafting</title>')
    .replace('<meta name="description" content="Digital design assets created by designers, for designers.">','<meta name="description" content="Digital design assets created by designers, for designers. Coordinated 3D models, transparent images and CAD drawings support concept development, modeling, rendering and drafting.">');
  }else{
   raw=raw.replace('<span id="count" aria-live="polite"></span></div><div class="filters"','<span id="count" aria-live="polite"></span></div><p class="collection-intro"><strong>'+importPromise+'</strong> We tested FBX and OBJ imports in Blender 4.3. '+licenceLink+'</p><div class="filters"');
  }
- const script='<script>catalog=SEED;bag=bag.filter(id=>catalog.some(p=>p.id===id&&p.active));save("sf-bag",bag);const originalCart=cart;cart=function(){originalCart();const b=$("checkout");if(b){b.textContent="Checkout";const p=b.parentElement.querySelector("p.muted");if(p)p.textContent="USD · digital downloads after verified checkout."}};$("cartBtn").onclick=cart;checkout=async function(){const msg=$("checkoutMessage"),b=$("checkout");b.disabled=true;try{window.ddsCheckout(bag)}catch{}try{const requestId=crypto.randomUUID();const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ids:bag,requestId})});const d=await r.json();if(!r.ok)throw Error(d.error);if(d.url==="/free-sample"){try{window.ddsFreeDownload()}catch{}}location.assign(d.url)}catch(e){msg.textContent=e.message;b.disabled=false}};const owner=$("adminBtn");if(owner)owner.style.display="none";$("demoBanner").textContent='+JSON.stringify(enabled()?'Secure Stripe checkout · instant digital delivery.':'Checkout is temporarily closed.')+';initFilters();render();</script>';
+ const script='<script>catalog=SEED;bag=bag.filter(id=>catalog.some(p=>p.id===id&&p.active));save("sf-bag",bag);const originalCart=cart;cart=function(){originalCart();const b=$("checkout");if(b){b.textContent="Checkout";const p=b.parentElement.querySelector("p.muted");if(p)p.textContent="USD · digital downloads after verified checkout."}};$("cartBtn").onclick=cart;checkout=async function(){const msg=$("checkoutMessage"),b=$("checkout");b.disabled=true;try{window.ddsCheckout(bag)}catch{}try{const requestId=crypto.randomUUID();const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ids:bag,requestId})});const d=await r.json();if(!r.ok)throw Error(d.error);location.assign(d.url)}catch(e){msg.textContent=e.message;b.disabled=false}};const owner=$("adminBtn");if(owner)owner.style.display="none";$("demoBanner").textContent='+JSON.stringify(enabled()?'Secure Stripe checkout · instant digital delivery.':'Checkout is temporarily closed.')+';initFilters();render();</script>';
  raw=raw.replace(/<footer\b/i,()=>feedbackInvite+'<footer').replace(/function track\(type,id=''\)\{[^\n]+\}/,()=> 'function track(type,id=\'\'){if(window.sfAnalytics)window.sfAnalytics(type,id);else (window.sfPendingAnalytics=window.sfPendingAnalytics||[]).push([type,id])}').replace('</body>',script+'<script>('+productImageViewer.toString()+')();</script>'+analyticsNotice+'<script>'+analyticsScript()+'for(const a of (window.sfPendingAnalytics||[]))window.sfAnalytics(...a);delete window.sfPendingAnalytics;</script><script>('+installWebsiteShare.toString()+')();</script></body>');
  raw=raw.replace('</head>',()=>seoStyles+(collection?'':'<meta name="google-site-verification" content="gWCZIO1Kxx2k1DbDAsIvuOODFqIVJ4X3ebeufmwTCG0">')+'</head>').replace('<section class="section bundle-section" id="bundles">',()=>seoDirectory(collection)+'<section class="section bundle-section" id="bundles">');
  raw=raw.replace('</head>',`<style>
@@ -2397,7 +2395,7 @@ await preflight(items,call,storage);
 const s=await call('POST','checkout/sessions',checkoutForm(browser,items,req.headers.origin),'sf-prod-'+hash(browser+':'+d.requestId+':'+d.ids.join(',')));
 if(!sessionItems(s,browser)||typeof s.url!=='string'||!s.url.startsWith('https://checkout.stripe.com/'))throw Error('Invalid checkout session');
 res.setHeader('Set-Cookie','sf_prod='+browser+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800');event((req.headers['user-agent']==='StudioSupply-Synthetic-Monitor/1.0'&&internalTraffic(req))?'synthetic_checkout_started':'checkout_started',{order:orderRef(s.id),amount:total(items),products:items.map(p=>p.id)});return json(res,200,{url:s.url})}
-if(u.pathname==='/free-sample')return json(res,410,{error:'Sample retired.'});
+if(u.pathname==='/free-sample')return json(res,410,{error:'This download is no longer available.'});
 
 if(req.method==='GET'&&u.pathname==='/checkout/return'){
 stage='order confirmation';const id=u.searchParams.get('session_id'),recovered=recoveryId(recoveryCookie(req))===id&&validSession(id),order=isConfigured()&&await verifyOrder(id,browser,call,recovered);if(!order){event((req.headers['user-agent']==='StudioSupply-Synthetic-Monitor/1.0'&&internalTraffic(req))?'synthetic_order_verification_denied':'order_verification_denied');return page(res,403,'<div class="eyebrow">Order verification</div><h1>Order access not verified</h1><p>Use the original checkout browser or open the private link from your order receipt. If payment is pending, reload after confirmation.</p><a href="/">Return to Digital Design Supply</a>')}
@@ -2600,7 +2598,11 @@ assert.equal(checkoutForm(browser,itemsFor([WINGBACK_LISTING.id])).get('line_ite
 const chairs=[CHESTNUT_ARMCHAIR,SPOOL201,PATIO_CHAIR,CARAMEL_LISTING,EXECUTIVE_LISTING,BENTWOOD_LISTING,CLUB_LISTING,CANE_LISTING,WINGBACK_LISTING,CHAIR_LISTING];
 const sofas=[LOW_ARM_SECTIONAL,BLUE_CHAISE,CHESTNUT_LOVESEAT,CHESTNUT_SOFA,SPOOL202,FLOWS,SECTIONAL_LISTING,TUFTED_LISTING,SOFA_LISTING];
 assert(testHomeHtml.includes(independentNotice));
-assert(!testHomeHtml.includes('data-open="sample"'));
+const retiredOffer=/free[- ](?:digital design supply )?(?:sample|example)|data-open="sample"|ddsFreeDownload|sage damask|free Chesterfield sofa/i;
+for(const html of [template,testHomeHtml,...seoCollections.map(c=>storefront(c.path.slice(1))),seoComparisonPage(),analyticsScript()]){
+ assert.doesNotMatch(html,retiredOffer);
+}
+assert(testHomeHtml.includes('Our furniture packs include 3D models and transparent PNG views.'));
 assert.equal(localCards.size,75);
 assert.equal(shopCollection(LOW_ARM_SECTIONAL),'sofas');
 assert.equal(total(itemsFor([LOW_ARM_SECTIONAL.id])),299);

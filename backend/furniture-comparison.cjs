@@ -92,7 +92,7 @@ function render({chair, chairPath, price, setPrice, previews, escape}) {
       <tbody>${rows.map(([label, ...cells]) => `<tr><th scope="row">${label}</th>${cells.map((html,i) =>
         `<td><span class="vendor" aria-hidden="true">${vendors[i]}</span>${html}</td>`).join('')}</tr>`).join('')}</tbody>
     </table>
-    <p>Prices and formats vary by listing. If you just need seating for a 3ds Max scene, 3dsky also lists a <a href="https://3dsky.org/3dmodels/show/divan_i_krieslo_chesterfield">free Chesterfield sofa and armchair</a> in 3ds Max and FBX.</p>
+    <p>Prices and formats vary by listing.</p>
     <h2>One armchair from mood board to ground plan</h2>
     <p>Open the preview sheets for the <a href="${escape(chairPath)}">${escape(chair.name)}</a> to compare the model, transparent views and CAD linework.</p>
     <div class="sheets">${sheets.map(([label, url]) =>
