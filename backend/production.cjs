@@ -787,7 +787,8 @@ function analyticsDevice(ua){
  return /ipad|tablet|android(?!.*mobile)/i.test(ua)?'tablet':/iphone|ipod|android|mobile/i.test(ua)?'mobile':/windows|macintosh|x11|linux|cros/i.test(ua)?'desktop':'unknown';
 }
 function analyticsScript(){
- return '('+analyticsBrowser.toString()+')('+JSON.stringify(attributionCampaigns)+','+normalizeTraffic.toString()+','+coarseReferrer.toString()+','+JSON.stringify(Object.fromEntries(Object.values(PRODUCTS).map(p=>[p.id,[p.name,p.amount]]))).replaceAll('<','\\u003c')+');';
+ const guidePaths=seoGuides.map(g=>g.path);
+ return '('+analyticsBrowser.toString()+')('+JSON.stringify(attributionCampaigns)+','+normalizeTraffic.toString()+','+coarseReferrer.toString()+','+JSON.stringify(Object.fromEntries(Object.values(PRODUCTS).map(p=>[p.id,[p.name,p.amount]]))).replaceAll('<','\\u003c')+','+JSON.stringify(guidePaths)+');';
 }
 async function receiveAnalytics(req,res){
  const finish=()=>{res.writeHead(204,headers);res.end()};
@@ -813,7 +814,7 @@ async function receiveAnalytics(req,res){
  event('analytics_'+d.type,{visitor,visit,newVisit:!priorVisit,page:d.page,...(d.type==='page_view'?{}:{product:d.id}),...normalizeTraffic(d,attributionCampaigns),device:analyticsDevice(req.headers['user-agent']),city:location.city||null,state:location.state||null,country:location.country||null});
  return finish();
 }
-function analyticsBrowser(campaigns,normalize,referrerCategory,products){
+function analyticsBrowser(campaigns,normalize,referrerCategory,products,guidePaths){
  const owner=location.hash==='#dds-owner';
  if(owner){
   let saved=false;
@@ -909,7 +910,7 @@ function analyticsBrowser(campaigns,normalize,referrerCategory,products){
  else if(location.pathname==='/custom-request')send('page_view');
  else if(location.pathname==='/recover')send('page_view','','order_recovery');
  else if(/^\/products\/[a-z0-9-]+$/.test(location.pathname)){send('page_view');send('product_view',location.pathname.split('/')[2])}
- else if(['/3d-furniture','/set-design-assets','/landscape-design-assets','/cad-drafting-assets'].includes(location.pathname))send('page_view');
+ else if(guidePaths.includes(location.pathname))send('page_view');
 }
 const analyticsNotice='<p style="font:12px/1.5 Arial,sans-serif;text-align:center;padding:12px 24px;color:inherit">Digital Design Supply uses Google Analytics 4 for traffic sources, page and product views, cart actions, checkout, purchases and download clicks. Google Analytics uses cookies for up to 30 days. We also use first-party analytics for page views and visits with approximate city, state and country; analytics cookies expire after 30 days or 30 minutes of inactivity for visits. Broad referral source, approved campaign tags and device type may also be recorded. We do not store raw IP addresses, full referrer URLs or arbitrary query values in analytics records. <button id="sf-analytics-toggle" type="button" style="font:inherit;text-decoration:underline;background:transparent;color:inherit;border:0;cursor:pointer">Opt out of analytics</button> · IP geolocation by <a href="https://db-ip.com" rel="noreferrer">DB-IP</a>.</p>';
 
@@ -1854,6 +1855,8 @@ const seoGroups=[
  {path:'/landscape-design-assets',title:'Outdoor Furniture 3D Models & Landscape Design Assets',heading:'Outdoor and landscape design assets',description:'Outdoor patio dining furniture models and architectural details for garden, terrace, courtyard and landscape visualization. Explore SketchUp, Blender, CAD and PNG formats where available.',intro:'Furnish patios, courtyards, terraces and garden scenes with digital outdoor furniture and architectural details. Our current landscape visualization selection focuses on patio seating, tables, dining sets and railing artwork rather than plant, terrain or site-survey models.',filter:p=>p.room==='Outdoor'||p.id==='railings'},
  {path:'/cad-drafting-assets',title:'CAD Furniture Drawings & 2D Design Assets',heading:'CAD and drafting assets',description:'Explore furniture packs with DXF CAD views and transparent PNGs for technical drafting, presentation and visualization.',intro:'Move between presentation and technical documentation with matching CAD and image assets. These furniture packs list DXF drawings and digital images as included formats. Check the exact views, dimensions and scale on each product page.',filter:p=>p.category==='Furniture'&&/\bDXF\b/i.test(p.desc||'')}
 ];
+const comparison=require('./furniture-comparison.cjs');
+const seoGuides=[...seoGroups,comparison];
 const seoJson=value=>'<script type="application/ld+json">'+JSON.stringify(value).replace(/</g,'\\u003c')+'</script>';
 const organization={
  '@context':'https://schema.org','@type':'Organization','@id':storeDomain+'/#organization',
@@ -1892,7 +1895,7 @@ const seoCollections=['chairs','sofas','tables','bookcases','decorative-details'
  path:'/'+slug,heading:slug.replace('-', ' ').replace(/\b[a-z]/g,c=>c.toUpperCase()),
  filter:p=>shopCollection(p)===slug
 }));
-function seoBrowseLinks(){return '<nav class="seo-browse" aria-label="Browse collections and design applications">'+[...seoCollections,...seoGroups].map(g=>'<a href="'+g.path+'">'+seoEscape(g.heading)+'</a>').join('')+'</nav>'}
+function seoBrowseLinks(){return '<nav class="seo-browse" aria-label="Browse collections and design applications">'+[...seoCollections,...seoGuides].map(g=>'<a href="'+g.path+'">'+seoEscape(g.heading)+'</a>').join('')+'</nav>'}
 // The patio set is a combined scene sold as one download, so it has no bundle members.
 function fullSetLinks(item){
  if(!item.active || item.kind==='bundle')return '';
@@ -1923,9 +1926,17 @@ function seoDirectory(collection){
 function seoCards(items){
  return '<ul class="seo-grid">'+items.map(p=>{const img=seoImage(p);return '<li><a href="'+productPath(p)+'">'+(img?'<img loading="lazy" width="600" height="400" src="'+seoEscape(img)+'" alt="'+seoEscape(p.name+' digital asset preview')+'">':'')+'<div><strong>'+seoEscape(p.name)+'</strong><small>'+seoEscape(p.category)+' · '+seoPrice(p)+'</small></div></a></li>'}).join('')+'</ul>';
 }
-function seoPage(title,desc,route,body,structured,image=''){
+function seoPage(title,desc,route,body,structured,image='',pageCss=''){
  const head=seoHead(title,desc,storeDomain+route,image,[].concat(structured).map(seoJson).join(''));
- return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/dds-mark.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'+head+'<style>'+brandCss+'</style>'+specStyle+seoStyles+'</head><body class="seo-page"><div class="topline">Digital design assets created by designers, for designers.</div><header><a class="brand" href="/" aria-label="Digital Design Supply home"><img src="/dds-logo.svg" width="588" height="112" alt="Digital Design Supply"></a><a class="nav" href="/#shop">Shop collections</a></header><main>'+body+'</main><footer>Digital Design Supply · Digital downloads, not physical products'+independentNotice+'</footer>'+analyticsNotice+'<script src="/analytics-page.js" defer></script></body></html>';
+ return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/dds-mark.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'+head+'<style>'+brandCss+pageCss+'</style>'+specStyle+seoStyles+'</head><body class="seo-page"><div class="topline">Digital design assets created by designers, for designers.</div><header><a class="brand" href="/" aria-label="Digital Design Supply home"><img src="/dds-logo.svg" width="588" height="112" alt="Digital Design Supply"></a><a class="nav" href="/#shop">Shop collections</a></header><main>'+body+'</main><footer>Digital Design Supply · Digital downloads, not physical products'+independentNotice+'</footer>'+analyticsNotice+'<script src="/analytics-page.js" defer></script></body></html>';
+}
+function seoComparisonPage(){
+ const chair=seoById.get(CHESTNUT_ARMCHAIR.id);
+ const {body,schema}=comparison.render({
+  chair,chairPath:productPath(chair),price:seoPrice(chair),setPrice:seoPrice(seoById.get(CHESTNUT_SET.id)),
+  previews:productSpecs(chair,'data').previews,escape:seoEscape
+ });
+ return seoPage(comparison.title,comparison.description,comparison.path,body,schema,seoImage(chair),comparison.css);
 }
 function seoCategoryPage(group){
  const items=publicListings.filter(group.filter);
@@ -1951,7 +1962,7 @@ function seoProductPage(p,canCheckout){
  return seoPage(title,description,route,body,[product,breadcrumb],image);
 }
 function seoSitemap(){
- const routes=['/','/custom-request',...seoCollections.map(g=>g.path),...seoGroups.map(g=>g.path),...publicListings.map(productPath)];
+ const routes=['/','/custom-request',...seoCollections.map(g=>g.path),...seoGuides.map(g=>g.path),...publicListings.map(productPath)];
  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(r=>'<url><loc>'+seoEscape(storeDomain+r)+'</loc></url>').join('')+'</urlset>';
 }
 function seoRobots(){return 'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /checkout/\nDisallow: /download\nDisallow: /recover\nDisallow: /webhooks/\nSitemap: '+storeDomain+'/sitemap.xml\n'}
@@ -2040,14 +2051,17 @@ if(['GET','HEAD'].includes(req.method)&&(u.pathname==='/robots.txt'||u.pathname=
  return res.end(req.method==='HEAD'?undefined:xml?seoSitemap():seoRobots());
 }
 if(['GET','HEAD'].includes(req.method)){
- const group=seoGroups.find(g=>g.path===u.pathname);
+ const group=seoGuides.find(g=>g.path===u.pathname);
  const productMatch=/^\/products\/([a-z0-9-]+)$/.exec(u.pathname);
  const product=productMatch&&seoById.get(productMatch[1]);
  if(group||product){
   if(req.method==='GET'&&!internalTraffic(req))event('store_view');
   const h={...headers,'Content-Type':'text/html; charset=utf-8'};
   if(!browser)h['Set-Cookie']='sf_prod='+crypto.randomBytes(32).toString('hex')+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800';
-  res.writeHead(200,h);return res.end(req.method==='HEAD'?undefined:group?seoCategoryPage(group):seoProductPage(product,isEnabled()));
+  res.writeHead(200,h);
+  if(req.method==='HEAD')return res.end();
+  if(group===comparison)return res.end(seoComparisonPage());
+  return res.end(group?seoCategoryPage(group):seoProductPage(product,isEnabled()));
  }
 }
 if(['GET','HEAD'].includes(req.method)&&u.pathname==='/apple-touch-icon.png'){
@@ -2220,6 +2234,9 @@ assert(seoSitemap().includes(storeDomain+'/custom-request</loc>'));
 for(const group of seoCollections)assert(seoDirectory('').includes('href="'+group.path+'"'));
 assert(seoRobots().includes('Sitemap: '+storeDomain+'/sitemap.xml'));
 const readSchema=html=>[...html.slice(0,html.indexOf('</head>')).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
+assert(testHomeHtml.includes('href="'+comparison.path+'"'));
+assert(seoSitemap().includes('<loc>'+storeDomain+comparison.path+'</loc>'));
+assert(analyticsScript().includes(JSON.stringify(comparison.path)));
 const homeBlocks=readSchema(testHomeHtml);
 assert.deepEqual(homeBlocks.map(x=>x['@type']),['WebSite','Organization']);
 const [site,org]=homeBlocks;
@@ -2654,6 +2671,26 @@ for(const suffix of ['','/']){
   assert(detailHtml.includes('const collectionPage="decorative-details";'));
  }
  const sitemapResponse=await fetch(base+'/sitemap.xml');assert.equal(sitemapResponse.status,200);assert((await sitemapResponse.text()).includes(storeDomain+'/products/antique-bronze-patio-chair'));
+{
+ const response=await fetch(base+comparison.path);
+ assert.equal(response.status,200);
+ const html=await response.text();
+ assert(html.includes('<link rel="canonical" href="'+storeDomain+comparison.path+'">'));
+ assert(html.includes('href="'+productPath(CHESTNUT_ARMCHAIR)+'"'));
+ assert(html.includes(seoPrice(CHESTNUT_ARMCHAIR))&&html.includes('3dsky')&&html.includes('TurboSquid'));
+ const [faq]=readSchema(html);
+ assert.equal(faq['@type'],'FAQPage');
+ assert(faq.mainEntity.length>0);
+ assert.equal(faq.mainEntity.length,(html.match(/<summary>/g)||[]).length);
+ for(const q of faq.mainEntity){
+  assert.equal(q['@type'],'Question');
+  assert.equal(q.acceptedAnswer['@type'],'Answer');
+  assert(html.includes('<summary>'+seoEscape(q.name)+'</summary><p>'+seoEscape(q.acceptedAnswer.text)+'</p>'));
+ }
+ const head=await fetch(base+comparison.path,{method:'HEAD'});
+ assert.equal(head.status,200);
+ assert.equal(await head.text(),'');
+}
 const robotsResponse=await fetch(base+'/robots.txt');assert.equal(robotsResponse.status,200);assert((await robotsResponse.text()).includes('Sitemap: '+storeDomain+'/sitemap.xml'));
 for(const route of ['/products/antinomia-dining-table','/products/corvus-oval-dining-table','/3d-furniture','/set-design-assets','/landscape-design-assets','/cad-drafting-assets','/products/antique-bronze-patio-chair']){
  const r=await fetch(base+route);assert.equal(r.status,200);const html=await r.text();assert(html.includes('href="'+storeDomain+route+'"'));assert(html.includes('<h1>'));assert(html.includes('application/ld+json'));
