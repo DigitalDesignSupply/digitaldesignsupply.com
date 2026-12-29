@@ -1,0 +1,73 @@
+name: DDS public HTTPS verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/dds-https-ead560ae.yml']
+permissions: {}
+jobs:
+  public-https:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - name: Check public redirects, TLS and HSTS
+        shell: python
+        run: |
+          import collections, http.client, ssl, time, re
+          import xml.etree.ElementTree as ET
+          from urllib.parse import urlsplit
+          domain = 'digitaldesignsupply.com'
+          base = 'https://' + domain
+          policy = 'max-age=31536000; includeSubDomains'
+          secure = ssl.create_default_context()
+          headers = {'User-Agent': 'DDS-HTTPS-Check-Bot/1.0', 'Cache-Control': 'no-cache'}
+          def read(path, tls=True, host=domain, method='GET'):
+              for attempt in range(3):
+                  c = (http.client.HTTPSConnection(host, timeout=12, context=secure) if tls else http.client.HTTPConnection(host, timeout=12))
+                  try:
+                      c.request(method, path, headers=headers)
+                      r = c.getresponse()
+                      data = r.read(1000000)
+                      if r.status >= 500 and attempt < 2:
+                          time.sleep(1)
+                          continue
+                      return r.status, r.getheader('location'), r.getheader('strict-transport-security'), r.getheader('x-catalogue-revision'), data
+                  except (OSError, http.client.HTTPException):
+                      if attempt == 2: raise
+                      time.sleep(1)
+                  finally:
+                      c.close()
+          for host in [domain, 'www.' + domain]:
+              for path in ['/', '/chairs?check=https']:
+                  for tls in [False, True]:
+                      try:
+                          print('Probe', host, path, 'HTTPS' if tls else 'HTTP', read(path, tls, host)[:3], flush=True)
+                      except Exception as e:
+                          print(host, path, type(e).__name__, flush=True)
+          def verify():
+              rev = read('/changelog', method='HEAD')[3]
+              print('Public revision', rev, flush=True)
+              site = read('/sitemap.xml')
+              assert site[0] == 200
+              urls = [el.text for el in ET.fromstring(site[4]).iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+              assert base + '/' in urls and all(url.startswith(base+'/') for url in urls)
+              paths = list(dict.fromkeys(urlsplit(url).path for url in urls))
+              assert all(re.fullmatch('/[a-z0-9/-]*', p) for p in paths)
+              results = collections.Counter()
+              for path in paths + ['/feedback', '/feedback/thanks', '/robots.txt', '/llms.txt', '/sitemap.xml', '/dds-logo.svg']:
+                  status, loc = read(path, False)[:2]
+                  code, _, hsts = read(path)[:3]
+                  results[status, loc == base + path, code, hsts] += 1
+                  if (status, loc, code, hsts) != (301, base+path, 200, policy):
+                      print('Detail', path, status, loc == base+path, code, hsts)
+              print('Sitemap pages', len(paths), 'plus 6 other routes. HTTP, correct Location, HTTPS, HSTS, total:', dict(results), flush=True)
+              return rev, results
+          rev, results = verify()
+          if not any(key[3] == policy for key in results):
+              for _ in range(55):
+                  time.sleep(5)
+                  check = read('/changelog', method='HEAD')
+                  if check[2] == policy or check[3] != rev:
+                      time.sleep(5)
+                      rev, results = verify()
+                      break
+          assert len(results) == 1 and (301, True, 200, policy) in results
