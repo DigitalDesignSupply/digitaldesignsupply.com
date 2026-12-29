@@ -13,34 +13,61 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 35
-      - name: Inventory the public XML and canonical pages
+      - name: Compare individual pages across content changes
         run: |
+          set -euo pipefail
+          echo "Verification key for the public file"
+          node -p "require('node:crypto').randomBytes(16).toString('hex')"
+          cat > "$RUNNER_TEMP/versions.cjs" <<'JS'
+          // Exclude navigation, recommendations, scripts and checkout state. The listing
+          // cards on the home and collection pages are rendered client-side, so include
+          // their own records too, never the whole embedded shopping bag catalogue.
+          function sitemapVersions(){
+           const versions={};
+           function add(route,html,cards){
+            const title=html.match(/<title>[^<]*<\/title>/)?.[0];
+            const description=html.match(/<meta name="description"[^>]*>/)?.[0];
+            const structured=html.match(/<script type="application\/ld\+json">.*?<\/script>/gs);
+            const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1]??html;
+            const content=main.split('<section><h2>More ')[0]
+             .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>|<nav\b[^>]*>[\s\S]*?<\/nav>/gi,'')
+             .replace(/\s+/g,' ').trim();
+            versions[route]=hash(JSON.stringify([title,description,structured,content,cards]));
+           }
+           function shopCards(group){
+            return cardCatalog.filter(p=>p.active&&(!group||p.kind!=='bundle'&&group.filter(p)))
+             .map(p=>[p.id,p.name,p.price,p.desc,p.era,p.material,p.category,p.room,p.priceNote,p.bestValue,
+              p.image,fileCards[p.id],group&&typeof modelSource==="function"?modelSource(p):'',fullSetLinks(p)]);
+           }
+           add('/',storefront('',null,true),shopCards());
+           add('/custom-request',require('./custom.cjs').form);
+           for(const g of seoCollections)add(g.path,storefront(g.path.slice(1),null,true),shopCards(g));
+           for(const g of seoGroups)add(g.path,seoCategoryPage(g));
+           for(const g of [comparison,comparison.warehouse])add(g.path,seoComparisonPage(g));
+           add(licence.path,licencePage());
+           add(changelog.path,changelogPage());
+           for(const p of publicListings)add(productPath(p),seoProductPage(p,true));
+           return versions;
+          }
+          console.log(JSON.stringify(sitemapVersions()))
+          JS
+          dir="$RUNNER_TEMP/history"
+          mkdir -p "$dir"
+          git log --reverse --format='%h %ct' c828c6f^..33ecdd9 -- backend index.html | while read rev epoch; do
+            git archive "$rev" | tar -x -C "$dir"
+            printf '\nmodule.exports.form=form;\n' >> "$dir/backend/custom.cjs"
+            cat "$RUNNER_TEMP/versions.cjs" >> "$dir/backend/production.cjs"
+            echo "Measuring $rev"
+            node -e "require('$dir/backend/production.cjs')" > "$RUNNER_TEMP/$epoch.json"
+          done
           python3 - <<'PY'
-          import urllib.request as u, xml.etree.ElementTree as ET
-          import concurrent.futures as cf
-          import re
-          base = "https://digitaldesignsupply.com"
-          def read(path):
-              req = u.Request(base+path,headers={"User-Agent":"DDS-Sitemap-VerificationBot/1.0","Cookie":"sf_internal=1","Cache-Control":"no-cache"})
-              with u.urlopen(req,timeout=30) as resp:
-                  assert resp.status == 200 and resp.url == req.full_url
-                  return resp.read().decode(),resp.headers
-          body,headers = read('/sitemap.xml')
-          rows = ET.fromstring(body)
-          print(headers.get_content_type(),headers.get('Cache-Control'),len(rows),'URLs,',len(rows.findall('{*}url/{*}lastmod')),'dates')
-          print(body[:400])
-          def check(row):
-              loc = row.findtext('{*}loc')
-              assert loc.startswith(base+'/')
-              path = loc[len(base):]
-              html,h = read(path)
-              assert h.get_content_type() == 'text/html'
-              title = re.search('<title>([^<]+)',html)
-              print(path, row.findtext('{*}lastmod'),title[1][:75] if title else 'no title')
-          assert len({r.findtext('{*}loc') for r in rows}) == len(rows)
-          with cf.ThreadPoolExecutor(3) as pool:
-              list(pool.map(check,rows))
+          import glob,os,datetime,json
+          state={}
+          for filename in sorted(glob.glob(os.environ["RUNNER_TEMP"]+"/[0-9]*.json")):
+            when=datetime.datetime.fromtimestamp(int(os.path.basename(filename).split('.')[0]),datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+            rows=json.load(open(filename))
+            changed=[p for p,v in rows.items() if state.get(p,{}).get("digest")!=v]
+            print(when, len(changed),changed[:10])
+            state={p:{"lastmod":when,"digest":v} if p in changed else state[p] for p,v in rows.items()}
+          for path,entry in state.items(): print("PAGE",path,entry["lastmod"],entry["digest"])
           PY
-      - name: Inspect recent publication history
-        run: |
-          git log -25 --format='%h %cI %s'
