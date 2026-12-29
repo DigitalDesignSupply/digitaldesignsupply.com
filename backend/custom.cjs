@@ -167,3 +167,4 @@ async function handle(req,res,path,{page,json,headers,surveyHost,upstream}){
  return json(res,200,{id,steps:nextSteps,message:sent?'Check your inbox for a confirmation email. Your deadline is pending review.':'We received your request but could not confirm the email was sent. Keep your request number. There is no need to resubmit.'});
 }
 module.exports=handle;
+module.exports.form=form;
