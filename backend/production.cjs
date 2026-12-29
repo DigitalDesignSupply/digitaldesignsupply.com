@@ -1184,7 +1184,7 @@ function productSpecs(p,mode='html') {
   "blue-velvet-chaise":{"intro":"Diamond tufting follows the curve of the seat and back. Rolled velvet edges meet nickel nailheads along both sides, and a removable bolster rests at the base of the back. Digital download only.","size":"64.43″ L × 24.5″ W × 33.54″ H","download":"ZIP · 71.3 MB","reference":"https://www.wayfair.com/furniture/pdp/lark-manor-ameerat-tufted-armless-chaise-lounge-w009988096.html?piid=69807887","referenceType":"chaise lounge","groups":[["3D models",[["SKP","SketchUp"],["BLEND","Blender"],["FBX","For Cinema 4D and other applications"],["OBJ","Includes MTL materials"],["GLB","Binary glTF"]]],["Drafting and images",[["DXF","Six orthographic views at 1:1 in inches"],["PNG","Seven transparent views at 300 ppi"]]],["3D printing",[["STL + 3MF","One joined model at full scale in millimeters"]]]],"previews":[["Model views","/preview/blue-velvet-chaise-views.jpg"],["CAD drawings","/preview/blue-velvet-chaise-cad.jpg"]],"note":"Upholstery contours and finish are estimated from the reference photos. The print files include the bolster as part of the joined model.","referenceStore":"Wayfair"},
   "chestnut-chesterfield-sofa":{"intro":"Three box cushions sit below a continuous diamond-tufted back with rolled arms, brass nailheads and turned feet. Digital download only.","size":"84½″ W × 32″ D × 27″ H","download":"ZIP · 31.7 MB","reference":"https://www.wayfair.com/furniture/pdp/charlton-home-brisny-3-piece-faux-leather-living-room-set-w010765479.html?piid=1687098316","referenceType":"living room set","groups":[["3D models",[["SKP","SketchUp"],["BLEND","Blender"],["FBX","For Cinema 4D and other applications"],["OBJ","Includes MTL materials"],["GLB","Binary glTF"]]],["Drafting and images",[["DXF","Six orthographic views at 1:1 in inches"],["PNG","Seven transparent views at 300 ppi per piece"]]],["3D printing",[["STL + 3MF","One joined model at full scale in millimeters"]]]],"previews":[["Model views","/preview/chestnut-chesterfield-sofa-views.jpg"],["CAD drawings","/preview/chestnut-chesterfield-sofa-cad.jpg"]],"note":"Upholstery contours and finish are estimated from the reference photos. Each piece includes its own full-scale printable model.","referenceStore":"Wayfair"},
   "chestnut-chesterfield-set":{"intro":"The matching armchair, two-seat loveseat and three-seat sofa in one purchase. Includes the same three ZIP files sold individually. Digital download only.","size":"40″ armchair, 62″ loveseat and 84½″ sofa × 32″ D × 27″ H","download":"3 ZIPs · 105.2 MB","reference":"https://www.wayfair.com/furniture/pdp/charlton-home-brisny-3-piece-faux-leather-living-room-set-w010765479.html?piid=1687098316","referenceType":"living room set","groups":[["3D models",[["SKP","SketchUp"],["BLEND","Blender"],["FBX","For Cinema 4D and other applications"],["OBJ","Includes MTL materials"],["GLB","Binary glTF"]]],["Drafting and images",[["DXF","Six orthographic views at 1:1 in inches"],["PNG","Seven transparent views at 300 ppi per piece"]]],["3D printing",[["STL + 3MF","One joined model at full scale in millimeters"]]]],"previews":[["Model views","/preview/chestnut-chesterfield-set-views.jpg"],["CAD drawings","/preview/chestnut-chesterfield-set-cad.jpg"]],"note":"Upholstery contours and finish are estimated from the reference photos. Each piece includes its own full-scale printable model.","referenceStore":"Wayfair"},
-  "cherry-slat-bookcase":{"intro":"A low, open-back bookcase with three vertical slats at each end, a fixed lower deck and an adjustable shelf. Digital download only.","size":"31″ W × 14″ D × 24″ H","download":"44.7 MB ZIP","reference":"https://www.wayfair.com/furniture/pdp/charlton-home-kingsland-31-w-2-shelf-bookcase-w000812862.html?piid=1584435146","referenceType":"bookcase","groups":[["3D models",[["SKP","SketchUp"],["BLEND","Blender"],["FBX","For Cinema 4D and other applications"],["OBJ","Includes MTL materials"],["GLB","Binary glTF"]]],["Drafting and images",[["DXF","Six orthographic views at 1:1 in inches"],["PNG","Seven transparent views at 300 ppi, up to 3420 × 3060 px"]]],["3D printing",[["STL + 3MF","One joined model at full scale in millimeters"]]]],"previews":[["Model views","/preview/cherry-slat-bookcase-views.jpg"],["CAD drawings","/preview/cherry-slat-bookcase-cad.jpg"]],"note":"Finish, hardware and individual board dimensions are estimated from the product photos.","referenceStore":"Wayfair"},
+  "cherry-slat-bookcase":{"intro":"A low, open-back bookcase with three vertical slats at each end, a fixed lower deck and an adjustable shelf. Digital download only.","size":"31″ W × 14″ D × 24″ H","download":"44.7 MB ZIP","reference":"https://www.wayfair.com/furniture/pdp/charlton-home-kingsland-31-w-2-shelf-bookcase-w000812862.html?piid=1584435146","referenceType":"bookcase","groups":[["3D models",[["SKP","SketchUp"],["BLEND","Blender"],["FBX","For Cinema 4D and other applications"],["OBJ","Includes MTL materials"],["GLB","Binary glTF"]]],["Drafting and images",[["DXF","Six orthographic views at 1:1 in inches"],["PNG","Six transparent views at 300 ppi. The bottom view is available in DXF only."]]],["3D printing",[["STL + 3MF","One joined model at full scale in millimeters"]]]],"previews":[["Model views","/preview/cherry-slat-bookcase-views.jpg"],["CAD drawings","/preview/cherry-slat-bookcase-cad.jpg"]],"note":"Finish, hardware and individual board dimensions are estimated from the product photos.","referenceStore":"Wayfair"},
   "staggered-grid-bookcase":{"intro":"Eight brown wood-grain shelves step around an open center in a black steel frame. A wire grid backs the upper shelf. Digital download only.","size":"55.1″ W × 11.8″ D × 69.7″ H","download":"28.5 MB ZIP","reference":"https://www.wayfair.com/furniture/pdp/trent-austin-design-abrielle-55-w-geometric-bookcase-w110471784.html?piid=1957978133","referenceType":"bookcase","groups":[["3D models",[["SKP","SketchUp"],["BLEND","Blender"],["FBX","For Cinema 4D and other applications"],["OBJ","Includes MTL materials"],["GLB","Binary glTF"]]],["Drafting and images",[["DXF","Six orthographic views at 1:1 in inches"],["PNG","Seven transparent views at 300 ppi, up to 2184 × 2856 px"]]],["3D printing",[["STL + 3MF","One joined model at full scale in millimeters"]]]],"previews":[["Model views","/preview/staggered-grid-bookcase-views.jpg"],["CAD drawings","/preview/staggered-grid-bookcase-cad.jpg"]],"note":"Wood grain, hardware and frame sections are approximate. Wall restraints and props are excluded.","referenceStore":"Wayfair"},
   "eight-bay-walnut-bookcase":{"intro":"Eight cubbies sit on five tapered legs. The two wider center bays fit long rows of books, with three smaller openings above and below. Digital download only.","size":"55.1″ W × 9.4″ D × 42.5″ H","download":"22.6 MB ZIP","reference":"https://www.wayfair.com/furniture/pdp/george-oliver-jaen-solid-and-manufactured-wood-cube-bookcase-w100562724.html?piid=1214353234%2C1214603047","referenceType":"bookcase","groups":[["3D models",[["SKP","SketchUp"],["BLEND","Blender"],["FBX","For Cinema 4D and other applications"],["OBJ","Includes MTL materials"],["GLB","Binary glTF"]]],["Drafting and images",[["DXF","Six dimensioned and projected views in inches at 1:1"],["PNG","Seven transparent views at 300 ppi, up to 2325 × 2025 px"]]],["3D printing",[["STL + 3MF","One joined model at full scale in millimeters"]]]],"previews":[["Model views","/preview/eight-bay-walnut-bookcase-views.jpg"],["CAD drawings","/preview/eight-bay-walnut-bookcase-cad.jpg"]],"note":"Wood grain, leg angles and panel thicknesses are approximate. Hardware and decor are excluded.","referenceStore":"Wayfair"},
   "geometric-half-moon-bookcase-set":{"intro":"Two mirrored bookcases form a circle around the center shelves. Place them together or separate them to frame a doorway or fireplace. Each unit has nine wood-grain shelves in a black metal frame. Digital download only.","size":"78.4″ W × 11.8″ D × 70.9″ H together · 39.2″ W per unit","download":"37.9 MB ZIP","reference":"https://www.amazon.com/dp/B0C9JBP1F3","referenceType":"bookcase","groups":[["3D models",[["SKP","SketchUp"],["BLEND","Blender"],["FBX","For Cinema 4D and other applications"],["OBJ","Includes MTL materials"],["GLB","Binary glTF"]]],["Drafting and images",[["DXF","Full scale in inches, six views of the pair and two individual front elevations"],["PNG","Nine transparent views at 300 ppi, up to 2580 × 2520 px"]]],["3D printing",[["STL + 3MF","Separate left and right units at full scale in millimeters"]]]],"previews":[["Model views","/preview/geometric-half-moon-bookcase-set-views.jpg"],["CAD drawings","/preview/geometric-half-moon-bookcase-set-cad.jpg"]],"note":"Wood grain, hardware and unmarked dimensions are approximate. Wall restraints and decor are excluded.","referenceStore":"Amazon"},
@@ -1319,7 +1319,15 @@ const specStyle=`<style>
 .workflow-note{font-size:12px;color:#dce6de;margin:0}
 .file-specs .workflow-pack{background:#e7ebe3;border-left:3px solid #789332;padding:10px 12px;border-radius:5px;margin:12px 0;font-size:13px;line-height:1.5}
 .file-specs .workflow-pack strong{display:block;color:var(--teal);margin-bottom:3px}
-.collection-intro{color:var(--muted);font-size:14px;margin:0 0 16px;max-width:750px}
+.collection-intro{color:var(--ink);font-size:15px;line-height:1.5;margin:0 0 16px;text-wrap:pretty}
+.collection-intro strong,.card-files b{color:var(--teal);font-weight:700}
+.card-files{list-style:none;padding:10px 0 0;margin:0 0 14px;border-top:1px solid var(--line);font-size:13px;line-height:1.42;overflow-wrap:anywhere}
+.card-files li+li{margin-top:4px}
+.card-files b{margin-right:.2em}
+.card-files .card-size{color:var(--muted);font-variant-numeric:tabular-nums}
+.seo-grid>li:has(.card-files){min-width:0}
+.seo-grid .card-files{margin:10px 0 0}
+@media(max-width:600px){.card-files{font-size:12px}.collection-intro{font-size:14px}}
 .workflow-stage .workflow-mobile,.workflow-note .workflow-mobile{display:none}
 @media(max-width:760px){
  body:not(.seo-page) .demo-banner{padding:3px 8px;font-size:10px;line-height:1.4}
@@ -1909,6 +1917,98 @@ function includedFormats(groups){
  }
  return [...formats];
 }
+// These are the views in the downloads, not the angles on the preview sheets.
+// Keep the saved SKP version separate from the versions used for import checks.
+const downloadDetails = (() => {
+ const four = 'Front, back, right side and plan';
+ const six = 'Front, back, left, right, plan and bottom';
+ const angle = ['PNG only','Three-quarter view'];
+ const elevations = [['DXF + PNG',six],angle];
+ const fourPlusAngle = [['DXF + PNG',four],angle];
+ const iso = [['DXF + PNG',six+' plus an isometric view']];
+ const sixPlusIso = [['DXF + PNG',six],['PNG only','Isometric view']];
+ const sizes = which => [['DXF + PNG',six+' for '+which+' sizes'],['DXF only','Isometric view per size'],['PNG only','Three-quarter view per size']];
+ const model = (skp,views,texture='') => ({skp,views,texture});
+ return {
+  'chestnut-chesterfield-armchair':model(2025,elevations),
+  'chestnut-chesterfield-loveseat':model(2025,elevations),
+  'chestnut-chesterfield-sofa':model(2025,elevations),
+  'chestnut-chesterfield-set':model(2025,[['DXF + PNG',six+' for each piece'],['PNG only','Three-quarter view per piece']]),
+  'blue-velvet-chaise':model(2025,elevations),
+  'low-arm-sectional-with-chaise':model(2025,elevations,'JPG'),
+  'double-scroll-corbel':model(2025,elevations),
+  'oval-scroll-cartouche':model(2025,elevations),
+  'carved-scroll-pilaster-capital':model(2025,elevations),
+  'corinthian-leaf-capital':model(2025,elevations),
+  'flat-cap-oak-newel-post':model(2025,elevations,'JPG'),
+  'barley-twist-oak-newel-post':model(2025,elevations,'JPG'),
+  'red-oak-box-newel-post':model(2025,elevations,'JPG'),
+  'ball-top-newel-post':model(2025,elevations,'JPG'),
+  'spool-201-outdoor-lounge-chair':model(2025,iso),
+  'spool-202-outdoor-sofa':model(2025,iso),
+  'spool-201-202-outdoor-set':model(2025,[['DXF + PNG',six+' plus an isometric view of each piece']]),
+  'flows-3-seater-outdoor-sofa':model(2017,iso),
+  'carver-round-nero-dining-table':model(2017,sixPlusIso,'JPG'),
+  'carver-round-teak-dining-table':model(2017,sixPlusIso,'JPG'),
+  'antinomia-dining-table':model(2017,sizes('all three'),'JPG'),
+  'corvus-oval-dining-table':model(2017,sizes('both')),
+  'lyncohome-walnut-lift-top-coffee-table':model(2017,[['DXF + PNG',six+' plus an isometric view, open and closed']],'JPG'),
+  'antique-bronze-patio-chair':model(2025,[['DXF + PNG',six+' plus a three-quarter view']]),
+  'antique-bronze-patio-table':model(2025,[['DXF + PNG','Front, plan, bottom and three-quarter']]),
+  'antique-bronze-patio-dining-set':model(2025,[
+   ['DXF + PNG','Front, plan and three-quarter views of the chair, table and full set'],
+   ['Chair and set','Back and both sides'],['Chair and table','Bottom view']
+  ]),
+  'staggered-grid-bookcase':model(2025,elevations,'JPG'),
+  'eight-bay-walnut-bookcase':model(2025,elevations,'JPG'),
+  'geometric-half-moon-bookcase-set':model(2025,[['DXF + PNG',six+' for the pair, plus a front view of each unit'],angle]),
+  'sunmory-tree-bookcase':model(2017,iso,'JPG'),
+  'cherry-slat-bookcase':model(2025,[['DXF + PNG','Front, back, left, right and plan'],['DXF only','Bottom view'],angle],'JPG'),
+  'caramel-tufted-mid-century-armchair':model(2025,fourPlusAngle,'JPG'),
+  'black-quilted-executive-chair':model(2025,fourPlusAngle,'JPG'),
+  'dark-mahogany-bentwood-chair':model(2025,fourPlusAngle),
+  'cognac-tufted-mid-century-sofa':model(2025,fourPlusAngle,'JPG'),
+  'cognac-leather-rolled-arm-sofa':model(2025,fourPlusAngle),
+  'cognac-leather-rolled-arm-club-chair':model(2025,fourPlusAngle),
+  'victorian-cane-back-armchair':model(2025,fourPlusAngle),
+  'stone-gray-cloud-sectional-with-ottoman':model(2025,[
+   ['DXF + PNG',four],['PNG only','Left side and three-quarter, plus front and three-quarter views of the sectional alone and a separate ottoman view']
+  ],'JPG'),
+  'burgundy-wingback-chair':model(2025,[['DXF',four],['PNG','Front, back, side, three-quarter and tufting detail']]),
+  'amish-shaker-chair':model(2026,[['PNG','Front, back, side, three-quarter and woven seat detail']]),
+  gold:{views:[['SVG','20 individual ornaments and one sheet of all 20'],['TXT','Readme']]},
+  'floral-archive':{views:[['PNG','24 wallpaper panels'],['SVG','Vector and raster-backed repeats'],['JPG','Horizontal repeat previews'],['Also','CSV manifest and TXT guide']]}
+ };
+})();
+
+function productCardFiles(p){
+ const {groups,download}=productSpecs(p,'data');
+ const formats=includedFormats(groups);
+ const info=downloadDetails[p.id];
+ const rows=[];
+ if(info?.skp){
+  const models=formats.filter(f=>['SKP','BLEND','FBX','OBJ','MTL','GLB','DAE'].includes(f));
+  const print=formats.filter(f=>['STL','3MF'].includes(f));
+  rows.push(['3D',models.join(', ').replace('SKP','SKP '+info.skp).replace('OBJ, MTL','OBJ + MTL')]);
+  if(print.length)rows.push(['3D print',print.join(', ')]);
+ }
+ if(info)rows.push(...info.views);
+ else if(formats.length)rows.push(['Files',formats.join(', ')]);
+ if(!rows.length)return '';
+ const notes=download?[download.replace(/^ZIP · (.*)$/,'$1 ZIP')]:[];
+ if(info?.skp){
+  const texture=info.texture||(formats.includes('JPG')?'JPG':'');
+  if(texture)notes.push(texture+' textures');
+  for(const type of ['RB','JSON'])if(formats.includes(type))notes.push(type);
+  notes.push('TXT guide');
+ }
+ return '<ul class="card-files" aria-label="Included files and views">'+
+  rows.map(([label,detail])=>'<li><b>'+esc(label)+'</b> '+esc(detail)+'</li>').join('')+
+  (notes.length?'<li class="card-size">'+esc(notes.join(' · '))+'</li>':'')+'</ul>';
+}
+const fileCards=Object.fromEntries(publicListings.map(p=>[p.id,productCardFiles(p)]));
+const fileCardsJson=JSON.stringify(fileCards).replace(/</g,'\\u003c');
+
 function productPageTitles(p){
  let suffix='';
  if(p.id==='gold')suffix=' – SVG Vector Artwork';
@@ -1959,7 +2059,7 @@ function seoDirectory(collection){
  return '<section class="shell seo-directory" aria-label="Find digital assets"><h2 style="font-size:22px">Find assets for your project</h2>'+seoBrowseLinks()+'<details><summary>Browse individual '+(collection==='decorative-details'?'decorative details':collection||'design assets')+'</summary><ul>'+items.map(p=>'<li><a href="'+productPath(p)+'">'+seoEscape(p.name)+'</a></li>').join('')+'</ul></details></section>';
 }
 function seoCards(items){
- return '<ul class="seo-grid">'+items.map(p=>{const img=seoImage(p);return '<li><a href="'+productPath(p)+'">'+(img?'<img loading="lazy" width="600" height="400" src="'+seoEscape(img)+'" alt="'+seoEscape(p.name+' digital asset preview')+'">':'')+'<div><strong>'+seoEscape(p.name)+'</strong><small>'+seoEscape(p.category)+' · '+seoPrice(p)+'</small></div></a></li>'}).join('')+'</ul>';
+ return '<ul class="seo-grid">'+items.map(p=>{const img=seoImage(p);return '<li><a href="'+productPath(p)+'">'+(img?'<img loading="lazy" width="600" height="400" src="'+seoEscape(img)+'" alt="'+seoEscape(p.name+' digital asset preview')+'">':'')+'<div><strong>'+seoEscape(p.name)+'</strong><small>'+seoEscape(p.category)+' · '+seoPrice(p)+'</small>'+fileCards[p.id]+'</div></a></li>'}).join('')+'</ul>';
 }
 function seoPage(title,desc,route,body,structured,image='',pageCss=''){
  const head=seoHead(title,desc,storeDomain+route,image,[].concat(structured).map(seoJson).join(''));
@@ -2012,7 +2112,9 @@ function storefront(collection='',productId=null){
  const singular=title.toLowerCase().slice(0,-1);
  raw=publicTemplate
  .replace('<a href="#about">About</a>',about=>about+compareLink)
- .replace('function render(){',()=> 'const setLinks='+JSON.stringify(setLinkMarkup).replace(/</g,'\\u003c')+';\nfunction render(){')
+ .replace('<div class="card-actions">',actions=>'${fileCards[p.id]||""}'+actions)
+ .replace('</p><span class="price">','</p>${fileCards[p.id]||""}<span class="price">')
+ .replace('function render(){',()=> 'const fileCards='+fileCardsJson+';\nconst setLinks='+JSON.stringify(setLinkMarkup).replace(/</g,'\\u003c')+';\nfunction render(){')
  .replace('</button></div></div></article>',()=>'</button></div>${setLinks[p.id]||""}</div></article>')
  .replace('alt="${esc(p.name)} catalog"','alt="${esc(previewAlt(p))}"')
  .replace('alt="${esc(p.name)} preview"','alt="${esc(previewAlt(p))}"')
@@ -2037,11 +2139,11 @@ function storefront(collection='',productId=null){
    .replace('</div></div></div></section>\n<section class="section" id="shop">','</div></div><div class="workflow" aria-label="The complete design workflow"><div class="workflow-stage"><strong>Concept</strong><span class="workflow-desktop">Explore ideas and build mood boards with reference images and textures.</span><span class="workflow-mobile">Images &amp; textures</span></div><div class="workflow-stage"><strong>3D modeling</strong><span class="workflow-desktop">Develop your design with ready-to-use models in multiple formats.</span><span class="workflow-mobile">Multi-format models</span></div><div class="workflow-stage"><strong>Rendering</strong><span class="workflow-desktop">Bring your vision to life with textured models and transparent image assets.</span><span class="workflow-mobile">Textured models &amp; PNGs</span></div><div class="workflow-stage"><strong>Drafting</strong><span class="workflow-desktop">Communicate your design with matching, scaled CAD views.</span><span class="workflow-mobile">Scaled CAD views</span></div></div><p class="workflow-note"><span class="workflow-desktop">Our multi-format furniture packs bring these stages together. Included formats vary by product.</span><span class="workflow-mobile">Coordinated furniture packs. Formats vary by product.</span><a href="'+comparison.path+'">Compare DDS with 3dsky and TurboSquid <span aria-hidden="true">→</span></a></p></div></section>\n<section class="section" id="shop">')
    .replace('<h2>Built for the creative process.</h2>','<h2>One asset. Every stage of design.</h2>')
    .replace('Digital Design Supply brings together digital design resources for scenic designers, production designers, artists and visual storytellers.','Digital Design Supply was created by designers, for designers. We know that a single project moves between inspiration, 3D modeling, visualization and technical drafting. You shouldn’t have to source the same object again at every stage.')
-   .replace('Browse a collection, combine styles or preview the free sample collection.','Our multi-format furniture packs bring together coordinated 3D models, transparent images and, where listed, CAD drawings, with many formats derived from the same master geometry. That means a consistent design from concept to presentation to documentation, with less time spent rebuilding assets and more time spent designing. Explore each product to see exactly what is included.')
+   .replace('Browse a collection, combine styles or preview the free sample collection.','Our furniture packs include 3D models and transparent PNG views. Each card shows which views also come as scaled DXF drawings. Many of these files come from the same master model, so the piece you use in a rendering matches the one in your drawing.')
    .replace('<title>Digital Design Supply | Digital design assets created by designers, for designers.</title>','<title>Digital Design Supply | Design Assets from Concept to Drafting</title>')
    .replace('<meta name="description" content="Digital design assets created by designers, for designers.">','<meta name="description" content="Digital design assets created by designers, for designers. Coordinated 3D models, transparent images and CAD drawings support concept development, modeling, rendering and drafting.">');
  }else{
-  raw=raw.replace('<span id="count" aria-live="polite"></span></div><div class="filters"','<span id="count" aria-live="polite"></span></div><p class="collection-intro">From concept to final drawing, explore coordinated models, images and drafting assets. See each product for its complete list of included formats.</p><div class="filters"');
+  raw=raw.replace('<span id="count" aria-live="polite"></span></div><div class="filters"','<span id="count" aria-live="polite"></span></div><p class="collection-intro"><strong>If a listed file won’t import cleanly or loses its textures, we’ll fix it or refund you.</strong> We tested FBX and OBJ imports in Blender 4.3.</p><div class="filters"');
  }
  const script='<script>catalog=SEED;bag=bag.filter(id=>catalog.some(p=>p.id===id&&p.active));save("sf-bag",bag);const originalCart=cart;cart=function(){originalCart();const b=$("checkout");if(b){b.textContent="Checkout";const p=b.parentElement.querySelector("p.muted");if(p)p.textContent="USD · digital downloads after verified checkout."}};$("cartBtn").onclick=cart;checkout=async function(){const msg=$("checkoutMessage"),b=$("checkout");b.disabled=true;try{window.ddsCheckout(bag)}catch{}try{const requestId=crypto.randomUUID();const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ids:bag,requestId})});const d=await r.json();if(!r.ok)throw Error(d.error);if(d.url==="/free-sample"){try{window.ddsFreeDownload()}catch{}}location.assign(d.url)}catch(e){msg.textContent=e.message;b.disabled=false}};const owner=$("adminBtn");if(owner)owner.style.display="none";$("demoBanner").textContent='+JSON.stringify(enabled()?'Secure Stripe checkout · instant digital delivery.':'Checkout is temporarily closed.')+';initFilters();render();</script>';
  raw=raw.replace(/<footer\b/i,()=>feedbackInvite+'<footer').replace(/function track\(type,id=''\)\{[^\n]+\}/,()=> 'function track(type,id=\'\'){if(window.sfAnalytics)window.sfAnalytics(type,id);else (window.sfPendingAnalytics=window.sfPendingAnalytics||[]).push([type,id])}').replace('</body>',script+'<script>('+productImageViewer.toString()+')();</script>'+analyticsNotice+'<script>'+analyticsScript()+'for(const a of (window.sfPendingAnalytics||[]))window.sfAnalytics(...a);delete window.sfPendingAnalytics;</script><script>('+installWebsiteShare.toString()+')();</script></body>');
@@ -2298,6 +2400,14 @@ for(const p of publicListings){
  const [product]=blocks;
  assert.equal(product.url,url);
  assert.equal(product.name,p.name);
+ const card=fileCards[p.id];
+ assert(card.includes('class="card-files"'),p.id);
+ assert(product.additionalProperty.every(({value})=>card.includes(value)),p.id);
+ if(downloadDetails[p.id]?.skp){
+  assert(card.includes('SKP '+downloadDetails[p.id].skp),p.id);
+  assert(card.includes('OBJ + MTL'),p.id);
+  assert(card.includes('PNG')&&/front/i.test(card),p.id);
+ }
  assert(page.includes('<p>'+seoEscape(product.description)+'</p>'));
  assert.equal(product.offers.price,p.price);
  assert.equal(product.offers.priceCurrency,'USD');
@@ -2322,8 +2432,19 @@ for(const page of [testChairsHtml,testSofasHtml,testTablesHtml])assert(!page.inc
 assert(testHomeHtml.includes('From first concept <em>to final drawing.</em>'));
 assert(testHomeHtml.includes('aria-label="The complete design workflow"'));
 assert(testHomeHtml.includes('One asset. Every stage of design.'));
-assert(testChairsHtml.includes('class="collection-intro"'));
-assert(testSofasHtml.includes('class="collection-intro"'));
+for(const {path} of seoCollections){
+ const html=storefront(path.slice(1));
+ assert.match(html,/<p class="collection-intro"><strong>[^<]*fix it or refund you\.<\/strong>[^<]*Blender 4\.3\.<\/p>/);
+ assert(!html.includes('See each product for its complete list of included formats.'));
+ assert(html.includes('${fileCards[p.id]||""}<div class="card-actions">'));
+}
+assert(testHomeHtml.includes('${fileCards[p.id]||""}<span class="price">'));
+assert(!testHomeHtml.includes('where listed, CAD drawings'));
+assert.match(fileCards['amish-shaker-chair'],/woven seat detail/);
+assert.doesNotMatch(fileCards['amish-shaker-chair'],/DXF|STL|3MF/);
+assert.match(fileCards['cherry-slat-bookcase'],/DXF only<\/b> Bottom view/);
+assert.match(fileCards['spool-201-202-outdoor-set'],/isometric/);
+assert.doesNotMatch(fileCards.gold,/PNG|DXF|SKP/);
 assert(!testChairsHtml.includes('aria-label="The complete design workflow"'));
 assert(!testSofasHtml.includes('aria-label="The complete design workflow"'));
 // Test every published item instead of checking hardcoded detail calls.
