@@ -1,0 +1,47 @@
+name: Check DDS opening definitions
+on:
+  push:
+    branches: [verify-g-definition-1d81afff]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Read opening paragraphs
+        shell: python
+        run: |
+          from html import unescape
+          from urllib.request import Request, urlopen
+          from urllib.parse import urlsplit
+          from xml.etree.ElementTree import fromstring
+          import re, time, sys, json
+          site = 'https://digitaldesignsupply.com'
+          audit = ["/bookcases","/landscape-design-assets","/cad-drafting-assets","/3d-warehouse-vs-coordinated-furniture-packs","/changelog","/products/cognac-tufted-mid-century-sofa","/products/dark-mahogany-bentwood-chair","/products/cognac-leather-rolled-arm-club-chair","/products/victorian-cane-back-armchair","/products/burgundy-wingback-chair","/products/amish-shaker-chair","/products/floral-archive","/products/gold","/","/chairs","/sofas","/tables","/decorative-details","/set-design-assets"]
+          def fetch(url):
+              for attempt in range(4):
+                  try:
+                      with urlopen(Request(url, headers={'User-Agent':'DDS-Public-Page-Check/1.0'}),timeout=18) as r:
+                          assert r.status == 200 and r.geturl() == url
+                          return r.read().decode(), r.headers
+                  except Exception:
+                      if attempt==3: raise
+                      time.sleep(1+attempt)
+          def opening(html):
+              main = re.split(r'</h1>',html,maxsplit=1,flags=re.I)[1]
+              paragraph = re.search(r'<p\b[^>]*>(.*?)</p>',main,re.S|re.I)[1]
+              return ' '.join(unescape(re.sub('<[^>]*>', '', paragraph)).split())
+          def routes(origin):
+              xml, headers = fetch(origin+'/sitemap.xml')
+              print('SITEMAP',headers.get('X-Catalogue-Revision'))
+              paths = [urlsplit(loc.text).path for loc in fromstring(xml).findall('.//{*}loc')]
+              assert set(audit).issubset(paths)
+              return sorted(set(paths)-{'/custom-request','/licence-and-refunds'})
+          paths = routes(site)
+          results={}
+          for path in paths:
+              assert re.fullmatch('/[a-z0-9/-]*',path)
+              html, _ = fetch(site+path)
+              results[path] = opening(html)
+              print('OPENING',path,results[path],flush=True)
+          print('CHECKED',len(paths),'public pages, including all',len(audit),'audit pages')
