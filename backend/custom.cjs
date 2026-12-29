@@ -25,12 +25,12 @@ const form=`<style>
 <label>Needed by<input type="date" name="due" required></label>
 <h2>Reference material</h2>
 <small>Include at least one link or image. You can provide both.</small>
-<label>Supporting links<textarea name="links" rows="2" maxlength="3500" placeholder="One https:// link per line"></textarea></label>
+<label>Supporting links<textarea name="links" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" rows="2" maxlength="3500" placeholder="One https:// link per line"></textarea></label>
 <label>Reference images<input name="photos" type="file" multiple accept="image/jpeg,image/png,image/webp"><small>Up to 5 JPG, PNG or WebP images, 8 MB total. For larger files, include a sharing link above.</small></label>
 <label>Additional instructions (optional)<textarea name="notes" rows="3" maxlength="3500" placeholder="Anything else we should know?"></textarea></label>
 <h2>Where should we send updates?</h2>
 <div class="pair"><label>First name<input name="first" required autocomplete="given-name" maxlength="80"></label><label>Last name<input name="last" required autocomplete="family-name" maxlength="80"></label></div>
-<label>Email address<input name="email" required type="email" autocomplete="email" maxlength="200"></label>
+<label>Email address<input name="email" required type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="200"></label>
 <div role="status" id="notice"></div><button class="btn" disabled>Submit request</button>
 <noscript>Enable JavaScript to submit your request.</noscript></form><script src="/custom-request.js" defer></script>`;
 

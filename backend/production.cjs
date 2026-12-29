@@ -1342,7 +1342,7 @@ const specStyle=`<style>
  .hero-copy .tagline{font-size:13px;line-height:1.3;margin-bottom:3px}
  .hero-copy .intro{font-size:13px;line-height:1.35}
  .hero .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:7px}
- .hero .btn{min-height:42px;padding:7px 5px;text-align:center;line-height:1.2}
+ .hero .actions .btn{min-height:44px;font-size:14px;padding:7px 5px;text-align:center;line-height:1.2}
  .workflow{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:0;padding-top:8px}
  .workflow-stage,.workflow-stage+.workflow-stage{padding:0 3px;min-width:0;text-align:center}
  .workflow-stage strong{font-size:12px;line-height:1.2;margin-bottom:3px}
@@ -1355,10 +1355,19 @@ const specStyle=`<style>
  body:not(.seo-page) #shop .section-head{margin-bottom:8px}
  body:not(.seo-page) #shop .section-head h2{font-size:26px}
  body:not(.seo-page) #shop .filters{padding:6px 0;gap:6px;margin-bottom:10px;grid-template-columns:minmax(0,1fr)}
- body:not(.seo-page) #shop .categories{flex-wrap:nowrap;overflow-x:auto;max-width:100%;gap:3px;padding-bottom:3px;scrollbar-width:thin}
- body:not(.seo-page) #shop .categories button{flex:none;min-height:40px;padding:6px 9px}
+ body:not(.seo-page) #shop .categories{gap:3px}
+ body:not(.seo-page) #shop .categories button{flex:1;min-height:44px;padding:6px;font-size:12px;white-space:normal}
  body:not(.seo-page) #shop .filtertools{gap:5px}
- body:not(.seo-page) #shop .filters input,body:not(.seo-page) #shop .filters select{min-height:40px;padding-block:6px}
+ body:not(.seo-page) #shop .filters input,body:not(.seo-page) #shop .filters select{min-height:44px;font-size:16px;padding-block:6px;text-overflow:ellipsis}
+ #shop .searchbox::before{top:calc(50% - 8px)}
+ #shop .searchbox::after{top:calc(50% + 3px)}
+ #products .card-actions .mini{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;font-size:13px}
+ #modal:is(.drawer,:has(.detail)) .close{width:44px;height:44px;top:4px;right:6px}
+ #modal .detail .share-button{min-height:44px;top:4px;right:58px}
+ .sf-viewer .sf-viewer-bar button{min-height:44px}
+}
+@media(max-width:540px){
+ body:not(.seo-page) #shop .categories button{flex-basis:30%}
 }
 
 .detail>div{min-width:0}
