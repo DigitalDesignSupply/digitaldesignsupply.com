@@ -1269,7 +1269,10 @@ function productSpecs(p,mode='html') {
     },
     gold:{
       intro:'Gold acanthus flourishes for decorative borders and architectural details.',
-      download:'6.9 MB ZIP',groups:[['Included artwork',[['Vector','Individual ornament files']]]]
+      download:'6.9 MB ZIP',groups:[['Included files',[
+        ['SVG','20 individual ornament files and one sheet with all 20 designs'],
+        ['TXT','README.txt']
+      ]]]
     },
     marble:{
       intro:'A deep teal surface with a marbled pattern.',
@@ -2244,6 +2247,7 @@ for(const p of publicListings){
  if(p.id==='spool-201-202-outdoor-set')assert.deepEqual(formats,['SKP','BLEND','FBX','OBJ','MTL','GLB','DXF','PNG','STL','3MF']);
  if(p.id==='amish-shaker-chair')assert(!formats.includes('DXF'));
  if(p.id==='floral-archive')assert.deepEqual(formats,['PNG','SVG']);
+ if(p.id==='gold')assert.deepEqual(formats,['SVG','TXT']);
 }
 assert(!seoSitemap().includes('/products/marble'));
 assert(seoCategoryPage(seoGroups[2]).includes('Antique Bronze Patio'));
