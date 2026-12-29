@@ -51,7 +51,7 @@ function client(){
    data.photos=await Promise.all(files.map(file=>new Promise((resolve,reject)=>{
     const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=reject;r.readAsDataURL(file);
    })));
-   const response=await fetch('/custom-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+   const response=await fetch('/custom-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,metrics:window.ddsAnalyticsAllowed?.()===true})});
    const result=await response.json();
    if(!response.ok){notice.textContent=result.error;return}
    const section=f.closest('section');
@@ -117,7 +117,7 @@ async function exchange(req,res,json){
  return json(res,400,{});
 }
 
-async function handle(req,res,path,{page,json,headers,surveyHost,upstream}){
+async function handle(req,res,path,{page,json,headers,surveyHost,upstream,heycatch}){
  if(path==='/custom-request/mail')return exchange(req,res,json);
  const fail=(status,error)=>json(res,status,{error});
  if(path==='/custom-request.js'){
@@ -161,9 +161,11 @@ async function handle(req,res,path,{page,json,headers,surveyHost,upstream}){
  const id='DDS-'+crypto.createHash('sha256').update(JSON.stringify([b,d.photos,new Date().toISOString().slice(0,10)])).digest('hex').slice(0,16).toUpperCase();
  const text=['Review request '+id,'Reply to confirm feasibility, deadline and price. When complete, send the payment and download link.', 'Customer: '+b.first+' '+b.last,'Email: '+b.email,'Needed by: '+b.due,'Item: '+b.item,'Specifications: '+b.specs,'Formats: '+b.formats,'References: '+b.links,'Notes: '+b.notes].join('\n\n');
  const receipt=['Thank you for your custom item request. Your reference is '+id+'.','Requested delivery date: '+b.due,'This confirms receipt only. Your deadline is pending review. '+price+' No payment is due now.',nextSteps,'Reply to this email if you need to update your request.','Digital Design Supply'].join('\n\n');
+ const first=!pending.has(id)&&!delivered.has(id);
  const result=await deliver({id,email:b.email,due:b.due,files:attachments,details:text,receipt});
  if(result!=='owner'&&result!=='both')return fail(503,'We could not confirm receipt. Check your inbox before retrying.');
  const sent=result==='both';
+ if(first&&heycatch?.permitted(req,d.metrics))await heycatch.customRequest(req,b.email);
  return json(res,200,{id,steps:nextSteps,message:sent?'Check your inbox for a confirmation email. Your deadline is pending review.':'We received your request but could not confirm the email was sent. Keep your request number. There is no need to resubmit.'});
 }
 module.exports=handle;
