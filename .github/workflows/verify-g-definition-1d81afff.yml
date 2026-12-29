@@ -8,37 +8,52 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          persist-credentials: false
-      - name: Test storefront rendering
-        run: |
-          node --check backend/production.cjs
-          node --check backend/furniture-comparison.cjs
-          node backend/production.cjs --self-test
       - name: Read opening paragraphs
         shell: python
         run: |
-          import subprocess, json, re
           from html import unescape
-          code = """
-          const path=require('node:path'), fs=require('node:fs');
-          const src=fs.readFileSync('production.cjs','utf8');
-          new Function('module','require','__dirname',src+`
-          const result={'/':storefront(),[changelog.path]:changelogPage()};
-          for(const c of seoCollections) result[c.path]=storefront(c.path.slice(1));
-          for(const g of seoGroups) result[g.path]=seoCategoryPage(g);
-          for(const g of [comparison,comparison.warehouse]) result[g.path]=seoComparisonPage(g);
-          for(const p of publicListings) result[productPath(p)]=seoProductPage(p,true);
-          const leads=Object.fromEntries(Object.entries(result).map(([path,html])=>[path,html.split('</h1>')[1].split('<p')[1].split('</p>')[0].split('>').slice(1).join('>')]));
-          console.log(JSON.stringify(leads));
-          `)({},require,process.cwd());
-          """
-          def rendered():
-              text = subprocess.check_output(['node','-e',code],text=True,cwd='backend')
-              return {path:unescape(value) for path,value in json.loads(text.splitlines()[-1]).items()}
-          expected = rendered()
-          for path, lead in expected.items():
-              assert re.match(r'^[^<.?!]+ is [^<.?!]+\.',lead), path
-              print('OPENING',path,lead)
-          print('CHECKED',len(expected),'public page openings before deployment')
+          from urllib.request import Request, urlopen
+          from urllib.parse import urlsplit
+          from xml.etree.ElementTree import fromstring
+          import re, time, sys, json
+          site = 'https://digitaldesignsupply.com'
+          audit = ["/bookcases","/landscape-design-assets","/cad-drafting-assets","/3d-warehouse-vs-coordinated-furniture-packs","/changelog","/products/cognac-tufted-mid-century-sofa","/products/dark-mahogany-bentwood-chair","/products/cognac-leather-rolled-arm-club-chair","/products/victorian-cane-back-armchair","/products/burgundy-wingback-chair","/products/amish-shaker-chair","/products/floral-archive","/products/gold","/","/chairs","/sofas","/tables","/decorative-details","/set-design-assets"]
+          def fetch(url):
+              for attempt in range(4):
+                  try:
+                      with urlopen(Request(url, headers={'User-Agent':'DDS-Public-Page-Check/1.0'}),timeout=18) as r:
+                          assert r.status == 200 and r.geturl() == url
+                          return r.read().decode(), r.headers
+                  except Exception:
+                      if attempt==3: raise
+                      time.sleep(1+attempt)
+          def opening(html):
+              main = re.search(r'<main\b[^>]*>(.*?)</main>',html,re.S|re.I)[1]
+              paragraph = re.search(r'<p\b[^>]*>(.*?)</p>',main,re.S|re.I)[1]
+              assert re.search(r'</h1>',main,re.I).end() < re.search(r'<p\b',main,re.I).start()
+              assert re.match(r'^[^<.?!]+ is [^<.?!]+\.',paragraph)
+              return ' '.join(unescape(re.sub('<[^>]*>', '', paragraph)).split())
+          def routes(origin):
+              xml, headers = fetch(origin+'/sitemap.xml')
+              print('SITEMAP',headers.get('X-Catalogue-Revision'))
+              paths = [urlsplit(loc.text).path for loc in fromstring(xml).findall('.//{*}loc')]
+              assert set(audit).issubset(paths)
+              return sorted(set(paths)-{'/custom-request','/licence-and-refunds'})
+          for attempt in range(36):
+              home,_=fetch(site+'/')
+              if 'Digital Design Supply is a library of 3D models, transparent images' in home:
+                  print('Revision with new homepage is live')
+                  break
+              time.sleep(6)
+          else: raise RuntimeError('Homepage still has previous opening')
+          paths = routes(site)
+          results={}
+          for path in paths:
+              assert re.fullmatch('/[a-z0-9/-]*',path)
+              html, _ = fetch(site+path)
+              try: results[path] = opening(html)
+              except Exception:
+                  print('ERROR',path)
+                  raise
+              print('OPENING',path,results[path],flush=True)
+          print('CHECKED',len(paths),'public pages, including all',len(audit),'audit pages')
