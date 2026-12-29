@@ -783,6 +783,7 @@ function analyticsLocation(req){
 function analyticsCookie(req,name){return (req.headers.cookie||'').match(new RegExp('(?:^|;\\s*)'+name+'=([a-f0-9]{32})(?:;|$)'))?.[1]}
 const analyticsPages=new Set(['storefront','order_confirmation','order_recovery']);
 const analyticsEvents=new Set(['page_view','product_view','add_to_cart']);
+const scenicSearch=require('./scenic-search.cjs');
 const analyticsCookieValue=(name,id,age)=>name+'='+id+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age='+age;
 // Attribution accepts only predefined campaign labels and broad platform categories.
 const attributionCampaigns=[...new Set([...Object.keys(PRODUCTS),'launch','shaker-chair','burgundy-wingback-chair','victorian-cane-chair','bentwood-chair','floral-archive','art-deco-railings','historic-london-storefronts','free-sample','chairs','sofas','tables','bookcases','decorative-details','analytics-verification'].map(s=>s.toLowerCase().replace(/_/g,'-')))];
@@ -822,7 +823,7 @@ function analyticsScript(){
  // Keep retired order records on the server, out of the public page source.
  const campaigns=attributionCampaigns.filter(id=>id!=='sample'&&id!=='free-sample');
  const products=Object.values(PRODUCTS).filter(p=>p.id!=='sample');
- return '('+analyticsBrowser.toString()+')('+JSON.stringify(campaigns)+','+normalizeTraffic.toString()+','+coarseReferrer.toString()+','+JSON.stringify(Object.fromEntries(products.map(p=>[p.id,[p.name,p.amount]]))).replaceAll('<','\\u003c')+','+JSON.stringify(guidePaths)+');';
+ return '('+analyticsBrowser.toString()+')('+JSON.stringify(campaigns)+','+normalizeTraffic.toString()+','+coarseReferrer.toString()+','+JSON.stringify(Object.fromEntries(products.map(p=>[p.id,[p.name,p.amount]]))).replaceAll('<','\\u003c')+','+JSON.stringify(guidePaths)+','+scenicSearch.classify.toString()+','+scenicSearch.start+','+scenicSearch.end+');';
 }
 async function receiveAnalytics(req,res){
  const finish=()=>{res.writeHead(204,headers);res.end()};
@@ -845,10 +846,11 @@ async function receiveAnalytics(req,res){
  if(!allowed('analytics:'+hash('analytics:'+bucket+':'+(ip||visitor))))return finish();
  res.setHeader('Set-Cookie',[analyticsCookieValue('sf_visitor',visitor,2592000),analyticsCookieValue('sf_visit',visit,1800)]);
  const location=analyticsLocation(req);
- event('analytics_'+d.type,{visitor,visit,newVisit:!priorVisit,page:d.page,...(d.type==='page_view'?{}:{product:d.id}),...normalizeTraffic(d,attributionCampaigns),device:analyticsDevice(req.headers['user-agent']),city:location.city||null,state:location.state||null,country:location.country||null});
+ const traffic=normalizeTraffic(d,attributionCampaigns);
+ event('analytics_'+d.type,{visitor,visit,newVisit:!priorVisit,page:d.page,...(d.type==='page_view'?{}:{product:d.id}),...traffic,...scenicSearch.entry(d,traffic,priorVisit,now),device:analyticsDevice(req.headers['user-agent']),city:location.city||null,state:location.state||null,country:location.country||null});
  return finish();
 }
-function analyticsBrowser(campaigns,normalize,referrerCategory,products,guidePaths){
+function analyticsBrowser(campaigns,normalize,referrerCategory,products,guidePaths,classifySearch,searchStart,searchEnd){
  const owner=location.hash==='#dds-owner';
  if(owner){
   let saved=false;
@@ -920,7 +922,10 @@ function analyticsBrowser(campaigns,normalize,referrerCategory,products,guidePat
    if(type==='product_view'||type==='add_to_cart')commerce(type==='product_view'?'view_item':'add_to_cart',[id]);
   }catch{}
   if(testing)return;
-  queue=queue.catch(()=>{}).then(()=>fetch('/api/analytics',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,id,page,...outbound}),keepalive:true})).catch(()=>{});
+  const now=Date.now();
+  const searchEntry=type==='page_view'&&page==='storefront'&&now>=searchStart&&now<searchEnd
+   ?classifySearch(document.referrer,location.pathname,params):undefined;
+  queue=queue.catch(()=>{}).then(()=>fetch('/api/analytics',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,id,page,...outbound,searchEntry}),keepalive:true})).catch(()=>{});
  }
  window.sfAnalytics=send;
  const button=document.getElementById('sf-analytics-toggle');
@@ -946,7 +951,7 @@ function analyticsBrowser(campaigns,normalize,referrerCategory,products,guidePat
  else if(/^\/products\/[a-z0-9-]+$/.test(location.pathname)){send('page_view');send('product_view',location.pathname.split('/')[2])}
  else if(guidePaths.includes(location.pathname))send('page_view');
 }
-const analyticsNotice='<p style="font:12px/1.5 Arial,sans-serif;text-align:center;padding:12px 24px;color:inherit">Digital Design Supply uses Google Analytics 4 for traffic sources, page and product views, cart actions, checkout, purchases and download clicks. Google Analytics uses cookies for up to 30 days. We also use first-party analytics for page views and visits with approximate city, state and country; analytics cookies expire after 30 days or 30 minutes of inactivity for visits. Broad referral source, approved campaign tags and device type may also be recorded. We do not store raw IP addresses, full referrer URLs or arbitrary query values in analytics records. <button id="sf-analytics-toggle" type="button" style="font:inherit;text-decoration:underline;background:transparent;color:inherit;border:0;cursor:pointer">Opt out of analytics</button> · IP geolocation by <a href="https://db-ip.com" rel="noreferrer">DB-IP</a>.</p>';
+const analyticsNotice='<p style="font:12px/1.5 Arial,sans-serif;text-align:center;padding:12px 24px;color:inherit">Digital Design Supply uses Google Analytics 4 for traffic sources, page and product views, cart actions, checkout, purchases and download clicks. Google Analytics uses cookies for up to 30 days. We also use first-party analytics for page views and visits with approximate city, state and country; analytics cookies expire after 30 days or 30 minutes of inactivity for visits. Broad referral source, approved campaign tags and device type may also be recorded. For search visits, we may record whether the search was about scenic design or led to our set design page. We do not save your search terms. We do not store raw IP addresses, full referrer URLs or arbitrary query values in analytics records. <button id="sf-analytics-toggle" type="button" style="font:inherit;text-decoration:underline;background:transparent;color:inherit;border:0;cursor:pointer">Opt out of analytics</button> · IP geolocation by <a href="https://db-ip.com" rel="noreferrer">DB-IP</a>.</p>';
 
 
 /* Customer-facing aliases never replace the original Dropbox filenames, IDs or byte sizes. */
