@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "test": "node backend/production.cjs --self-test"
+    "test": "node --test backend/*.test.cjs && node backend/production.cjs --self-test"
   },
   "dependencies": {
     "@heycatch/sdk": "0.8.6"

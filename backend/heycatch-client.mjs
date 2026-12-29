@@ -21,7 +21,7 @@ function clean(fields) {
       clean(value);
       continue;
     }
-    if (/search_keyword|search_term|[?&]?([gf]bclid|gclid|msclkid|dclid|ttclid)$|utm_term$|utm_id$/i.test(key)) {
+    if (/search_keyword|search_term|(?:fbclid|gclid|msclkid|dclid|ttclid|utm_term|utm_id)$/i.test(key)) {
       delete fields[key];
     } else if (/utm_(source|campaign|medium|content)$/i.test(key)) {
       const allowed = /source$/.test(key) ? platforms.has(value) :
@@ -32,7 +32,17 @@ function clean(fields) {
     } else if (/^https?:\/\//i.test(value)) {
       try {
         const url = new URL(value);
-        fields[key] = url.origin + (url.origin === location.origin && !/referrer/i.test(key) ? url.pathname : '/');
+        const ours = url.origin === location.origin && !/referrer/i.test(key);
+        fields[key] = url.origin + (ours ? url.pathname : '/');
+        if (ours && url.searchParams.get('utm_campaign') === 'heycatch') {
+          const tags = new URLSearchParams();
+          const source = url.searchParams.get('utm_source');
+          if (platforms.has(source)) tags.set('utm_source', source);
+          tags.set('utm_campaign', 'heycatch');
+          const code = url.searchParams.get('utm_content');
+          if (/^[a-z0-9]$/.test(code || '')) tags.set('utm_content', code);
+          fields[key] += '?' + tags;
+        }
       } catch { delete fields[key]; }
     } else if (/cs_(live|test)_|\/recover#|session_id=/.test(value)) {
       delete fields[key];
@@ -65,6 +75,7 @@ analytics.init({
 const buyer = document.getElementById('dds-order')?.dataset.buyer;
 if (!off && buyer) analytics.setIdentity(buyer);
 function withdraw() {
+  try { localStorage.setItem('sf-analytics-off', '1'); } catch {}
   analytics.optOutCapturing();
 }
 document.getElementById('sf-analytics-toggle')?.addEventListener('click', withdraw);
