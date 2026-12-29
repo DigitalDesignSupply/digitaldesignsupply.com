@@ -1,0 +1,46 @@
+name: Sitemap verification
+on:
+  push:
+    branches: [verify-sitemap-freshness-1d81afff]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 35
+      - name: Inventory the public XML and canonical pages
+        run: |
+          python3 - <<'PY'
+          import urllib.request as u, xml.etree.ElementTree as ET
+          import concurrent.futures as cf
+          import re
+          base = "https://digitaldesignsupply.com"
+          def read(path):
+              req = u.Request(base+path,headers={"User-Agent":"DDS-Sitemap-VerificationBot/1.0","Cookie":"sf_internal=1","Cache-Control":"no-cache"})
+              with u.urlopen(req,timeout=30) as resp:
+                  assert resp.status == 200 and resp.url == req.full_url
+                  return resp.read().decode(),resp.headers
+          body,headers = read('/sitemap.xml')
+          rows = ET.fromstring(body)
+          print(headers.get_content_type(),headers.get('Cache-Control'),len(rows),'URLs,',len(rows.findall('{*}url/{*}lastmod')),'dates')
+          print(body[:400])
+          def check(row):
+              loc = row.findtext('{*}loc')
+              assert loc.startswith(base+'/')
+              path = loc[len(base):]
+              html,h = read(path)
+              assert h.get_content_type() == 'text/html'
+              title = re.search('<title>([^<]+)',html)
+              print(path, row.findtext('{*}lastmod'),title[1][:75] if title else 'no title')
+          assert len({r.findtext('{*}loc') for r in rows}) == len(rows)
+          with cf.ThreadPoolExecutor(3) as pool:
+              list(pool.map(check,rows))
+          PY
+      - name: Inspect recent publication history
+        run: |
+          git log -25 --format='%h %cI %s'
