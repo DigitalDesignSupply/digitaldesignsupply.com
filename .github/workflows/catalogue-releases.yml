@@ -5,6 +5,8 @@ on:
     paths:
       - 'backend/**'
       - '!backend/catalogue-releases.json'
+      - '!backend/sitemap-history.json'
+      - 'social/**'
       - 'index.html'
       - '.github/workflows/catalogue-releases.yml'
   workflow_dispatch:
@@ -21,8 +23,8 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - run: node --test backend/catalogue-dates.test.cjs
-      - name: Save first dates after this revision goes live
+      - run: node --test backend/catalogue-dates.test.cjs backend/sitemap.test.cjs
+      - name: Save release dates and notify IndexNow after this revision goes live
         run: node backend/record-releases.cjs
         env:
           GITHUB_TOKEN: ${{ github.token }}

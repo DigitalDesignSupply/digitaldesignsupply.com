@@ -3,6 +3,7 @@
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const {Readable}=require('node:stream');
 const {pipeline}=require('node:stream/promises');
+const heycatch=require('./heycatch.cjs');
 const ACCOUNT='acct_1UnC0ACHLflCsYNH';
 const FLORAL_ARCHIVE_PREVIEW=Object.freeze({"file":"id:PVbe0j3d8MEAAAAAAAA79g","filename":"Stagefold_Floral_Collection_Catalog.jpg","size":4170157});
 const FLORAL_ARCHIVE_LISTING=Object.freeze({"id":"floral-archive","name":"The Floral Archive","era":"Mixed historical styles","category":"Wallpaper","material":"Pattern","price":9,"image":"/preview/floral-archive.jpg","desc":"24 small-scale floral wallpaper designs, from subdued botanical patterns to colorful chintz. Price $9.00 USD. Includes 24 × 120 inch panels, upscaled 300-DPI PNGs (7,200 × 36,000 px), simplified scalable vector SVGs, raster-backed SVGs, original artwork and horizontal repeat previews. Delivered in 12 ZIP volumes (approximately 1.06 GB total). Print proof recommended for close-view applications.","kind":"collection","members":[],"active":true});
@@ -589,7 +590,7 @@ footer.footer .footer-links a{color:var(--paper)}
 
 function page(res,status,body,title='Orders &amp; Downloads'){
  const isCustomRequest=title==='Request a custom item';
- res.writeHead(status,{...headers,'Content-Type':'text/html; charset=utf-8',...(title==='Visitor feedback'?{'Referrer-Policy':'same-origin'}:{}),'Content-Security-Policy':"default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"});res.end('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="/dds-mark.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'+(isCustomRequest?seoHead('Custom 3D Models & CAD Drawings | Digital Design Supply','Request a custom digital design asset. Share reference images, dimensions, file formats and your deadline for a 3D model, CAD drawing or rendering.',storeDomain+'/custom-request'):'<title>Digital Design Supply | '+title+'</title>')+'<style>'+brandCss+licenceCss+'</style>'+navigationStyle+'<body><div class="topline">Digital design assets created by designers, for designers.</div><header><a class="brand" href="/" aria-label="Digital Design Supply home"><img src="/dds-logo.svg" width="588" height="112" alt="Digital Design Supply"></a>'+shopNavigation('',isCustomRequest)+'</header><main><section class="panel">'+body+'</section></main><footer>Digital Design Supply · Secure digital delivery<br>'+footerLinks+'</footer>'+ (status===200&&title!=='Visitor feedback'?analyticsNotice+'<script src="/analytics-page.js" defer></script>':'')+'</body></html>')}
+ res.writeHead(status,{...headers,'Content-Type':'text/html; charset=utf-8',...(title==='Visitor feedback'?{'Referrer-Policy':'same-origin'}:{}),'Content-Security-Policy':"default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; "+heycatch.scriptPolicy+"; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"});res.end('<!doctype html><html lang="en"><head><meta charset="utf-8">'+heycatch.head(res.req)+'<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="/dds-mark.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'+(isCustomRequest?seoHead('Custom 3D Models & CAD Drawings | Digital Design Supply','Request a custom digital design asset. Share reference images, dimensions, file formats and your deadline for a 3D model, CAD drawing or rendering.',storeDomain+'/custom-request'):'<title>Digital Design Supply | '+title+'</title>')+'<style>'+brandCss+licenceCss+'</style>'+navigationStyle+'</head><body><div class="topline">Digital design assets created by designers, for designers.</div><header><a class="brand" href="/" aria-label="Digital Design Supply home"><img src="/dds-logo.svg" width="588" height="112" alt="Digital Design Supply"></a>'+shopNavigation('',isCustomRequest)+'</header><main><section class="panel">'+body+'</section></main><footer>Digital Design Supply · Secure digital delivery<br>'+footerLinks+'</footer>'+ (status===200?analyticsNotice+'<script src="/analytics-page.js" defer></script>':'')+'</body></html>')}
 // Retry only transient upstream failures; never retry a rejected authorization or changed file.
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 async function upstream(label,url,options,retry=true){
@@ -627,7 +628,7 @@ async function verify(id,browser,call=stripe,recovered=false){return (await veri
 function recoveryLink(s){return origin+'/recover#'+signRecovery(s.id,s.created+maxAge)}
 function event(name,fields={}){if(process.argv.includes('--self-test'))return;console.log('SF_EVENT '+JSON.stringify({event:name,...fields}))}
 const orderRef=id=>hash(id).slice(0,24);
-function orderPage(order,purchase=false){const {items,s}=order,id=s.id;return '<span hidden id="dds-order" data-order="'+orderRef(id)+'" data-items="'+safeHtml(items.map(p=>p.id).join(','))+'" data-purchase="'+(purchase?'yes':'no')+'"></span><div class="eyebrow">Order confirmed · secure delivery</div><h1>Thank you for your order.</h1><p>Your digital assets are ready to download.</p><p class="muted">Order total: $'+(total(items)/100).toFixed(2)+' USD · Access expires '+new Date((s.created+maxAge)*1000).toISOString().slice(0,10)+' UTC</p><h2>Your files</h2><ul class="files">'+uniqueFiles(items).map((f,i)=>'<li><span>'+safeHtml(customerFilename(f))+'<small>'+(f.size/1e6).toFixed(2)+' MB</small></span><a class="btn" href="/download?session_id='+encodeURIComponent(id)+'&amp;file='+i+'">Download file</a></li>').join('')+'</ul><div class="recovery"><h2>Access on another device</h2><p>Save this private link to reopen your order on any browser until it expires. Anyone with this link can access your order; do not share it publicly.</p><a href="'+safeHtml(recoveryLink(s))+'">Open or copy your private order link</a></div><p><a href="/">Continue shopping</a></p>'}
+function orderPage(order,purchase=false){const {items,s}=order,id=s.id;const buyer=purchase&&heycatch.buyer(s);return '<span hidden id="dds-order" '+(buyer?'data-buyer="'+buyer+'" ':'')+'data-order="'+orderRef(id)+'" data-items="'+safeHtml(items.map(p=>p.id).join(','))+'" data-purchase="'+(purchase?'yes':'no')+'"></span><div class="eyebrow">Order confirmed · secure delivery</div><h1>Thank you for your order.</h1><p>Your digital assets are ready to download.</p><p class="muted">Order total: $'+(total(items)/100).toFixed(2)+' USD · Access expires '+new Date((s.created+maxAge)*1000).toISOString().slice(0,10)+' UTC</p><h2>Your files</h2><ul class="files">'+uniqueFiles(items).map((f,i)=>'<li><span>'+safeHtml(customerFilename(f))+'<small>'+(f.size/1e6).toFixed(2)+' MB</small></span><a class="btn" href="/download?session_id='+encodeURIComponent(id)+'&amp;file='+i+'">Download file</a></li>').join('')+'</ul><div class="recovery"><h2>Access on another device</h2><p>Save this private link to reopen your order on any browser until it expires. Anyone with this link can access your order; do not share it publicly.</p><a href="'+safeHtml(recoveryLink(s))+'">Open or copy your private order link</a></div><p><a href="/">Continue shopping</a></p>'}
 const emailConfigured=()=>Boolean(process.env.RESEND_API_KEY&&process.env.RECEIPT_FROM&&process.env.STRIPE_WEBHOOK_SECRET);
 async function sendReceipt(order,call=stripe){
  if(!emailConfigured())throw Error('Receipt email not configured');
@@ -790,10 +791,10 @@ const analyticsEvents=new Set(['page_view','product_view','add_to_cart']);
 const scenicSearch=require('./scenic-search.cjs');
 const analyticsCookieValue=(name,id,age)=>name+'='+id+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age='+age;
 // Attribution accepts only predefined campaign labels and broad platform categories.
-const attributionCampaigns=[...new Set([...Object.keys(PRODUCTS),'launch','shaker-chair','burgundy-wingback-chair','victorian-cane-chair','bentwood-chair','floral-archive','art-deco-railings','historic-london-storefronts','free-sample','chairs','sofas','tables','bookcases','decorative-details','analytics-verification'].map(s=>s.toLowerCase().replace(/_/g,'-')))];
+const attributionCampaigns=[...new Set([...Object.keys(PRODUCTS),'launch','shaker-chair','burgundy-wingback-chair','victorian-cane-chair','bentwood-chair','floral-archive','art-deco-railings','historic-london-storefronts','free-sample','chairs','sofas','tables','bookcases','decorative-details','analytics-verification','heycatch'].map(s=>s.toLowerCase().replace(/_/g,'-')))];
 function normalizeTraffic(d,campaigns){
  const clean=(v)=>typeof v==='string'&&v.length<=80?v.trim().toLowerCase().replace(/_/g,'-'):'';
- const sources=['instagram','pinterest','facebook','google','bing','duckduckgo','linkedin','threads','tiktok','reddit','youtube','newsletter','email','chatgpt'];
+ const sources=['x','instagram','pinterest','facebook','google','bing','duckduckgo','linkedin','threads','tiktok','reddit','youtube','newsletter','email','chatgpt'];
  const media=['organic','social','email','referral','paid-social','paid-search','cpc'];
  const referrals=[...sources,'internal','other-external'];
  const given=clean(d?.utm_source), utm_source=sources.includes(given)?given:null;
@@ -932,6 +933,7 @@ function analyticsBrowser(campaigns,normalize,referrerCategory,products,guidePat
   queue=queue.catch(()=>{}).then(()=>fetch('/api/analytics',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,id,page,...outbound,searchEntry}),keepalive:true})).catch(()=>{});
  }
  window.sfAnalytics=send;
+ window.ddsAnalyticsAllowed=()=>!testing&&!disabled();
  const button=document.getElementById('sf-analytics-toggle');
  if(button){const label=()=>{button.textContent=disabled()?'Analytics off':'Opt out of analytics'};label();button.addEventListener('click',()=>{try{localStorage.setItem('sf-analytics-off','1')}catch{}pending=[];frame?.remove();frame=null;label()})}
  if(location.pathname==='/checkout/return'){
@@ -955,7 +957,7 @@ function analyticsBrowser(campaigns,normalize,referrerCategory,products,guidePat
  else if(/^\/products\/[a-z0-9-]+$/.test(location.pathname)){send('page_view');send('product_view',location.pathname.split('/')[2])}
  else if(guidePaths.includes(location.pathname))send('page_view');
 }
-const analyticsNotice='<p style="font:12px/1.5 Arial,sans-serif;text-align:center;padding:12px 24px;color:inherit">Digital Design Supply uses Google Analytics 4 for traffic sources, page and product views, cart actions, checkout, purchases and download clicks. Google Analytics uses cookies for up to 30 days. We also use first-party analytics for page views and visits with approximate city, state and country; analytics cookies expire after 30 days or 30 minutes of inactivity for visits. Broad referral source, approved campaign tags and device type may also be recorded. For search visits, we may record whether the search was about scenic design or led to our set design page. We do not save your search terms. We do not store raw IP addresses, full referrer URLs or arbitrary query values in analytics records. <button id="sf-analytics-toggle" type="button" style="font:inherit;text-decoration:underline;background:transparent;color:inherit;border:0;cursor:pointer">Opt out of analytics</button> · IP geolocation by <a href="https://db-ip.com" rel="noreferrer">DB-IP</a>.</p>';
+const analyticsNotice='<p style="font:12px/1.5 Arial,sans-serif;text-align:center;padding:12px 24px;color:inherit">Digital Design Supply uses Google Analytics 4 for traffic sources, page and product views, cart actions, checkout, purchases and download clicks. Google Analytics uses cookies for up to 30 days. HeyCatch uses a browser identifier to measure visits, clicks, campaign referrals, purchases and custom requests. A private customer code links purchases and requests without sharing your email address. We also use first-party analytics for page views and visits with approximate city, state and country; analytics cookies expire after 30 days or 30 minutes of inactivity for visits. Broad referral source, approved campaign tags and device type may also be recorded. For search visits, we may record whether the search was about scenic design or led to our set design page. We do not save your search terms. We do not store raw IP addresses, full referrer URLs or arbitrary query values in analytics records. <button id="sf-analytics-toggle" type="button" style="font:inherit;text-decoration:underline;background:transparent;color:inherit;border:0;cursor:pointer">Opt out of analytics</button> · IP geolocation by <a href="https://db-ip.com" rel="noreferrer">DB-IP</a>.</p>';
 
 
 /* Customer-facing aliases never replace the original Dropbox filenames, IDs or byte sizes. */
@@ -1958,7 +1960,6 @@ const furnitureTemplate=catalogTemplate(cardCatalog.map(p=>{
  return p.id==='gold'?{...p,image:'/preview/catalog/gold.webp'}:p;
 }));
 const promo=require('./promo.cjs');
-const sharing=require('./sharing.cjs').createSharing(storefrontCatalog,storeDomain,shopCollection,p=>productSpecs(p,'data').intro);
 
 const seoEscape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Product specs are also used in the server-rendered pages, with the same HTML escaping.
@@ -1976,10 +1977,10 @@ const seoImage=p=>{
  return /^\/preview\/[a-z0-9-]+\.(?:jpg|png|webp|svg)$/.test(p.image)?p.image:'';
 };
 const seoGroups=[
- {path:'/3d-furniture',title:'3D Furniture Models for SketchUp & Blender',heading:'3D furniture models',description:'Download digital chair, sofa and patio furniture models for SketchUp, Blender and other 3D software. Explore matching images and CAD drawings where included.',intro:'Build furnished scenes without modeling each chair, sofa or table from scratch. Our furniture assets are designed for scenic designers, interior designers, architectural visualizers and 3D artists. Select a model for its exact available file formats, dimensions and matching views.',filter:p=>p.category==='Furniture'},
- {path:'/set-design-assets',title:'Scenic & Set Design Assets for Theatre and Film',heading:'Scenic and set design assets',description:'Digital scenery, furniture, wallpaper, ornament and drafting resources for theatrical scenic design, film production design and immersive environments.',intro:'Develop stage sets, film environments and immersive spaces with digital assets built by designers, for designers. Explore furniture for blocking and renderings, architectural railings, and decorative patterns and ornament for concept boards and scenic artwork. Review each asset’s file formats before purchase.',filter:p=>p.category==='Furniture'||['Architecture','Ornament','Wallpaper','Bundles','Lighting'].includes(p.category)},
- {path:'/landscape-design-assets',title:'Outdoor Furniture 3D Models & Landscape Design Assets',heading:'Outdoor and landscape design assets',description:'Outdoor patio dining furniture models and architectural details for garden, terrace, courtyard and landscape visualization. Explore SketchUp, Blender, CAD and PNG formats where available.',intro:'Furnish patios, courtyards, terraces and garden scenes with digital outdoor furniture and architectural details. Our current landscape visualization selection focuses on patio seating, tables, dining sets and railing artwork rather than plant, terrain or site-survey models.',filter:p=>p.room==='Outdoor'||p.id==='railings'},
- {path:'/cad-drafting-assets',title:'CAD Furniture Drawings & 2D Design Assets',heading:'CAD and drafting assets',description:'Explore furniture packs with DXF CAD views and transparent PNGs for technical drafting, presentation and visualization.',intro:'Move between presentation and technical documentation with matching CAD and image assets. These furniture packs list DXF drawings and digital images as included formats. Check the exact views, dimensions and scale on each product page.',filter:p=>p.category==='Furniture'&&/\bDXF\b/i.test(p.desc||'')}
+ {path:'/3d-furniture',title:'3D Furniture Models for SketchUp',socialTitle:'3D Furniture Models for SketchUp & Blender',heading:'3D furniture models',description:'Download digital chair, sofa and patio furniture models for SketchUp, Blender and other 3D software. Explore matching images and CAD drawings where included.',intro:'Build furnished scenes without modeling each chair, sofa or table from scratch. Our furniture assets are designed for scenic designers, interior designers, architectural visualizers and 3D artists. Select a model for its exact available file formats, dimensions and matching views.',filter:p=>p.category==='Furniture'},
+ {path:'/set-design-assets',title:'Set Design Assets for Theatre & Film',socialTitle:'Scenic & Set Design Assets for Theatre and Film',heading:'Scenic and set design assets',description:'Digital scenery, furniture, wallpaper, ornament and drafting resources for theatrical scenic design, film production design and immersive environments.',intro:'Develop stage sets, film environments and immersive spaces with digital assets built by designers, for designers. Explore furniture for blocking and renderings, architectural railings, and decorative patterns and ornament for concept boards and scenic artwork. Review each asset’s file formats before purchase.',filter:p=>p.category==='Furniture'||['Architecture','Ornament','Wallpaper','Bundles','Lighting'].includes(p.category)},
+ {path:'/landscape-design-assets',title:'Landscape Design Assets & Furniture',socialTitle:'Outdoor Furniture 3D Models & Landscape Design Assets',heading:'Outdoor and landscape design assets',description:'Outdoor patio dining furniture models and architectural details for garden, terrace, courtyard and landscape visualization. Explore SketchUp, Blender, CAD and PNG formats where available.',intro:'Furnish patios, courtyards, terraces and garden scenes with digital outdoor furniture and architectural details. Our current landscape visualization selection focuses on patio seating, tables, dining sets and railing artwork rather than plant, terrain or site-survey models.',filter:p=>p.room==='Outdoor'||p.id==='railings'},
+ {path:'/cad-drafting-assets',title:'CAD Furniture Drawings & PNG Views',socialTitle:'CAD Furniture Drawings & 2D Design Assets',heading:'CAD and drafting assets',description:'Explore furniture packs with DXF CAD views and transparent PNGs for technical drafting, presentation and visualization.',intro:'Move between presentation and technical documentation with matching CAD and image assets. These furniture packs list DXF drawings and digital images as included formats. Check the exact views, dimensions and scale on each product page.',filter:p=>p.category==='Furniture'&&/\bDXF\b/i.test(p.desc||'')}
 ];
 const comparison=require('./furniture-comparison.cjs');
 const seoGuides=[...seoGroups,comparison,comparison.warehouse,licence];
@@ -2197,24 +2198,73 @@ function fileCardsJson(items){
  return JSON.stringify(cards).replace(/</g,'\\u003c');
 }
 
-function productPageTitles(p){
+// Only the HTML title is length-limited. Keep full headings and social cards.
+const titleBrand=' | Digital Design Supply';
+const titleLength=value=>Array.from(value).length;
+const titleBudget=60-titleLength(titleBrand);
+const shortNames=new Map([
+ ['GULLSUDARE Rice Paper Pendant Shade','GULLSUDARE Pendant Shade'],
+ ['Chestnut Chesterfield Living Room Set','Chestnut Chesterfield Set'],
+ ['Stone Gray Modular Sectional with Ottoman','Stone Gray Sectional with Ottoman'],
+ ['Caramel Tufted Mid-Century Armchair','Caramel Mid-Century Armchair'],
+ ['Cognac Leather Rolled-Arm Club Chair','Cognac Leather Club Chair']
+]);
+function productPageTitles(p,warn=console.warn){
  let suffix='';
  if(p.id==='gold')suffix=' – SVG Vector Artwork';
  else if(p.category==='Lighting'||p.category==='Furniture'||shopCollection(p)==='decorative-details')suffix=' 3D Model';
  const fallback=p.id==='sample'?'':' Digital Design Asset';
- return {heading:p.name+suffix,title:p.name+(suffix||fallback)+' | Digital Design Supply'};
+ const heading=p.name+suffix;
+ const original=p.name+(suffix||fallback);
+ const name=p.name.replace(/\s+/g,' ').trim();
+ let compact=shortNames.get(name)||name;
+ if(titleLength(compact)>titleBudget){
+  warn('[c_title] '+p.id+' needs a shorter name ('+titleLength(name)+' characters): '+name);
+  const limit=titleBudget-(suffix===' 3D Model'?3:0);
+  const chars=Array.from(name);
+  const prefix=chars.slice(0,limit).join('').trimEnd();
+  const words=chars[limit]===' '?prefix:prefix.replace(/\s+\S*$/,'');
+  compact=titleLength(words)>=6?words:prefix;
+ }
+ const listingName=titleLength(name)>titleBudget?compact:name;
+ let listingTitle=(titleLength(listingName)<6?listingName+' Download':listingName)+titleBrand;
+ const candidates=[original];
+ if(suffix===' 3D Model')candidates.push(compact+suffix,'3D '+compact);
+ if(p.id==='gold')candidates.push(compact+' – SVG');
+ if(p.category==='Wallpaper')candidates.push(compact+' Wallpaper Pack');
+ candidates.push(compact);
+ const base=candidates.find(s=>titleLength(s)>=6&&titleLength(s)<=titleBudget);
+ const title=(base||compact+' Asset')+titleBrand;
+ // Keep the product window distinct when the full name fills the page title.
+ if(listingTitle===title){
+  const label=listingName+' Download';
+  listingTitle=label+(titleLength(label)<=titleBudget?titleBrand:' | DDS');
+ }
+ return {heading,title,listingTitle,socialTitle:original+titleBrand};
 }
+// Resolve the catalogue once so a new overlong name is flagged once per build.
+const productTitles=new Map(publicListings.map(p=>[p.id,productPageTitles(p)]));
 function seoDescription(p,summary){const base=summary.replace(/\s+/g,' ').trim();const suffix=p.category==='Furniture'?' Digital 3D furniture asset. See included model, image and drafting formats.':' Digital design download for scenic and visual design.'; const all=base+suffix;return all.length<=165?all:all.slice(0,162).replace(/\s+\S*$/,'')+'…'}
-function seoHead(title,desc,canonical,image='',extra=''){
+function seoHead(titles,desc,canonical,image='',extra=''){
+ const {title,socialTitle}=typeof titles==='string'?{title:titles,socialTitle:titles}:titles;
  const e=seoEscape;
  const brand='/social/dds-store.jpg';
  if(!image || /\.svg(?:\?|$)/.test(image)) image=brand;
- const alt=image===brand?'Digital Design Supply — From first concept to final drawing.':title;
+ const alt=image===brand?'Digital Design Supply — From first concept to final drawing.':socialTitle;
  extra+='<meta property="og:image:alt" content="'+e(alt)+'"><meta name="twitter:image:alt" content="'+e(alt)+'">';
  if(image===brand)extra+='<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">';
- return '<title>'+e(title)+'</title><meta name="description" content="'+e(desc)+'"><link rel="canonical" href="'+e(canonical)+'"><meta property="og:type" content="website"><meta property="og:site_name" content="Digital Design Supply"><meta property="og:title" content="'+e(title)+'"><meta property="og:description" content="'+e(desc)+'"><meta property="og:url" content="'+e(canonical)+'"><meta name="twitter:card" content="'+(image?'summary_large_image':'summary')+'">'+(image?'<meta property="og:image" content="'+e(storeDomain+image)+'"><meta name="twitter:image" content="'+e(storeDomain+image)+'">':'')+extra;
+ return '<title>'+e(title)+'</title><meta name="description" content="'+e(desc)+'"><link rel="canonical" href="'+e(canonical)+'"><meta property="og:type" content="website"><meta property="og:site_name" content="Digital Design Supply"><meta property="og:title" content="'+e(socialTitle)+'"><meta property="og:description" content="'+e(desc)+'"><meta property="og:url" content="'+e(canonical)+'"><meta name="twitter:card" content="'+(image?'summary_large_image':'summary')+'">'+(image?'<meta property="og:image" content="'+e(storeDomain+image)+'"><meta name="twitter:image" content="'+e(storeDomain+image)+'">':'')+extra;
 }
 // Register collections once for the shop, its routes and both public indexes.
+const collectionTitles={
+ '':'3D Models, CAD & Set Design Assets'+titleBrand,
+ 'chairs':'3D Chair Models (SketchUp & Blender)'+titleBrand,
+ 'sofas':'3D Sofa Models (SketchUp & Blender)'+titleBrand,
+ 'tables':'3D Table Models (SketchUp & Blender)'+titleBrand,
+ 'bookcases':'3D Bookcase Models for SketchUp'+titleBrand,
+ 'decorative-details':'Decorative Details & Ornaments'+titleBrand
+};
+const sharing=require('./sharing.cjs').createSharing(storefrontCatalog,storeDomain,shopCollection,p=>productSpecs(p,'data').intro,{productTitles,collectionTitles});
 const collectionSlugs=['chairs','sofas','tables','bookcases','decorative-details'];
 const seoCollections=collectionSlugs.map(slug=>({
  path:'/'+slug,heading:slug.replaceAll('-', ' ').replace(/\b[a-z]/g,c=>c.toUpperCase()),
@@ -2359,7 +2409,8 @@ function seoComparisonPage(guide=comparison){
 function seoCategoryPage(group){
  const items=publicListings.filter(group.filter);
  const breadcrumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:storeDomain+'/'},{'@type':'ListItem',position:2,name:group.heading,item:storeDomain+group.path}]};
- return seoPage(group.title+' | Digital Design Supply',group.description,group.path,'<section class="panel"><h1>'+seoEscape(group.heading)+'</h1><p>'+seoEscape(group.intro)+'</p>'+seoCards(items)+'<h2>Browse other design assets</h2>'+seoBrowseLinks()+'</section>',breadcrumbs);
+ const titles={title:group.title+titleBrand,socialTitle:(group.socialTitle||group.title)+titleBrand};
+ return seoPage(titles,group.description,group.path,'<section class="panel"><h1>'+seoEscape(group.heading)+'</h1><p>'+seoEscape(group.intro)+'</p>'+seoCards(items)+'<h2>Browse other design assets</h2>'+seoBrowseLinks()+'</section>',breadcrumbs);
 }
 const formatList=new Intl.ListFormat('en-US');
 function productSchema(p,canCheckout,{intro,groups}=productSpecs(p,'data'),image=seoImage(p)){
@@ -2382,13 +2433,13 @@ function productSchema(p,canCheckout,{intro,groups}=productSpecs(p,'data'),image
 function seoProductPage(p,canCheckout){
  const category=seoCollections.find(g=>g.filter(p))||seoGroups.find(g=>g.path===(p.room==='Outdoor'?'/landscape-design-assets':p.category==='Furniture'?'/3d-furniture':'/set-design-assets'));
  const specs=productSpecs(p,'data');
- const {heading,title}=productPageTitles(p);
+ const titles=productTitles.get(p.id),{heading}=titles;
  const image=seoImage(p),route=productPath(p),description=seoDescription(p,specs.intro);
  const product=productSchema(p,canCheckout,specs,image);
  const breadcrumb={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:storeDomain+'/'},{'@type':'ListItem',position:2,name:category.heading,item:storeDomain+category.path},{'@type':'ListItem',position:3,name:p.name,item:storeDomain+route}]};
  const related=publicListings.filter(x=>x.id!==p.id&&category.filter(x)).slice(0,6);
  const body='<p><a href="/">Home</a> / <a href="'+category.path+'">'+seoEscape(category.heading)+'</a></p><section class="panel seo-detail"><div>'+(image?'<img src="'+seoEscape(image)+'" alt="'+seoEscape(p.name+' digital design asset preview')+'">':'')+'<p class="price">'+seoPrice(p)+'</p><a class="btn" href="'+seoEscape(listingPath(p))+'">View listing &amp; add to bag</a>'+fullSetLinks(p)+'<p class="muted">Digital download only. '+(canCheckout?'Secure checkout on the storefront.':'Checkout is temporarily unavailable.')+'</p></div><div><div class="eyebrow">'+seoEscape(p.era+' / '+p.category)+'</div><h1>'+seoEscape(heading)+'</h1>'+productSpecs(p)+'</div></section><section><h2>More '+seoEscape(category.heading.toLowerCase())+'</h2>'+seoCards(related)+seoBrowseLinks()+'</section>';
- return seoPage(title,description,route,body,[product,breadcrumb],image);
+ return seoPage(titles,description,route,body,[product,breadcrumb],image);
 }
 // Include ungrouped downloads as well as bundles. Retired IDs stay out of
 // both files even when their old orders or release dates still exist.
@@ -2409,10 +2460,50 @@ function llmsText(){
 ${sections.filter(([,pages])=>pages.length).map(([title,pages])=>'## '+title+'\n\n'+pages.map(link).join('\n')).join('\n\n')}
 `;
 }
+const layoutCache=new Map();
+const sitemap=require('./sitemap.cjs');
+// Exclude navigation, recommendations, scripts and checkout state. The listing
+// cards on the home and collection pages are rendered client-side, so include
+// their own records too, never the whole embedded shopping bag catalogue.
+function sitemapVersions(){
+ const versions={};
+ function add(route,html,cards){
+  const title=html.match(/<title>[^<]*<\/title>/)?.[0];
+  const description=html.match(/<meta name="description"[^>]*>/)?.[0];
+  const structured=html.match(/<script type="application\/ld\+json">.*?<\/script>/gs);
+  const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1]??html;
+  const content=main.split('<section><h2>More ')[0]
+   .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>|<nav\b[^>]*>[\s\S]*?<\/nav>/gi,'')
+   .replace(/\s+/g,' ').trim();
+  versions[route]=hash(JSON.stringify([title,description,structured,content,cards]));
+ }
+ function shopCards(group){
+  return cardCatalog.filter(p=>p.active&&(!group||p.kind!=='bundle'&&group.filter(p)))
+   .map(p=>[p.id,p.name,p.price,p.desc,p.era,p.material,p.category,p.room,p.priceNote,p.bestValue,
+    p.image,fileCards[p.id],group?modelSource(p):'',fullSetLinks(p)]);
+ }
+ add('/',storefront('',null,true),shopCards());
+ add('/custom-request',require('./custom.cjs').form);
+ for(const g of seoCollections)add(g.path,storefront(g.path.slice(1),null,true),shopCards(g));
+ for(const g of seoGroups)add(g.path,seoCategoryPage(g));
+ for(const g of [comparison,comparison.warehouse])add(g.path,seoComparisonPage(g));
+ add(licence.path,licencePage());
+ add(changelog.path,changelogPage());
+ for(const p of publicListings)add(productPath(p),seoProductPage(p,true));
+ return versions;
+}
+const versions=sitemapVersions();
+const {pages:sitemapPages}=sitemap.changes(require('./sitemap-history.json'),versions);
+module.exports.versions=versions;
+
 function seoSitemap(){
  const pages=[...seoCollections,...infoPages,...listingPages];
  const routes=['/','/custom-request',...pages.map(g=>g.path)];
- return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(r=>'<url><loc>'+seoEscape(storeDomain+r)+'</loc></url>').join('')+'</urlset>';
+ const entries=routes.map(route=>{
+  const date=sitemapPages[route]?.lastmod;
+  return '<url><loc>'+seoEscape(storeDomain+route)+'</loc>'+(date?'<lastmod>'+date+'</lastmod>':'')+'</url>';
+ });
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+entries.join('')+'</urlset>';
 }
 function seoRobots(){return 'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /checkout/\nDisallow: /download\nDisallow: /recover\nDisallow: /webhooks/\nSitemap: '+storeDomain+'/sitemap.xml\n'}
 
@@ -2423,11 +2514,11 @@ function catalogueFile(type,body){
  return {type,body,etag};
 }
 const catalogueFiles=new Map([
+ [sitemap.keyPath,catalogueFile('text/plain',sitemap.key)],
  ['/sitemap.xml',catalogueFile('application/xml',seoSitemap())],
  ['/llms.txt',catalogueFile('text/plain',llmsText())]
 ]);
 
-const layoutCache=new Map();
 function storefront(collection='',productId=null,canCheckout=enabled()){
  const items=collection?publicListings.filter(p=>p.kind!=='bundle'&&shopCollection(p)===collection):[];
  const useTiles=tileCollections.has(collection);
@@ -2485,7 +2576,7 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
  }else{
   raw=raw.replace('<span id="count" aria-live="polite"></span></div><div class="filters"','<span id="count" aria-live="polite"></span></div><p class="collection-intro"><strong>'+importPromise+'</strong> We tested FBX and OBJ imports in Blender 4.3. '+licenceLink+'</p><div class="filters"');
  }
- const script='<script>catalog=SEED;bag=bag.filter(id=>catalog.some(p=>p.id===id&&p.active));save("sf-bag",bag);const originalCart=cart;cart=function(){originalCart();const b=$("checkout");if(b){b.textContent="Checkout";const p=b.parentElement.querySelector("p.muted");if(p)p.textContent="USD · digital downloads after verified checkout."}};$("cartBtn").onclick=cart;checkout=async function(){const msg=$("checkoutMessage"),b=$("checkout");b.disabled=true;try{window.ddsCheckout(bag)}catch{}try{const requestId=crypto.randomUUID();const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ids:bag,requestId})});const d=await r.json();if(!r.ok)throw Error(d.error);location.assign(d.url)}catch(e){msg.textContent=e.message;b.disabled=false}};const owner=$("adminBtn");if(owner)owner.style.display="none";$("demoBanner").textContent='+JSON.stringify(enabled()?'Secure Stripe checkout · instant digital delivery.':'Checkout is temporarily closed.')+';initFilters();render();</script>';
+ const script='<script>catalog=SEED;bag=bag.filter(id=>catalog.some(p=>p.id===id&&p.active));save("sf-bag",bag);const originalCart=cart;cart=function(){originalCart();const b=$("checkout");if(b){b.textContent="Checkout";const p=b.parentElement.querySelector("p.muted");if(p)p.textContent="USD · digital downloads after verified checkout."}};$("cartBtn").onclick=cart;checkout=async function(){const msg=$("checkoutMessage"),b=$("checkout");b.disabled=true;try{window.ddsCheckout(bag)}catch{}try{const requestId=crypto.randomUUID();const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ids:bag,requestId,metrics:window.ddsAnalyticsAllowed?.()===true})});const d=await r.json();if(!r.ok)throw Error(d.error);location.assign(d.url)}catch(e){msg.textContent=e.message;b.disabled=false}};const owner=$("adminBtn");if(owner)owner.style.display="none";$("demoBanner").textContent='+JSON.stringify(enabled()?'Secure Stripe checkout · instant digital delivery.':'Checkout is temporarily closed.')+';initFilters();render();</script>';
  raw=raw.replace(/<footer\b/i,()=>feedbackInvite+'<footer').replace(/function track\(type,id=''\)\{[^\n]+\}/,()=> 'function track(type,id=\'\'){if(window.sfAnalytics)window.sfAnalytics(type,id);else (window.sfPendingAnalytics=window.sfPendingAnalytics||[]).push([type,id])}').replace('</body>',script+'<script>('+productImageViewer.toString()+')();</script>'+analyticsNotice+'<script>'+analyticsScript()+'for(const a of (window.sfPendingAnalytics||[]))window.sfAnalytics(...a);delete window.sfPendingAnalytics;</script><script>('+installWebsiteShare.toString()+')();</script></body>');
  raw=raw.replace('</head>',()=>seoStyles+(collection?'':'<meta name="google-site-verification" content="gWCZIO1Kxx2k1DbDAsIvuOODFqIVJ4X3ebeufmwTCG0">')+'</head>').replace('<section class="section bundle-section" id="bundles">',()=>seoDirectory(collection)+'<section class="section bundle-section" id="bundles">');
  raw=raw.replace('</head>',`<style>
@@ -2508,11 +2599,12 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
   decorated=decorated.replace(/<link rel="canonical" href="[^"]*">/,()=>'<link rel="canonical" href="'+storeDomain+productPath(product)+'">'+seoJson(productSchema(product,canCheckout)));
  }else{
   const canonical=storeDomain+'/'+collection;
-  const title=collection==='decorative-details'?'Decorative Details & Architectural Ornaments | Digital Design Supply':collection==='bookcases'?'3D Bookcase Models for SketchUp & Blender | Digital Design Supply':collection==='tables'?'3D Table Models for SketchUp & Blender | Digital Design Supply':collection==='chairs'?'3D Chair Models for SketchUp & Blender | Digital Design Supply':collection==='sofas'?'3D Sofa Models for SketchUp & Blender | Digital Design Supply':'3D Models, CAD & Set Design Assets | Digital Design Supply';
+  const socialTitle=collection==='decorative-details'?'Decorative Details & Architectural Ornaments | Digital Design Supply':collection==='bookcases'?'3D Bookcase Models for SketchUp & Blender | Digital Design Supply':collection==='tables'?'3D Table Models for SketchUp & Blender | Digital Design Supply':collection==='chairs'?'3D Chair Models for SketchUp & Blender | Digital Design Supply':collection==='sofas'?'3D Sofa Models for SketchUp & Blender | Digital Design Supply':'3D Models, CAD & Set Design Assets | Digital Design Supply';
+  const title=collectionTitles[collection]||socialTitle;
   const description=collection==='decorative-details'?'Shop decorative architectural details, pilaster capitals, cartouches, millwork and ornaments, with coordinated 3D models, CAD and image assets where included.':collection==='bookcases'?'Explore bookcase and bookshelf models for SketchUp and Blender with matching scaled CAD drawings and transparent PNG views.':collection==='tables'?'Shop dining and outdoor table models for SketchUp and Blender with scaled CAD drawings and transparent PNG views.':collection==='chairs'?'Shop digital dining, office, living room and outdoor chair models, with matching CAD and PNG views where included.':collection==='sofas'?'Shop digital sofa and sectional 3D furniture models for rendering, concept development and drafting.':'Shop coordinated 3D furniture models, scenic and set design assets, CAD drawings, textures and transparent images for theatre, film and landscape visualization.';
   let extra=productId?'<meta name="robots" content="noindex, follow">':collection?seoJson(website):homeSchema;
   if(collection&&!productId)extra+=items.map(p=>seoJson(productSchema(p,canCheckout))).join('');
-  decorated=decorated.replace(/<title>[^<]*<\/title><meta name="description" content="[^"]*">/,()=>!productId?seoHead(title,description,canonical,'',extra):'<title>'+seoEscape(title)+'</title><meta name="description" content="'+seoEscape(description)+'"><link rel="canonical" href="'+canonical+'">'+extra);
+  decorated=decorated.replace(/<title>[^<]*<\/title><meta name="description" content="[^"]*">/,()=>!productId?seoHead({title,socialTitle},description,canonical,'',extra):'<title>'+seoEscape(title)+'</title><meta name="description" content="'+seoEscape(description)+'"><link rel="canonical" href="'+canonical+'">'+extra);
  }
  return decorated;
 }
@@ -2523,11 +2615,28 @@ const appleTouchIcon=fs.readFileSync(path.join(__dirname,'..','apple-touch-icon.
 function makeServer(deps={}){const call=deps.stripe||stripe,storage=deps.checkFiles||checkFiles,download=deps.openFile||openFile,isEnabled=deps.enabled||enabled,isConfigured=deps.configured||configured;
 const previewCache=createPublicPreviewCache(storage,download);
 const deliveries=require('./delivery-count.cjs')(call,orderRef);
+const receiptJobs=new Map();
+// Coalesce simultaneous Stripe retries. The durable receipt flag handles
+// subsequent deliveries, including after restarts and async confirmation.
+async function receiptJob(id){
+ if(receiptJobs.has(id))return receiptJobs.get(id);
+ const job=(async()=>{
+  const order=await verifyOrder(id,null,call,true);
+  if(!order||order.s.metadata.sf_receipt_sent==='yes')return;
+  await sendReceipt(order,call);
+  await heycatch.purchase(order);
+ })();
+ receiptJobs.set(id,job);
+ try{await job}finally{receiptJobs.delete(id)}
+}
 if(isConfigured())deliveries.current();
 const server=http.createServer(async(req,res)=>{
 res.setHeader('Strict-Transport-Security','max-age=31536000; includeSubDomains');
 let stage='request';try{const u=new URL(req.url,'http://localhost'),browser=cookie(req);
 const nextStore=storefrontRedirect(req,u);
+const shortLink=(req.method==='GET'||req.method==='HEAD')&&heycatch.redirect(u.pathname);
+if(shortLink){res.writeHead(302,{...headers,Location:shortLink});return res.end()}
+const withAnalytics=html=>html.replace('</head>',()=>heycatch.head(req)+'</head>');
 if(nextStore){res.writeHead(302,{...headers,Location:nextStore});return res.end()}
 if(u.pathname.startsWith('/promo/')&&await promo.serve(req,res,u.pathname,headers))return;
 if(['GET','HEAD'].includes(req.method)){
@@ -2560,10 +2669,11 @@ if(['GET','HEAD'].includes(req.method)){
   if(!browser)h['Set-Cookie']='sf_prod='+crypto.randomBytes(32).toString('hex')+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800';
   res.writeHead(200,h);
   if(req.method==='HEAD')return res.end();
-  if(group===changelog)return res.end(changelogPage());
-  if(group===licence)return res.end(licencePage());
-  if(group===comparison||group===comparison.warehouse)return res.end(seoComparisonPage(group));
-  return res.end(group?seoCategoryPage(group):seoProductPage(product,isEnabled()));
+  const html=group===changelog?changelogPage():
+    group===licence?licencePage():
+    (group===comparison||group===comparison.warehouse)?seoComparisonPage(group):
+    group?seoCategoryPage(group):seoProductPage(product,isEnabled());
+  return res.end(withAnalytics(html));
  }
 }
 if(['GET','HEAD'].includes(req.method)&&u.pathname==='/apple-touch-icon.png'){
@@ -2619,7 +2729,7 @@ if(req.method==='GET'&&u.pathname==='/dds-measure'){
 }
 if(req.method==='GET'&&u.pathname==='/analytics-page.js'){res.writeHead(200,{...headers,'Content-Type':'application/javascript; charset=utf-8'});return res.end(analyticsScript())}
 if(req.method==='GET'&&u.pathname==='/healthz')return json(res,200,{status:'ok',mode:'production',configurationPresent:isConfigured(),checkoutEnabled:isEnabled(),analyticsAttributionVersion:2});
-if(['/custom-request','/custom-request.js','/custom-request/mail'].includes(u.pathname))return await require('./custom.cjs')(req,res,u.pathname,{page,json,headers,surveyHost,upstream});
+if(['/custom-request','/custom-request.js','/custom-request/mail'].includes(u.pathname))return await require('./custom.cjs')(req,res,u.pathname,{page,json,headers,surveyHost,upstream,heycatch});
 if(req.method==='GET'&&u.pathname==='/feedback')return survey(req,res);
 if(req.method==='POST'&&u.pathname==='/feedback')return await submitSurvey(req,res);
 if(req.method==='GET'&&u.pathname==='/feedback/thanks')return page(res,200,'<h1>Thanks for your feedback.</h1><p>Your suggestions help us decide what to add and improve.</p><a class="btn" href="/#shop">Continue browsing</a>','Visitor feedback');
@@ -2629,7 +2739,7 @@ if(['GET','HEAD'].includes(req.method)&&storefrontPaths.has(u.pathname)){
  if(req.method==='GET'&&!internalTraffic(req))event('store_view');const h={...headers,'Content-Type':'text/html; charset=utf-8'};if(!browser)h['Set-Cookie']='sf_prod='+crypto.randomBytes(32).toString('hex')+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800';res.writeHead(200,h);
  if(req.method==='HEAD')return res.end();
  const html=storefront(u.pathname.split('/')[1],u.searchParams.get('product'),isEnabled());
- return res.end(u.pathname==='/'&&isConfigured()?promo.withDeliveries(html,deliveries.current()):html)}
+ return res.end(withAnalytics(u.pathname==='/'&&isConfigured()?promo.withDeliveries(html,deliveries.current()):html))}
 if(req.method==='GET'&&u.pathname==='/recover.js'){res.writeHead(200,{...headers,'Content-Type':'application/javascript'});return res.end("const t=location.hash.slice(1);history.replaceState(null,'','/recover');if(t)fetch('/api/recover',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:t})}).then(async r=>{const d=await r.json();if(r.ok)location.replace(d.url);else document.getElementById('recovery-status').textContent='This order link is invalid, expired, or temporarily unavailable.'}).catch(()=>{document.getElementById('recovery-status').textContent='Recovery temporarily unavailable. Reopen your original private link to retry.'});")}
 if(req.method==='GET'&&u.pathname==='/recover')return page(res,200,'<div class="eyebrow">Order access</div><h1>Recover your downloads</h1><p id="recovery-status">Open the private link from your original order confirmation or receipt to access your files.</p><script src="/recover.js" defer></script><a href="/">Back to shop</a>');
 if(req.method==='POST'&&u.pathname==='/api/recover'){
@@ -2645,9 +2755,8 @@ if(req.method==='POST'&&u.pathname==='/webhooks/stripe'){
  if(!webhookValid(raw,req.headers['stripe-signature'],process.env.STRIPE_WEBHOOK_SECRET))return json(res,400,{error:'Invalid signature.'});
  let e;try{e=JSON.parse(raw)}catch{return json(res,400,{error:'Invalid webhook.'})}
  if(e.livemode!==true||!['checkout.session.completed','checkout.session.async_payment_succeeded'].includes(e.type)||e.data?.object?.metadata?.store!=='stagefold-production-v2')return json(res,200,{received:true});
- const id=e.data.object.id,order=await verifyOrder(id,null,call,true);
- if(!order)return json(res,200,{received:true});
- await sendReceipt(order,call);return json(res,200,{received:true})}
+ await receiptJob(e.data.object.id);
+ return json(res,200,{received:true})}
 if(req.method==='POST'&&u.pathname==='/api/checkout'){
 stage='checkout creation';
 if(!isEnabled())return json(res,503,{error:'Checkout is not open yet.'});
@@ -2659,7 +2768,9 @@ const items=itemsFor(d.ids);
 
 
 await preflight(items,call,storage);
-const s=await call('POST','checkout/sessions',checkoutForm(browser,items,req.headers.origin),'sf-prod-'+hash(browser+':'+d.requestId+':'+d.ids.join(',')));
+const form=checkoutForm(browser,items,req.headers.origin);
+if(!internalTraffic(req)&&heycatch.permitted(req,d.metrics))form.set('metadata[dds_metrics]','yes');
+const s=await call('POST','checkout/sessions',form,'sf-prod-'+hash(browser+':'+d.requestId+':'+d.ids.join(',')));
 if(!sessionItems(s,browser)||typeof s.url!=='string'||!s.url.startsWith('https://checkout.stripe.com/'))throw Error('Invalid checkout session');
 res.setHeader('Set-Cookie','sf_prod='+browser+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800');event((req.headers['user-agent']==='StudioSupply-Synthetic-Monitor/1.0'&&internalTraffic(req))?'synthetic_checkout_started':'checkout_started',{order:orderRef(s.id),amount:total(items),products:items.map(p=>p.id)});return json(res,200,{url:s.url})}
 if(u.pathname==='/free-sample')return json(res,410,{error:'This download is no longer available.'});
@@ -2747,6 +2858,36 @@ new (require('node:vm').Script)(analyticsScript());
 // below still exercise the real storefront handlers independently.
 const testHomeHtml=storefront(),testChairsHtml=storefront('chairs'),testSofasHtml=storefront('sofas'),testTablesHtml=storefront('tables');
 for(const html of [testHomeHtml,testChairsHtml,testSofasHtml,testTablesHtml]){assert(html.includes('id="websiteShare"'));assert(/<div class="nav-actions"><button[^>]*id="websiteShare"[\s\S]*?<button[^>]*id="cartBtn"/.test(html));assert(!html.includes('aria-label="Share website">Share</button>'));assert(html.includes('navigator.share'));assert(html.includes('navigator.clipboard.writeText'))}
+// Measure decoded text, including the brand, and reject collisions at release.
+const titleOwners=new Map();
+function checkTitle(html,route){
+ const tags=[...html.split('<body',1)[0].matchAll(/<title>([^<]*)<\/title>/g)];
+ assert.equal(tags.length,1,route);
+ const title=tags[0][1].replace(/&(?:amp|lt|gt|quot|#39);/g,s=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'"}[s])).replace(/\s+/g,' ').trim();
+ const n=titleLength(title);
+ assert(n>=30&&n<=60,'[c_title] '+route+' ('+n+'): '+title);
+ assert(!titleOwners.has(title),'[c_title] Duplicate title on '+route+' and '+titleOwners.get(title));
+ titleOwners.set(title,route);
+}
+{
+ const warnings=[];
+ const sample=productPageTitles({id:'test-long',category:'Furniture',name:'Walnut Dining Table with Eight Matching Chairs'},s=>warnings.push(s));
+ assert.equal(warnings.length,1);
+ assert(warnings[0].includes('test-long'));
+ assert(titleLength(sample.title)<=60&&titleLength(sample.listingTitle)<=60);
+ for(const [category,name] of [['Furniture','Walnut Dining Table with Four Chairs'],['Wallpaper','Walnut and Maple Wallpaper']]){
+  const pair=productPageTitles({id:'test-boundary',category,name});
+  assert.notEqual(pair.title,pair.listingTitle);
+  for(const value of [pair.title,pair.listingTitle])assert(titleLength(value)>=30&&titleLength(value)<=60);
+ }
+ assert.equal(sample.heading,'Walnut Dining Table with Eight Matching Chairs 3D Model');
+}
+checkTitle(testHomeHtml,'/');
+for(const group of seoCollections)checkTitle(storefront(group.path.slice(1)),group.path);
+for(const group of seoGroups)checkTitle(seoCategoryPage(group),group.path);
+for(const guide of [comparison,comparison.warehouse])checkTitle(seoComparisonPage(guide),guide.path);
+checkTitle(licencePage(),licence.path);
+checkTitle(changelogPage(),changelog.path);
 assert(testHomeHtml.includes('3D Models, CAD &amp; Set Design Assets'));
 assert(testHomeHtml.includes('href="/landscape-design-assets"'));
 assert(testChairsHtml.includes('href="/products/amish-shaker-chair"'));
@@ -2811,6 +2952,8 @@ for(const p of publicListings){
  assert(page.includes('href="'+url+'"'));
  assert(seoSitemap().includes(url));
  const shared=storefront(shopCollection(p),p.id,true);
+ checkTitle(page,productPath(p));
+ checkTitle(shared,listingPath(p));
  assert(shared.includes('<link rel="canonical" href="'+url+'">'));
  const blocks=readSchema(page);
  assert.deepEqual(blocks.map(x=>x['@type']),['Product','BreadcrumbList']);
@@ -2851,7 +2994,7 @@ for(const p of publicListings){
  if(p.id==='gold'){
   assert.deepEqual(formats,['SVG','TXT']);
   assert(page.includes('<h1>Gold Acanthus Ornaments – SVG Vector Artwork</h1>'));
-  assert(page.includes('<title>Gold Acanthus Ornaments – SVG Vector Artwork | Digital Design Supply</title>'));
+  assert(page.includes('<title>Gold Acanthus Ornaments – SVG | Digital Design Supply</title>'));
  }
 }
 assert(!seoSitemap().includes('/products/marble'));
@@ -3327,7 +3470,9 @@ if(origin===storeDomain){
 for(const name of ['Chairs','Sofas','Tables','Bookcases']){
  for(const suffix of ['','/']){
   const r=await fetch(base+'/'+name.toLowerCase()+suffix);assert.equal(r.status,200);
-  const body=await r.text();assert(body.includes('<title>3D '+name.slice(0,-1)+' Models for SketchUp &amp; Blender | Digital Design Supply</title>'));
+  const body=await r.text();
+  const expectedTitle=name==='Bookcases'?'3D Bookcase Models for SketchUp':'3D '+name.slice(0,-1)+' Models (SketchUp &amp; Blender)';
+  assert(body.includes('<title>'+expectedTitle+' | Digital Design Supply</title>'));
   assert(body.includes('<h1>'+name+'</h1>'));assert(body.includes('const collectionPage="'+name.toLowerCase()+'";'));
   assert(!body.includes('data:image/webp;base64,'),'Unexpected inline catalog previews');
   assert(body.includes('${tileAttributes(p,index,columns)}'));
@@ -3402,7 +3547,17 @@ for(const suffix of ['','/']){
   const other=xml?['/','/custom-request',...infoPages.map(g=>g.path)]:['/#shop',changelog.path,comparison.path,comparison.warehouse.path,licence.path];
   assert.deepEqual(urls.sort(),[...expected,...other].map(route=>storeDomain+route).sort(),path);
   assert.equal(new Set(urls).size,urls.length,path);
-  if(!xml){
+  if(xml){
+   assert.deepEqual(Object.keys(versions).map(route=>storeDomain+route).sort(),urls);
+   for(const [route,{lastmod}] of Object.entries(sitemapPages)){
+    if(lastmod)assert.match(lastmod,/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/);
+    const entry='<loc>'+storeDomain+route+'</loc>'+(lastmod?'<lastmod>'+lastmod+'</lastmod>':'');
+    assert(text.includes(entry+'</url>'),route);
+   }
+   const proof=await fetch(base+sitemap.keyPath);
+   assert.equal(proof.status,200);
+   assert.equal(await proof.text(),sitemap.key);
+  }else{
    assert(text.startsWith('# Digital Design Supply\n'));
    const bundles=text.split('\n## Bundles\n\n')[1]?.split('\n## ')[0]||'';
    for(const p of publicListings)assert.equal(bundles.includes(']('+storeDomain+productPath(p)+')'),p.kind==='bundle',p.id);
@@ -3423,7 +3578,18 @@ for(const suffix of ['','/']){
  assert.equal(await head.text(),'');
 }
 {
- const requestPage=await (await fetch(base+'/custom-request')).text();
+ for(const [route,target] of [['/x','/?utm_source=x&utm_campaign=heycatch&utm_content=x'],['/4','/?utm_campaign=heycatch&utm_content=4']]){
+  const short=await fetch(base+route,{redirect:'manual'});
+  assert.equal(short.status,302);assert.equal(short.headers.get('location'),target);
+ }
+ const customResponse=await fetch(base+'/custom-request');
+ assert(customResponse.headers.get('content-security-policy').includes(heycatch.scriptPolicy));
+ const requestPage=await customResponse.text();
+ for(const html of [requestPage,await (await fetch(base+'/')).text(),await (await fetch(base+comparison.path)).text()]){
+  assert.equal(html.match(/analytics\.init\(/g)?.length,1);
+  assert(html.slice(0,html.indexOf('</head>')).includes('https://esm.sh/@heycatch/sdk@'));
+ }
+ checkTitle(requestPage,'/custom-request');
  assertHomeNav(requestPage);
  assert(requestPage.includes('id="period-brief"')&&requestPage.includes('aria-describedby="period-brief"'));
  assert(requestPage.includes('year and setting')&&requestPage.includes('reference photos or drawings')&&requestPage.includes('mark any estimates'));

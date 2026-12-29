@@ -1,28 +1,24 @@
-name: Check DDS web analytics dependencies
+name: Verify HeyCatch integration
 on:
   push:
     branches: [verify-heycatch-dds-20261229]
 permissions:
   contents: read
 jobs:
-  inspect:
+  storefront:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Verify Node SDK exports, opt-out semantics and production target
+      - name: Verify pinned SDK and storefront tests
         run: |
-          npm ci --ignore-scripts --no-audit --no-fund
-          dist=node_modules/@heycatch/sdk/dist
-          grep -B6 -A18 -E 'interface HeyCatchCapturedEvent|type HeyCatchBeforeSend|interface ServerTrackOptions' $dist/shared*.d.ts
-          node -e 'const sdk=require("@heycatch/sdk"); console.log("HeyCatch target",sdk.STAGE,sdk.SDK_VERSION,sdk.TRACING_HEADERS);if(sdk.STAGE!=="prod")process.exit(1)'
-          node - <<'JS'
-          const fs=require('node:fs');
-          const b=fs.readFileSync('node_modules/@heycatch/sdk/dist/index.js','utf8');
-          const s=fs.readFileSync('node_modules/@heycatch/sdk/dist/server.cjs','utf8');
-          for(const [data,label,n] of [[b,'optOutCapturingByDefault',450],[b,'beforeSend',380],[b,'X-HeyCatch-Session-Id',300],[s,'X-HeyCatch-Session-Id',300],[s,'requestTimeout',100]]) {
-            for (const m of Array.from(data.matchAll(new RegExp(label,'gi'))).slice(-4)) console.log(data.slice(m.index-n,m.index+n).replace(/hck_[A-Za-z0-9_]+/g,'REDACTED'))
-          }
-          JS
+          node -v
+          node --check backend/production.cjs
+          node --check backend/heycatch-client.mjs
+          node --check backend/sandbox.cjs
+          npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+          node -e 'const sdk=require("@heycatch/sdk"); console.log("HeyCatch target",sdk.STAGE,sdk.SDK_VERSION);if(sdk.STAGE!=="prod"||sdk.SDK_VERSION!==require("./package.json").dependencies["@heycatch/sdk"])process.exit(1)'
+          node --test backend/*.test.cjs
+          PUBLIC_ORIGIN=https://digitaldesignsupply.com node backend/production.cjs --self-test

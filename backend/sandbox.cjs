@@ -4,6 +4,14 @@
 const {spawn,spawnSync}=require('node:child_process');
 const path=require('node:path');
 const entry=path.join(__dirname,'production.cjs');
+// Render's configured build command only checks this file for syntax.
+// Use the lockfile, without install scripts or application credentials.
+if(!require('node:fs').existsSync(path.join(__dirname,'../node_modules/@heycatch/sdk/dist/server.cjs'))){
+ const install=spawnSync('npm',['ci','--omit=dev','--ignore-scripts','--no-audit','--no-fund','--fetch-retries=1'],{
+  cwd:path.join(__dirname,'..'),timeout:20000,stdio:'inherit',env:{PATH:process.env.PATH,HOME:process.env.HOME}
+ });
+ if(install.status!==0)console.warn('Server analytics dependency install failed. Continuing with checkout.');
+}
 // Allow the full mock suite to finish on slower instances without bypassing any tests.
 const tests=spawnSync(process.execPath,[entry,'--self-test'],{stdio:'inherit',timeout:90000});
 if(tests.error)throw Error('Production security self-test failed: '+(tests.error.code||'spawn error'));
