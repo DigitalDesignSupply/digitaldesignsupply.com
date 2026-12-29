@@ -8,7 +8,7 @@ const escapeHTML = value => String(value).replace(/[&<>"']/g, c =>
 
 // Use the public listing only. Never derive a shared URL from location.href,
 // checkout data, a request header or a customer-supplied query string.
-function createSharing(listings, domain, collectionFor, summaryFor, listingTitleFor) {
+function createSharing(listings, domain, collectionFor, summaryFor, {productTitles, collectionTitles}) {
   const byId = new Map();
   const art = new Map();
   const brand = '/social/dds-store.jpg';
@@ -26,12 +26,14 @@ function createSharing(listings, domain, collectionFor, summaryFor, listingTitle
       image = asset;
     }
     if (!image) image = brand;
-    links.push([p.id, {url, image}]);
-    const title = escapeHTML(p.name + ' | Digital Design Supply');
+    const {listingTitle}=productTitles.get(p.id);
+    const socialTitle=p.name + ' | Digital Design Supply';
+    links.push([p.id, {url, image, title:listingTitle===socialTitle?undefined:listingTitle}]);
+    const title = escapeHTML(socialTitle);
     const summary = summaryFor(p).replace(/\s+/g,' ').trim();
     const description = escapeHTML(summary.length > 180 ? summary.slice(0,177).replace(/\s+\S*$/, '') + '…' : summary);
     const tags = [
-      '<title>' + escapeHTML(listingTitleFor(p)) + '</title>',
+      '<title>' + escapeHTML(listingTitle) + '</title>',
       '<meta name="description" content="' + description + '">',
       '<link rel="canonical" href="' + url + '">',
       '<meta property="og:type" content="website">',
@@ -56,7 +58,8 @@ function createSharing(listings, domain, collectionFor, summaryFor, listingTitle
 
   const style = '<style>' + read('share.css') + '</style>';
   const dialog = read('share.html') + '<script>\n(() => {\nconst shareLinks = new Map(' +
-    JSON.stringify(links) + ');\n' + read('share.js') + '\n})();\n</script>';
+    JSON.stringify(links).replace(/</g,'\\u003c') + ');\nconst pageTitle = ' +
+    JSON.stringify(collectionTitles).replace(/</g,'\\u003c') + '[collectionPage];\n' + read('share.js') + '\n})();\n</script>';
   const button = '<button type="button" class="share-button" data-share="${esc(p.id)}" aria-label="Share ${esc(p.name)}" aria-haspopup="dialog">' +
     '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
     '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>Share</button>';

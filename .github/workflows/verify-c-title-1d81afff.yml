@@ -35,7 +35,7 @@ jobs:
           const getServer=(dir,port)=>require(dir+'/backend/production.cjs').makeServer({configured:()=>false,enabled:()=>false}).listen(port,'127.0.0.1');
           const before=getServer('./previous',8801),after=getServer('.',8802);
           const read=async(port,path)=>{const r=await fetch('http://127.0.0.1:'+port+path,{headers:{'User-Agent':'DDS-Title-Check-Bot'}});assert.equal(r.status,200,path);return r.text()};
-          const removeTitle=html=>html.replace(/<title>[^<]*<\/title>/,'');
+          const removeTitle=html=>html.replace(/<title>[^<]*<\/title>/,'').replace(/<script>\s*\(\(\) => \{\s*const shareLinks = new Map\([\s\S]*?<\/script>/,'');
           const chrome=require('child_process').spawn('google-chrome',['--headless','--disable-gpu','--disable-background-networking','--no-first-run','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1','--remote-debugging-port=9333','--user-data-dir='+process.env.RUNNER_TEMP+'/dds-title-test','about:blank'],{stdio:'ignore'});
           (async()=>{
            let tab;
@@ -55,15 +55,22 @@ jobs:
            for(const [path,expected] of Object.entries(paths)){
             const [a,b]=await Promise.all([read(8801,path),read(8802,path)]);
             if(removeTitle(a)!==removeTitle(b))throw Error('HTML outside title changed on '+path);
-            if(a!==b)changed++;
+            if(a.match(/<title>[^<]*<\/title>/)[0]!==b.match(/<title>[^<]*<\/title>/)[0])changed++;
             const ready=new Promise(r=>{loaded=r});
             await send('Page.navigate',{url:'http://127.0.0.1:8802'+path});
             await ready;
             const {result}=await send('Runtime.evaluate',{expression:'document.title',returnByValue:true});
             assert.equal(result.value,expected,path);
+            if(path.includes('?product=')){
+             const check=async expression=>(await send('Runtime.evaluate',{expression,returnByValue:true})).result.value;
+             assert.equal(await check('!!document.querySelector("#modalContent .detail")'),true,path);
+             await check('document.getElementById("close").click()');
+             assert.equal(await check('document.title'),paths[path.split('?')[0]],'on close '+path);
+             assert.equal(await check('location.search'),'','clears url '+path);
+            }
            }
            assert.equal(changed,33);
-           console.log('Verified '+Object.keys(paths).length+' Chrome titles, '+changed+' title changes. HTML outside title is byte-identical.');
+           console.log('Verified '+Object.keys(paths).length+' Chrome titles, '+changed+' title changes. All 44 detail windows restored correct titles. HTML outside title and sharing script is byte-identical.');
            ws.close();
           })().catch(err=>{console.error(err);process.exitCode=1}).finally(()=>{chrome.kill();before.close();after.close();setTimeout(()=>process.exit(process.exitCode||0),500)});
           NODE

@@ -2225,18 +2225,23 @@ function productPageTitles(p,warn=console.warn){
   compact=titleLength(words)>=6?words:prefix;
  }
  const listingName=titleLength(name)>titleBudget?compact:name;
- const listingTitle=(titleLength(listingName)<6?listingName+' Download':listingName)+titleBrand;
+ let listingTitle=(titleLength(listingName)<6?listingName+' Download':listingName)+titleBrand;
  const candidates=[original];
  if(suffix===' 3D Model')candidates.push(compact+suffix,'3D '+compact);
  if(p.id==='gold')candidates.push(compact+' – SVG');
  if(p.category==='Wallpaper')candidates.push(compact+' Wallpaper Pack');
  candidates.push(compact);
  const base=candidates.find(s=>titleLength(s)>=6&&titleLength(s)<=titleBudget);
- return {heading,title:(base||compact+' Asset')+titleBrand,listingTitle,socialTitle:original+titleBrand};
+ const title=(base||compact+' Asset')+titleBrand;
+ // Keep the product window distinct when the full name fills the page title.
+ if(listingTitle===title){
+  const label=listingName+' Download';
+  listingTitle=label+(titleLength(label)<=titleBudget?titleBrand:' | DDS');
+ }
+ return {heading,title,listingTitle,socialTitle:original+titleBrand};
 }
 // Resolve the catalogue once so a new overlong name is flagged once per build.
 const productTitles=new Map(publicListings.map(p=>[p.id,productPageTitles(p)]));
-const sharing=require('./sharing.cjs').createSharing(storefrontCatalog,storeDomain,shopCollection,p=>productSpecs(p,'data').intro,p=>productTitles.get(p.id).listingTitle);
 function seoDescription(p,summary){const base=summary.replace(/\s+/g,' ').trim();const suffix=p.category==='Furniture'?' Digital 3D furniture asset. See included model, image and drafting formats.':' Digital design download for scenic and visual design.'; const all=base+suffix;return all.length<=165?all:all.slice(0,162).replace(/\s+\S*$/,'')+'…'}
 function seoHead(titles,desc,canonical,image='',extra=''){
  const {title,socialTitle}=typeof titles==='string'?{title:titles,socialTitle:titles}:titles;
@@ -2250,12 +2255,14 @@ function seoHead(titles,desc,canonical,image='',extra=''){
 }
 // Register collections once for the shop, its routes and both public indexes.
 const collectionTitles={
- 'chairs':'3D Chair Models (SketchUp & Blender)',
- 'sofas':'3D Sofa Models (SketchUp & Blender)',
- 'tables':'3D Table Models (SketchUp & Blender)',
- 'bookcases':'3D Bookcase Models for SketchUp',
- 'decorative-details':'Decorative Details & Ornaments'
+ '':'3D Models, CAD & Set Design Assets'+titleBrand,
+ 'chairs':'3D Chair Models (SketchUp & Blender)'+titleBrand,
+ 'sofas':'3D Sofa Models (SketchUp & Blender)'+titleBrand,
+ 'tables':'3D Table Models (SketchUp & Blender)'+titleBrand,
+ 'bookcases':'3D Bookcase Models for SketchUp'+titleBrand,
+ 'decorative-details':'Decorative Details & Ornaments'+titleBrand
 };
+const sharing=require('./sharing.cjs').createSharing(storefrontCatalog,storeDomain,shopCollection,p=>productSpecs(p,'data').intro,{productTitles,collectionTitles});
 const collectionSlugs=['chairs','sofas','tables','bookcases','decorative-details'];
 const seoCollections=collectionSlugs.map(slug=>({
  path:'/'+slug,heading:slug.replaceAll('-', ' ').replace(/\b[a-z]/g,c=>c.toUpperCase()),
@@ -2551,7 +2558,7 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
  }else{
   const canonical=storeDomain+'/'+collection;
   const socialTitle=collection==='decorative-details'?'Decorative Details & Architectural Ornaments | Digital Design Supply':collection==='bookcases'?'3D Bookcase Models for SketchUp & Blender | Digital Design Supply':collection==='tables'?'3D Table Models for SketchUp & Blender | Digital Design Supply':collection==='chairs'?'3D Chair Models for SketchUp & Blender | Digital Design Supply':collection==='sofas'?'3D Sofa Models for SketchUp & Blender | Digital Design Supply':'3D Models, CAD & Set Design Assets | Digital Design Supply';
-  const title=collectionTitles[collection]?collectionTitles[collection]+titleBrand:socialTitle;
+  const title=collectionTitles[collection]||socialTitle;
   const description=collection==='decorative-details'?'Shop decorative architectural details, pilaster capitals, cartouches, millwork and ornaments, with coordinated 3D models, CAD and image assets where included.':collection==='bookcases'?'Explore bookcase and bookshelf models for SketchUp and Blender with matching scaled CAD drawings and transparent PNG views.':collection==='tables'?'Shop dining and outdoor table models for SketchUp and Blender with scaled CAD drawings and transparent PNG views.':collection==='chairs'?'Shop digital dining, office, living room and outdoor chair models, with matching CAD and PNG views where included.':collection==='sofas'?'Shop digital sofa and sectional 3D furniture models for rendering, concept development and drafting.':'Shop coordinated 3D furniture models, scenic and set design assets, CAD drawings, textures and transparent images for theatre, film and landscape visualization.';
   let extra=productId?'<meta name="robots" content="noindex, follow">':collection?seoJson(website):homeSchema;
   if(collection&&!productId)extra+=items.map(p=>seoJson(productSchema(p,canCheckout))).join('');
@@ -2807,6 +2814,11 @@ function checkTitle(html,route){
  assert.equal(warnings.length,1);
  assert(warnings[0].includes('test-long'));
  assert(titleLength(sample.title)<=60&&titleLength(sample.listingTitle)<=60);
+ for(const [category,name] of [['Furniture','Walnut Dining Table with Four Chairs'],['Wallpaper','Walnut and Maple Wallpaper']]){
+  const pair=productPageTitles({id:'test-boundary',category,name});
+  assert.notEqual(pair.title,pair.listingTitle);
+  for(const value of [pair.title,pair.listingTitle])assert(titleLength(value)>=30&&titleLength(value)<=60);
+ }
  assert.equal(sample.heading,'Walnut Dining Table with Eight Matching Chairs 3D Model');
 }
 checkTitle(testHomeHtml,'/');

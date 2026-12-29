@@ -1,5 +1,5 @@
 // Loaded after the catalog, product viewer and analytics. shareLinks contains
-// only active IDs, canonical public URLs and public preview paths.
+// active IDs, public URLs, preview paths and any shorter window titles.
 const dialog = $('shareDialog');
 const field = $('shareUrl');
 const copy = $('shareCopy');
@@ -133,15 +133,13 @@ dialog.addEventListener('close', () => {
 // Preserve campaign parameters on the visitor's page, while the actual Share
 // buttons always send a clean link. Reopen old /?product=... links as well.
 const incoming = new URLSearchParams(location.search).get('product');
-const pageTitle = collectionPage ? (collectionPage[0].toUpperCase() + collectionPage.slice(1)) + ' | Digital Design Supply' :
-  'Digital Design Supply | Digital design assets created by designers, for designers.';
 const displayDetail = detail;
 function reflectDetail(id) {
   const page = new URL(location.href);
   if (id) page.searchParams.set('product', id);
   else page.searchParams.delete('product');
   if (location.href !== page.href) history.replaceState(history.state, '', page);
-  document.title = id ? get(id).name + ' | Digital Design Supply' : pageTitle;
+  document.title = id ? (shareLinks.get(id).title || get(id).name + ' | Digital Design Supply') : pageTitle;
 }
 detail = function(id) {
   if (!get(id)?.active || !shareLinks.has(id)) return;
