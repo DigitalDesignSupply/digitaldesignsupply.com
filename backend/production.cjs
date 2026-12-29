@@ -2524,7 +2524,9 @@ function makeServer(deps={}){const call=deps.stripe||stripe,storage=deps.checkFi
 const previewCache=createPublicPreviewCache(storage,download);
 const deliveries=require('./delivery-count.cjs')(call,orderRef);
 if(isConfigured())deliveries.current();
-const server=http.createServer(async(req,res)=>{let stage='request';try{const u=new URL(req.url,'http://localhost'),browser=cookie(req);
+const server=http.createServer(async(req,res)=>{
+res.setHeader('Strict-Transport-Security','max-age=31536000; includeSubDomains');
+let stage='request';try{const u=new URL(req.url,'http://localhost'),browser=cookie(req);
 const nextStore=storefrontRedirect(req,u);
 if(nextStore){res.writeHead(302,{...headers,Location:nextStore});return res.end()}
 if(u.pathname.startsWith('/promo/')&&await promo.serve(req,res,u.pathname,headers))return;
@@ -3363,6 +3365,7 @@ for(const suffix of ['','/']){
 {
  const response=await fetch(base+changelog.path);
  assert.equal(response.status,200);
+ assert.equal(response.headers.get('strict-transport-security'),'max-age=31536000; includeSubDomains');
  const html=await response.text();
  assertHomeNav(html);
  assert(hasShopFooter(html));
@@ -3383,6 +3386,7 @@ for(const suffix of ['','/']){
  assert.deepEqual(paths.sort(),expected.sort(),'Every live listing and collection must appear exactly once');
  const redirect=await fetch(base+changelog.path+'/',{redirect:'manual'});
  assert.equal(redirect.status,301);
+ assert.equal(redirect.headers.get('strict-transport-security'),'max-age=31536000; includeSubDomains');
  assert.equal(redirect.headers.get('location'),changelog.path);
  // Compare both HTTP responses against the live catalogue, including bundles
  // and downloads that do not belong to a collection.
