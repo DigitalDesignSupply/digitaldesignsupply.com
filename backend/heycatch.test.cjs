@@ -34,7 +34,7 @@ function configure({path='/', hash='', optOut=false, internal=false, navigator={
     querySelector: () => html.includes('dds-internal" content="1"') ? {} : null,
     getElementById: id => id==='dds-order' ? {dataset:{buyer}} : {addEventListener: (name, fn) => { calls[name]=fn; }}
   };
-  vm.runInNewContext(source.slice(source.indexOf('\n')), {analytics,document,URL,navigator,
+  vm.runInNewContext(source.slice(source.indexOf('\n')), {analytics,document,URL,URLSearchParams,navigator,
     window:{addEventListener(){}},localStorage:{getItem:()=>optOut?'1':null},
     location:{origin:'https://digitaldesignsupply.com',pathname:path,hash}});
   assert.equal(calls.init.length,1);
