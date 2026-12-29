@@ -1,0 +1,30 @@
+name: Check DDS web analytics dependencies
+on:
+  push:
+    branches: [verify-heycatch-dds-20261229]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Identify storefront build and stable SDK
+        run: |
+          ls -1 .github/workflows/ backend/
+          git ls-files | grep -E '(package.*json|deploy|render|AGENTS.md)' | head -80
+          curl -sSI --max-time 15 https://digitaldesignsupply.com/changelog | grep -iE 'HTTP/|x-catalogue-revision|content-security-policy' || true
+          cd "$RUNNER_TEMP"
+          version=$(npm view @heycatch/sdk version)
+          echo "Stable version $version"
+          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          npm init -y >/dev/null
+          npm install --ignore-scripts --no-audit --no-fund --save-exact @heycatch/sdk@"$version"
+          cat node_modules/@heycatch/sdk/package.json
+          ls -R node_modules/@heycatch/sdk/dist | head -100
+          find node_modules/@heycatch/sdk -name '*.d.*ts' | head -30 | xargs grep -hE '(optOutCapturing|init\(|collectIp|trackEvent\(|setIdentity\(|optInCapturing|before_send|mask|[pP]rivacy)' | cut -c1-300 | head -110
+          cat package-lock.json | head -160
+          curl --fail -sSL --max-time 20 "https://esm.sh/@heycatch/sdk@$version" | head -c 700
