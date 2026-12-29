@@ -13,11 +13,9 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 35
-      - name: Compare individual pages across content changes
+      - name: Check dates through the original publication of the guides
         run: |
           set -euo pipefail
-          echo "Verification key for the public file"
-          node -p "require('node:crypto').randomBytes(16).toString('hex')"
           cat > "$RUNNER_TEMP/versions.cjs" <<'JS'
           // Exclude navigation, recommendations, scripts and checkout state. The listing
           // cards on the home and collection pages are rendered client-side, so include
@@ -37,15 +35,15 @@ jobs:
            function shopCards(group){
             return cardCatalog.filter(p=>p.active&&(!group||p.kind!=='bundle'&&group.filter(p)))
              .map(p=>[p.id,p.name,p.price,p.desc,p.era,p.material,p.category,p.room,p.priceNote,p.bestValue,
-              p.image,fileCards[p.id],group&&typeof modelSource==="function"?modelSource(p):'',fullSetLinks(p)]);
+              p.image,fileCards[p.id],group&&typeof modelSource==="function"?modelSource(p):'',typeof fullSetLinks==="function"?fullSetLinks(p):""]);
            }
            add('/',storefront('',null,true),shopCards());
            add('/custom-request',require('./custom.cjs').form);
            for(const g of seoCollections)add(g.path,storefront(g.path.slice(1),null,true),shopCards(g));
            for(const g of seoGroups)add(g.path,seoCategoryPage(g));
-           for(const g of [comparison,comparison.warehouse])add(g.path,seoComparisonPage(g));
+           for(const g of [comparison,comparison.warehouse].filter(Boolean))add(g.path,seoComparisonPage(g));
            add(licence.path,licencePage());
-           add(changelog.path,changelogPage());
+           if(typeof changelogPage==="function")add(changelog.path,changelogPage());
            for(const p of publicListings)add(productPath(p),seoProductPage(p,true));
            return versions;
           }
@@ -53,7 +51,7 @@ jobs:
           JS
           dir="$RUNNER_TEMP/history"
           mkdir -p "$dir"
-          git log --reverse --format='%h %ct' c828c6f^..33ecdd9 -- backend index.html | while read rev epoch; do
+          git log --reverse --format='%h %ct' fea7a1c^..33ecdd9 -- backend index.html | while read rev epoch; do
             git archive "$rev" | tar -x -C "$dir"
             printf '\nmodule.exports.form=form;\n' >> "$dir/backend/custom.cjs"
             cat "$RUNNER_TEMP/versions.cjs" >> "$dir/backend/production.cjs"
