@@ -582,7 +582,7 @@ footer.footer a.licence-link{color:var(--paper)}
 
 function page(res,status,body,title='Orders &amp; Downloads'){
  const isCustomRequest=title==='Request a custom item';
- res.writeHead(status,{...headers,'Content-Type':'text/html; charset=utf-8',...(title==='Visitor feedback'?{'Referrer-Policy':'same-origin'}:{}),'Content-Security-Policy':"default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"});res.end('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="/dds-mark.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'+(isCustomRequest?seoHead('Custom 3D Models & CAD Drawings | Digital Design Supply','Request a custom digital design asset. Share reference images, dimensions, file formats and your deadline for a 3D model, CAD drawing or rendering.',storeDomain+'/custom-request'):'<title>Digital Design Supply | '+title+'</title>')+'<style>'+brandCss+licenceCss+'</style>'+(isCustomRequest?compareNavStyle:'')+'<body><div class="topline">Digital design assets created by designers, for designers.</div><header><a class="brand" href="/" aria-label="Digital Design Supply home"><img src="/dds-logo.svg" width="588" height="112" alt="Digital Design Supply"></a>'+shopNavigation('<a class="nav" href="/">Back to shop</a>',isCustomRequest)+'</header><main><section class="panel">'+body+'</section></main><footer>Digital Design Supply · Secure digital delivery<br>'+licenceLink+'</footer>'+ (status===200&&title!=='Visitor feedback'?analyticsNotice+'<script src="/analytics-page.js" defer></script>':'')+'</body></html>')}
+ res.writeHead(status,{...headers,'Content-Type':'text/html; charset=utf-8',...(title==='Visitor feedback'?{'Referrer-Policy':'same-origin'}:{}),'Content-Security-Policy':"default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"});res.end('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="/dds-mark.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'+(isCustomRequest?seoHead('Custom 3D Models & CAD Drawings | Digital Design Supply','Request a custom digital design asset. Share reference images, dimensions, file formats and your deadline for a 3D model, CAD drawing or rendering.',storeDomain+'/custom-request'):'<title>Digital Design Supply | '+title+'</title>')+'<style>'+brandCss+licenceCss+'</style>'+navigationStyle+'<body><div class="topline">Digital design assets created by designers, for designers.</div><header><a class="brand" href="/" aria-label="Digital Design Supply home"><img src="/dds-logo.svg" width="588" height="112" alt="Digital Design Supply"></a>'+shopNavigation('',isCustomRequest)+'</header><main><section class="panel">'+body+'</section></main><footer>Digital Design Supply · Secure digital delivery<br>'+licenceLink+'</footer>'+ (status===200&&title!=='Visitor feedback'?analyticsNotice+'<script src="/analytics-page.js" defer></script>':'')+'</body></html>')}
 // Retry only transient upstream failures; never retry a rejected authorization or changed file.
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 async function upstream(label,url,options,retry=true){
@@ -1925,30 +1925,54 @@ const comparison=require('./furniture-comparison.cjs');
 const seoGuides=[...seoGroups,comparison,licence];
 const compareLink=`<a class="compare-link" href="${comparison.path}" aria-label="${seoEscape(comparison.heading)}">
  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12l-3-3m3 9H2l3 3"/></svg>Compare</a>`;
-const compareNavStyle=`<style>
+const homeLink=`<a class="home-link" href="/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 2l9 8v11h-6v-7H9v7H3Z"/></svg>Home</a>`;
+const navigationStyle=`<style>
+header a.home-link[href],.modal>a.home-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 12px;border-radius:7px;background:var(--teal);color:white;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+header a.home-link[href]:is(:hover,:focus-visible),.modal>a.home-link:is(:hover,:focus-visible){background:var(--ink)}
+.modal>a.home-link{position:absolute;top:4px;left:12px;z-index:2}
+header .links{flex-wrap:wrap}
+@media(min-width:761px) and (max-width:1020px){
+ header .shell.nav{grid-template-columns:minmax(0,1fr) auto auto}
+}
+@media(min-width:761px) and (max-width:850px){
+ header .links a{font-size:12px;padding-inline:7px}
+ header .links .compare-link svg{display:none}
+}
+@media(max-width:420px){
+ .links .compare-link svg{display:none}
+ body:not(.seo-page) .nav .links a{padding-inline:5px}
+}
+@media(max-width:359px){
+ .links .home-link svg{display:none}
+}
+
 header a.compare-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:9px 12px;border-radius:7px;color:var(--ink);background:var(--gold);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
 header a.compare-link:hover,header a.compare-link:focus-visible{background:#c5e257}
-.shop-links{display:flex;align-items:center;gap:10px}
+.shop-links{display:flex;align-items:center;gap:10px;flex-shrink:0;flex-wrap:wrap;max-width:100%;justify-content:center}
 .shop-links a.nav{display:inline-flex;justify-content:center;align-items:center;min-height:42px}
 .hero .workflow-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px}
 .hero .workflow-note a{display:inline-flex;align-items:center;gap:6px;min-height:32px;color:var(--gold);font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:4px}
 .hero .workflow-note a:hover{color:white}
 @media(max-width:760px){
  body:not(.seo-page) header .shell.nav{row-gap:3px}
+ body:not(.seo-page) .nav .links a.home-link{min-width:44px;min-height:44px}
  .hero .workflow-note a{min-height:42px;font-size:13px}
 }
-@media(max-width:540px){
+@media(max-width:640px){
  header:has(.shop-links){flex-direction:column;gap:10px;padding-block:12px}
  header:has(.shop-links) .brand img{width:190px}
  .shop-links{width:100%;max-width:360px}
- .shop-links a{flex:1}
+ .shop-links a{flex:1 0 auto}
 }
-@media(max-width:359px){
- .links .compare-link svg{display:none}
+@media(max-width:399px){
+ header .shop-links{gap:5px}
+ header .shop-links a{font-size:12px;padding-inline:7px}
+ .shop-links .compare-link svg{display:none}
 }
 </style>`;
 function shopNavigation(link,showCompare){
- return showCompare?'<nav class="shop-links" aria-label="Shop">'+link+compareLink+'</nav>':link;
+ if(!link&&!showCompare)return homeLink;
+ return '<nav class="shop-links" aria-label="Shop">'+homeLink+link+(showCompare?compareLink:'')+'</nav>';
 }
 const seoJson=value=>'<script type="application/ld+json">'+JSON.stringify(value).replace(/</g,'\\u003c')+'</script>';
 const organization={
@@ -2109,7 +2133,7 @@ a.dds-full-set:focus-visible{outline:3px solid #94ba35;outline-offset:2px}
 .sf-preview-panel:has(.dds-full-set) .sf-preview-trigger img{max-height:min(60dvh,max(105px,calc(92dvh - 250px)))}
 @media(max-width:760px){.sf-preview-panel .dds-full-set{margin:0 0 18px}.sf-preview-panel:has(.dds-full-set) .sf-preview-trigger img{max-height:min(44dvh,max(100px,calc(94dvh - 245px)))}}
 </style>`;
-const seoStyles=setLinkStyles+compareNavStyle+'<style>.seo-browse{display:flex;gap:8px 18px;flex-wrap:wrap;margin:14px 0}.seo-browse a{font-size:13px;font-weight:650;color:var(--teal);text-decoration:underline;text-underline-offset:3px}.seo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0;list-style:none}.seo-grid>li{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seo-grid>li:hover{border-color:var(--teal)}.seo-grid .item-link{display:block;text-decoration:none;color:var(--ink)}.seo-grid .item-link:after{content:"";position:absolute;inset:0}.seo-grid .item-link:hover{text-decoration:underline}.seo-grid .item-link:focus-visible:after{outline:3px solid #739b37;outline-offset:-4px}.seo-grid .licence-link{position:relative;z-index:1;margin:0 12px 4px}.seo-grid img{display:block;width:100%;aspect-ratio:1.5;object-fit:contain;background:#f3eee7}.seo-grid div{padding:12px;line-height:1.4}.seo-grid strong{display:block}.seo-grid small{color:var(--muted)}.seo-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}.seo-detail img{width:100%;height:auto;max-height:550px;object-fit:contain;background:#f3eee7;border-radius:10px}.seo-detail h1{margin:8px 0 16px}.seo-detail .price{font-size:24px;font-weight:800;margin:8px 0}.seo-detail .btn{display:block;text-align:center}.seo-directory{padding-block:20px;border-top:1px solid var(--line)}.seo-directory summary{cursor:pointer;font-weight:700;color:var(--teal);padding:9px 0}.seo-directory ul{columns:2;list-style:none;padding:0;margin:9px 0}.seo-directory li{break-inside:avoid;padding:4px 0}.seo-directory li a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}.seo-page main{max-width:1180px}.seo-page .panel{padding:clamp(18px,4vw,38px)}.seo-page .file-specs .spec-facts{background:#f7f7f2}@media(max-width:740px){.seo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.seo-detail{grid-template-columns:1fr;gap:17px}.seo-directory ul{columns:1}}@media(max-width:360px){.seo-grid{grid-template-columns:1fr}}</style>';
+const seoStyles=setLinkStyles+navigationStyle+'<style>.seo-browse{display:flex;gap:8px 18px;flex-wrap:wrap;margin:14px 0}.seo-browse a{font-size:13px;font-weight:650;color:var(--teal);text-decoration:underline;text-underline-offset:3px}.seo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0;list-style:none}.seo-grid>li{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seo-grid>li:hover{border-color:var(--teal)}.seo-grid .item-link{display:block;text-decoration:none;color:var(--ink)}.seo-grid .item-link:after{content:"";position:absolute;inset:0}.seo-grid .item-link:hover{text-decoration:underline}.seo-grid .item-link:focus-visible:after{outline:3px solid #739b37;outline-offset:-4px}.seo-grid .licence-link{position:relative;z-index:1;margin:0 12px 4px}.seo-grid img{display:block;width:100%;aspect-ratio:1.5;object-fit:contain;background:#f3eee7}.seo-grid div{padding:12px;line-height:1.4}.seo-grid strong{display:block}.seo-grid small{color:var(--muted)}.seo-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}.seo-detail img{width:100%;height:auto;max-height:550px;object-fit:contain;background:#f3eee7;border-radius:10px}.seo-detail h1{margin:8px 0 16px}.seo-detail .price{font-size:24px;font-weight:800;margin:8px 0}.seo-detail .btn{display:block;text-align:center}.seo-directory{padding-block:20px;border-top:1px solid var(--line)}.seo-directory summary{cursor:pointer;font-weight:700;color:var(--teal);padding:9px 0}.seo-directory ul{columns:2;list-style:none;padding:0;margin:9px 0}.seo-directory li{break-inside:avoid;padding:4px 0}.seo-directory li a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}.seo-page main{max-width:1180px}.seo-page .panel{padding:clamp(18px,4vw,38px)}.seo-page .file-specs .spec-facts{background:#f7f7f2}@media(max-width:740px){.seo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.seo-detail{grid-template-columns:1fr;gap:17px}.seo-directory ul{columns:1}}@media(max-width:360px){.seo-grid{grid-template-columns:1fr}}</style>';
 function seoDirectory(collection){
  const items=collection?publicListings.filter(p=>shopCollection(p)===collection):publicListings;
  return '<section class="shell seo-directory" aria-label="Find digital assets"><h2 style="font-size:22px">Find assets for your project</h2>'+seoBrowseLinks()+'<details><summary>Browse individual '+(collection==='decorative-details'?'decorative details':collection||'design assets')+'</summary><ul>'+items.map(p=>'<li><a href="'+productPath(p)+'">'+seoEscape(p.name)+'</a></li>').join('')+'</ul></details></section>';
@@ -2172,7 +2196,7 @@ function seoComparisonPage(){
 function seoCategoryPage(group){
  const items=publicListings.filter(group.filter);
  const breadcrumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:storeDomain+'/'},{'@type':'ListItem',position:2,name:group.heading,item:storeDomain+group.path}]};
- return seoPage(group.title+' | Digital Design Supply',group.description,group.path,'<section class="panel"><a href="/">Home</a><h1>'+seoEscape(group.heading)+'</h1><p>'+seoEscape(group.intro)+'</p>'+seoCards(items)+'<h2>Browse other design assets</h2>'+seoBrowseLinks()+'</section>',breadcrumbs);
+ return seoPage(group.title+' | Digital Design Supply',group.description,group.path,'<section class="panel"><h1>'+seoEscape(group.heading)+'</h1><p>'+seoEscape(group.intro)+'</p>'+seoCards(items)+'<h2>Browse other design assets</h2>'+seoBrowseLinks()+'</section>',breadcrumbs);
 }
 function seoProductPage(p,canCheckout){
  const category=seoCollections.find(g=>g.filter(p))||seoGroups.find(g=>g.path===(p.room==='Outdoor'?'/landscape-design-assets':p.category==='Furniture'?'/3d-furniture':'/set-design-assets'));
@@ -2207,6 +2231,8 @@ function storefront(collection='',productId=null){
  const title=collection==='decorative-details'?'Decorative Details':collection==='bookcases'?'Bookcases':collection==='tables'?'Tables':collection==='sofas'?'Sofas':'Chairs';
  const singular=title.toLowerCase().slice(0,-1);
  raw=publicTemplate
+ .replace('<nav class="links" aria-label="Primary">',nav=>nav+homeLink)
+ .replace('<div id="modalContent">',content=>homeLink+content)
  .replace('<a href="#about">About</a>',about=>about+compareLink)
  .replace('<div class="card-actions">',actions=>'${fileCards[p.id]||""}'+actions)
  .replace('</p><span class="price">','</p>${fileCards[p.id]||""}<span class="price">')
@@ -2419,6 +2445,10 @@ if(transferred===f.size&&!internalTraffic(req)&&req.headers['user-agent']!=='Stu
  deliveries.record(order.s,index).catch(()=>console.warn('Could not record a completed asset delivery'));
 }
 return}
+// Give visitors following a broken page link a way back while retaining JSON for API clients.
+if(req.method==='GET'&&req.headers.accept?.includes('text/html')&&!/^\/(?:api|webhooks|checkout|download|preview|social|promo)(?:\/|$)/.test(u.pathname)){
+ return page(res,404,'<h1>Page not found</h1><p>This link may be out of date.</p><a class="btn" href="/#shop">Browse collections</a>','Page not found');
+}
 return json(res,404,{error:'Not found.'})
  }catch(e){const reason=/^(Stripe request failed: [0-9]{3}|Dropbox (token exchange|metadata|download) failed HTTP [0-9]{3}|Delivery file mismatch|Wrong delivery file|[A-Za-z ]+ transport failure)$/.test(e.message)?e.message:(e.name==='SyntaxError'?'invalid upstream response':'unexpected error');console.error('Stagefold request failed at '+stage+': '+reason);event('request_failure',{stage,reason});if(res.headersSent){res.destroy();return}if((stage.startsWith('public ')&&stage.includes('preview'))||stage==='public sofa collection thumbnail'){res.writeHead(503,{...headers,'Retry-After':'3','Content-Type':'text/plain; charset=utf-8'});return res.end('Preview temporarily unavailable. Please retry.')}if(stage.startsWith('paid download'))return page(res,502,'<h1>Download temporarily unavailable</h1><p>Your existing order can be retried without making another payment. Go back to your order page and select the download again.</p>');return json(res,502,{error:'Checkout or delivery is temporarily unavailable.'})}});
  server.warmPublicPreviews=async()=>{
@@ -2493,9 +2523,18 @@ for(const html of [licencePage(),seoComparisonPage(),...seoGroups.map(seoCategor
 for(const group of seoCollections)assert(seoDirectory('').includes('href="'+group.path+'"'));
 assert(seoRobots().includes('Sitemap: '+storeDomain+'/sitemap.xml'));
 const readSchema=html=>[...html.slice(0,html.indexOf('</head>')).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
+function assertHomeNav(html){
+ const header=html.match(/<header>[\s\S]*?<\/header>/)?.[0]||'';
+ assert(header.includes('class="brand"'));
+ assert.equal(header.split(homeLink).length,2,'Expected a single Home button alongside the logo');
+}
+assertHomeNav(licencePage());
+assertHomeNav(seoComparisonPage());
 const hasCompareNav=html=>html.slice(0,html.indexOf('</header>')).includes(compareLink);
 for(const html of [testHomeHtml,...seoCollections.map(c=>storefront(c.path.slice(1))),...seoGroups.map(seoCategoryPage)]){
+ assertHomeNav(html);
  assert(hasCompareNav(html));
+ if(html.includes('id="modal"'))assert(html.includes(homeLink+'<div id="modalContent">'));
 }
 assert(testHomeHtml.match(/<section class="hero">[\s\S]*?<\/section>/)[0].includes('href="'+comparison.path+'"'));
 assert(seoDirectory('').includes('href="'+comparison.path+'"'));
@@ -2511,6 +2550,7 @@ assert(org.sameAs.length>0&&org.sameAs.every(url=>new URL(url).protocol==='https
 assert.deepEqual(readSchema(testChairsHtml).map(x=>x['@type']),['WebSite']);
 for(const p of publicListings){
  const page=seoProductPage(p,true),url=storeDomain+productPath(p);
+ assertHomeNav(page);
  assert(hasCompareNav(page));
  assert(page.includes('href="'+url+'"'));
  assert(seoSitemap().includes(url));
@@ -2989,7 +3029,12 @@ for(const suffix of ['','/']){
  }
  const sitemapResponse=await fetch(base+'/sitemap.xml');assert.equal(sitemapResponse.status,200);assert((await sitemapResponse.text()).includes(storeDomain+'/products/antique-bronze-patio-chair'));
 {
- assert(hasCompareNav(await (await fetch(base+'/custom-request')).text()));
+ const requestPage=await (await fetch(base+'/custom-request')).text();
+ assertHomeNav(requestPage);
+ assert(hasCompareNav(requestPage));
+ const missing=await fetch(base+'/products/not-a-real-product',{headers:{Accept:'text/html'}});
+ assert.equal(missing.status,404);
+ assertHomeNav(await missing.text());
  const response=await fetch(base+comparison.path);
  assert.equal(response.status,200);
  const html=await response.text();
@@ -3091,6 +3136,7 @@ assert(termsHtml.includes('We don’t currently offer multi-user access.')&&!ter
 assert(termsHtml.includes('href="/feedback"'));
 assert.equal((await fetch(base+licence.path,{method:'HEAD'})).status,200);
 for(const page of [testChairsHtml,testSofasHtml,testHomeHtml,await (await fetch(base+'/feedback')).text(),await (await fetch(base+'/recover')).text()]){
+ assertHomeNav(page);
  assert(hasLicenceFooter(page));
  assert(page.includes('src="/dds-logo.svg"'));assert(page.includes('href="/dds-mark.svg"'));assert(page.includes('<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'));assert(!/Studio Supply|>SS<|STUDIO SUPPLY/.test(page));
 }
