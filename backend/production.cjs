@@ -3444,6 +3444,11 @@ for(const suffix of ['','/']){
   assert.equal(new Set(urls).size,urls.length,path);
   if(xml){
    assert.deepEqual(Object.keys(versions).map(route=>storeDomain+route).sort(),urls);
+   for(const [route,{lastmod}] of Object.entries(sitemapPages)){
+    if(lastmod)assert.match(lastmod,/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/);
+    const entry='<loc>'+storeDomain+route+'</loc>'+(lastmod?'<lastmod>'+lastmod+'</lastmod>':'');
+    assert(text.includes(entry+'</url>'),route);
+   }
    const proof=await fetch(base+sitemap.keyPath);
    assert.equal(proof.status,200);
    assert.equal(await proof.text(),sitemap.key);
