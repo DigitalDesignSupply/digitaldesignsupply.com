@@ -550,7 +550,7 @@ function sameStoreOrigin(req, publicOrigin=origin){
 function storefrontRedirect(req,u,publicOrigin=origin){
  if(publicOrigin===storeDomain && req.method==='GET' &&
     req.headers.host==='stagefold-checkout-sandbox.onrender.com' &&
-    ['/','/chairs','/chairs/','/sofas','/sofas/','/tables','/tables/','/bookcases','/bookcases/','/decorative-details','/decorative-details/','/feedback'].includes(u.pathname)){
+    (storefrontPaths.has(u.pathname)||u.pathname==='/feedback')){
   return storeDomain+u.pathname+u.search;
  }
 }
@@ -1689,7 +1689,7 @@ function groupShopItems(matching,catalog,collection){
  const products=matching.filter(p=>shopCollection(p)===collection);
  const groups=[];
  if(!collection){
-  for(const id of ['chairs','sofas','tables','bookcases','decorative-details']){
+  for(const id of collectionSlugs){
    if(matching.some(p=>shopCollection(p)===id)){
     const items=catalog.filter(p=>p.active&&p.kind!=='bundle'&&shopCollection(p)===id);
     groups.push({id,items});
@@ -2202,10 +2202,13 @@ function seoHead(title,desc,canonical,image='',extra=''){
  if(image===brand)extra+='<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">';
  return '<title>'+e(title)+'</title><meta name="description" content="'+e(desc)+'"><link rel="canonical" href="'+e(canonical)+'"><meta property="og:type" content="website"><meta property="og:site_name" content="Digital Design Supply"><meta property="og:title" content="'+e(title)+'"><meta property="og:description" content="'+e(desc)+'"><meta property="og:url" content="'+e(canonical)+'"><meta name="twitter:card" content="'+(image?'summary_large_image':'summary')+'">'+(image?'<meta property="og:image" content="'+e(storeDomain+image)+'"><meta name="twitter:image" content="'+e(storeDomain+image)+'">':'')+extra;
 }
-const seoCollections=['chairs','sofas','tables','bookcases','decorative-details'].map(slug=>({
- path:'/'+slug,heading:slug.replace('-', ' ').replace(/\b[a-z]/g,c=>c.toUpperCase()),
+// Register collections once for the shop, its routes and both public indexes.
+const collectionSlugs=['chairs','sofas','tables','bookcases','decorative-details'];
+const seoCollections=collectionSlugs.map(slug=>({
+ path:'/'+slug,heading:slug.replaceAll('-', ' ').replace(/\b[a-z]/g,c=>c.toUpperCase()),
  filter:p=>shopCollection(p)===slug
 }));
+const storefrontPaths=new Set(['/',...seoCollections.flatMap(g=>[g.path,g.path+'/'])]);
 function seoBrowseLinks(){return '<nav class="seo-browse" aria-label="Browse collections and design applications">'+[...seoCollections,...seoGuides].map(g=>'<a href="'+g.path+'">'+seoEscape(g.heading)+'</a>').join('')+'</nav>'}
 // The patio set is a combined scene sold as one download, so it has no bundle members.
 function fullSetLinks(item){
@@ -2372,27 +2375,42 @@ function seoProductPage(p,canCheckout){
  const body='<p><a href="/">Home</a> / <a href="'+category.path+'">'+seoEscape(category.heading)+'</a></p><section class="panel seo-detail"><div>'+(image?'<img src="'+seoEscape(image)+'" alt="'+seoEscape(p.name+' digital design asset preview')+'">':'')+'<p class="price">'+seoPrice(p)+'</p><a class="btn" href="'+seoEscape(listingPath(p))+'">View listing &amp; add to bag</a>'+fullSetLinks(p)+'<p class="muted">Digital download only. '+(canCheckout?'Secure checkout on the storefront.':'Checkout is temporarily unavailable.')+'</p></div><div><div class="eyebrow">'+seoEscape(p.era+' / '+p.category)+'</div><h1>'+seoEscape(heading)+'</h1>'+productSpecs(p)+'</div></section><section><h2>More '+seoEscape(category.heading.toLowerCase())+'</h2>'+seoCards(related)+seoBrowseLinks()+'</section>';
  return seoPage(title,description,route,body,[product,breadcrumb],image);
 }
+// Include ungrouped downloads as well as bundles. Retired IDs stay out of
+// both files even when their old orders or release dates still exist.
+const listingPages=publicListings.map(p=>({path:productPath(p),heading:p.name,kind:p.kind}));
 function llmsText(){
- const link=page=>`- [${page.heading}](${storeDomain}${page.path})`;
+ const label=name=>name.replace(/\s+/g,' ').trim().replace(/[\\[\]]/g,'\\$&');
+ const link=page=>`- [${label(page.heading)}](${storeDomain}${page.path})`;
+ const sections=[
+  ['Catalogue',[{heading:'Shop all collections',path:'/#shop'},changelog,...seoCollections]],
+  ['Comparisons and licence',[comparison,comparison.warehouse,licence]],
+  ['Bundles',listingPages.filter(p=>p.kind==='bundle')],
+  ['Packs',listingPages.filter(p=>p.kind!=='bundle')]
+ ];
  return `# Digital Design Supply
 
 > 3D furniture models, transparent PNG views and scaled DXF drawings for scenic and interior design. Each listing shows which files are included.
 
-## Catalogue
-
-- [Shop all collections](${storeDomain}/#shop)
-${[changelog,...seoCollections].map(link).join('\n')}
-
-## Comparisons and licence
-
-${[comparison,comparison.warehouse,licence].map(link).join('\n')}
+${sections.filter(([,pages])=>pages.length).map(([title,pages])=>'## '+title+'\n\n'+pages.map(link).join('\n')).join('\n\n')}
 `;
 }
 function seoSitemap(){
- const routes=['/','/custom-request',...seoCollections.map(g=>g.path),...infoPages.map(g=>g.path),...publicListings.map(productPath)];
+ const pages=[...seoCollections,...infoPages,...listingPages];
+ const routes=['/','/custom-request',...pages.map(g=>g.path)];
  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(r=>'<url><loc>'+seoEscape(storeDomain+r)+'</loc></url>').join('')+'</urlset>';
 }
 function seoRobots(){return 'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /checkout/\nDisallow: /download\nDisallow: /recover\nDisallow: /webhooks/\nSitemap: '+storeDomain+'/sitemap.xml\n'}
+
+// The public catalogue is fixed for a given build. Revalidate on every request
+// so a newly published URL is available immediately after a deploy.
+function catalogueFile(type,body){
+ const etag='"'+crypto.createHash('sha256').update(body).digest('hex')+'"';
+ return {type,body,etag};
+}
+const catalogueFiles=new Map([
+ ['/sitemap.xml',catalogueFile('application/xml',seoSitemap())],
+ ['/llms.txt',catalogueFile('text/plain',llmsText())]
+]);
 
 const layoutCache=new Map();
 function storefront(collection='',productId=null,canCheckout=enabled()){
@@ -2401,7 +2419,7 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
  const layoutKey=collection+':'+enabled();
  let raw=layoutCache.get(layoutKey);
  if(!raw){
- const title=collection==='decorative-details'?'Decorative Details':collection==='bookcases'?'Bookcases':collection==='tables'?'Tables':collection==='sofas'?'Sofas':'Chairs';
+ const title=seoCollections.find(g=>g.path==='/'+collection)?.heading||'';
  const singular=title.toLowerCase().slice(0,-1);
  raw=(useTiles?furnitureTemplate:publicTemplate)
  .replace('<nav class="links" aria-label="Primary">',nav=>nav+homeLink)
@@ -2417,7 +2435,7 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
  .replace('alt="${esc(m.name)}"','alt="${esc(previewAlt(m))}"')
  .replace("${members.slice(0,4).map",()=>"${[\"chestnut-chesterfield-set\",\"spool-201-202-outdoor-set\"].includes(p.id)?'<img style=\"grid-column:1/-1;object-fit:contain;background:white\" src=\"'+esc(image(p))+'\" alt=\"'+esc(previewAlt(p))+'\">':members.slice(0,4).map")
  .replace("${members.length} collections",()=>"${members.length} ${[\"spool-201-202-outdoor-set\",\"chestnut-chesterfield-set\"].includes(p.id)?\"pieces\":\"collections\"}").replace('<button type="button" data-cat="Wallpaper"', '<button type="button" data-cat="Furniture" aria-pressed="false">Furniture</button><button type="button" data-cat="Wallpaper"').replace('<button type="button" class="bag" id="cartBtn" aria-label="Shopping bag">Bag <span id="bagCount">0</span></button>','<div class="nav-actions"><button type="button" id="websiteShare" class="website-share" aria-label="Share website" title="Share website"><svg class="share-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M8 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg><svg class="share-confirmation" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></button><button type="button" class="bag" id="cartBtn" aria-label="Shopping bag">Bag <span id="bagCount">0</span></button></div>').replace('</head>',()=>specStyle+collectionStyle+'<script>('+previewRecovery.toString()+')();</script></head>')
- .replace('function initFilters(){',()=>[createProductSearch,isChair,isSofa,decorativeDetailType,shopCollection,groupShopItems,previewAlt,collectionCards,chairCollectionCard,sofaCollectionCard,tableCollectionCard,bookcaseCollectionCard,decorativeDetailsCollectionCard].map(f=>f.toString()).join('\n')+'\nconst bookcaseCropIds='+JSON.stringify(Object.keys(BOOKCASE_COLLECTION_CROPS))+';\nconst tableCropIds='+JSON.stringify(Object.keys(TABLE_COLLECTION_CROPS))+';\nconst collectionPage='+JSON.stringify(collection)+';\nconst searchProducts=createProductSearch();\nfunction initFilters(){')
+ .replace('function initFilters(){',()=>[createProductSearch,isChair,isSofa,decorativeDetailType,shopCollection,groupShopItems,previewAlt,collectionCards,chairCollectionCard,sofaCollectionCard,tableCollectionCard,bookcaseCollectionCard,decorativeDetailsCollectionCard].map(f=>f.toString()).join('\n')+'\nconst bookcaseCropIds='+JSON.stringify(Object.keys(BOOKCASE_COLLECTION_CROPS))+';\nconst tableCropIds='+JSON.stringify(Object.keys(TABLE_COLLECTION_CROPS))+';\nconst collectionSlugs='+JSON.stringify(collectionSlugs)+';\nconst collectionPage='+JSON.stringify(collection)+';\nconst searchProducts=createProductSearch();\nfunction initFilters(){')
  .replace("catalog.filter(p=>p.active&&p.kind!=='bundle').map(p=>p[k])","catalog.filter(p=>p.active&&p.kind!=='bundle'&&(!collectionPage||shopCollection(p)===collectionPage)).map(p=>p[k])")
  .replace("&&(!q||[p.name,p.era,p.category,p.material,p.desc].join(' ').toLowerCase().includes(q)));$('count').textContent=list.length+' '+(list.length===1?'collection':'collections');",
   " );const filtered=!!(era||mat||cat!=='All');const grouped=searchProducts(list,q,filtered);list=grouped.products;const displayCount=grouped.count;const noun=q||filtered?'products':collectionPage==='decorative-details'?'decorative details':collectionPage||'collections';$('count').textContent=displayCount+' '+(displayCount===1?noun.slice(0,-1):noun);")
@@ -2495,13 +2513,19 @@ const server=http.createServer(async(req,res)=>{let stage='request';try{const u=
 const nextStore=storefrontRedirect(req,u);
 if(nextStore){res.writeHead(302,{...headers,Location:nextStore});return res.end()}
 if(u.pathname.startsWith('/promo/')&&await promo.serve(req,res,u.pathname,headers))return;
-if(['GET','HEAD'].includes(req.method)&&['/robots.txt','/sitemap.xml','/llms.txt'].includes(u.pathname)){
- const xml=u.pathname==='/sitemap.xml';res.writeHead(200,{...headers,'Content-Type':xml?'application/xml; charset=utf-8':'text/plain; charset=utf-8','Cache-Control':'public, max-age=3600'});
- if(req.method==='HEAD')return res.end();
- if(u.pathname==='/llms.txt')return res.end(llmsText());
- return res.end(xml?seoSitemap():seoRobots());
-}
 if(['GET','HEAD'].includes(req.method)){
+ const file=catalogueFiles.get(u.pathname);
+ if(file){
+  const h={...headers,'Content-Type':file.type+'; charset=utf-8','Cache-Control':'public, no-cache',ETag:file.etag};
+  const tags=(req.headers['if-none-match']||'').split(',').map(tag=>tag.trim().replace(/^W\//,''));
+  if(tags.includes(file.etag)||tags.includes('*')){res.writeHead(304,h);return res.end()}
+  res.writeHead(200,h);
+  return res.end(req.method==='HEAD'?undefined:file.body);
+ }
+ if(u.pathname==='/robots.txt'){
+  res.writeHead(200,{...headers,'Content-Type':'text/plain; charset=utf-8','Cache-Control':'public, max-age=3600'});
+  return res.end(req.method==='HEAD'?undefined:seoRobots());
+ }
  if(u.pathname===licence.path+'/'||u.pathname===changelog.path+'/'){
   res.writeHead(301,{...headers,Location:u.pathname.slice(0,-1)});
   return res.end();
@@ -2582,7 +2606,7 @@ if(['/custom-request','/custom-request.js','/custom-request/mail'].includes(u.pa
 if(req.method==='GET'&&u.pathname==='/feedback')return survey(req,res);
 if(req.method==='POST'&&u.pathname==='/feedback')return await submitSurvey(req,res);
 if(req.method==='GET'&&u.pathname==='/feedback/thanks')return page(res,200,'<h1>Thanks for your feedback.</h1><p>Your suggestions help us decide what to add and improve.</p><a class="btn" href="/#shop">Continue browsing</a>','Visitor feedback');
-if(['GET','HEAD'].includes(req.method)&&['/','/chairs','/chairs/','/sofas','/sofas/','/tables','/tables/','/bookcases','/bookcases/','/decorative-details','/decorative-details/'].includes(u.pathname)){
+if(['GET','HEAD'].includes(req.method)&&storefrontPaths.has(u.pathname)){
  const flag=u.searchParams.get('sf_internal');
  if(flag==='1'||flag==='0'){res.writeHead(303,{...headers,Location:u.pathname,'Set-Cookie':'sf_internal='+flag+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age='+(flag==='1'?31536000:0)});return res.end()}
  if(req.method==='GET'&&!internalTraffic(req))event('store_view');const h={...headers,'Content-Type':'text/html; charset=utf-8'};if(!browser)h['Set-Cookie']='sf_prod='+crypto.randomBytes(32).toString('hex')+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800';res.writeHead(200,h);
@@ -3285,7 +3309,6 @@ for(const suffix of ['','/']){
   assert(detailHtml.includes('<h1>Decorative Details</h1>'));
   assert(detailHtml.includes('const collectionPage="decorative-details";'));
  }
- const sitemapResponse=await fetch(base+'/sitemap.xml');assert.equal(sitemapResponse.status,200);assert((await sitemapResponse.text()).includes(storeDomain+'/products/antique-bronze-patio-chair'));
 {
  const response=await fetch(base+changelog.path);
  assert.equal(response.status,200);
@@ -3310,23 +3333,39 @@ for(const suffix of ['','/']){
  const redirect=await fetch(base+changelog.path+'/',{redirect:'manual'});
  assert.equal(redirect.status,301);
  assert.equal(redirect.headers.get('location'),changelog.path);
- const llms=await fetch(base+'/llms.txt');
- assert.equal(llms.status,200);
- assert.equal(llms.headers.get('content-type'),'text/plain; charset=utf-8');
- const text=await llms.text();
- assert(text.startsWith('# Digital Design Supply\n'));
- for(const path of ['/#shop',changelog.path,...seoCollections.map(g=>g.path),comparison.path,comparison.warehouse.path,licence.path]){
-  assert(text.includes(']('+storeDomain+path+')'),path);
- }
- for(const path of [changelog.path,'/llms.txt']){
+ // Compare both HTTP responses against the live catalogue, including bundles
+ // and downloads that do not belong to a collection.
+ for(const path of ['/sitemap.xml','/llms.txt']){
+  const xml=path==='/sitemap.xml';
+  const response=await fetch(base+path);
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('content-type'),(xml?'application/xml':'text/plain')+'; charset=utf-8');
+  assert.match(response.headers.get('cache-control'),/no-cache/);
+  const text=await response.text();
+  const links=xml?/<loc>([^<]+)<\/loc>/g:/^- \[.*\]\(([^)]+)\)$/gm;
+  const urls=[...text.matchAll(links)].map(m=>m[1]);
+  const other=xml?['/','/custom-request',...infoPages.map(g=>g.path)]:['/#shop',changelog.path,comparison.path,comparison.warehouse.path,licence.path];
+  assert.deepEqual(urls.sort(),[...expected,...other].map(route=>storeDomain+route).sort(),path);
+  assert.equal(new Set(urls).size,urls.length,path);
+  if(!xml){
+   assert(text.startsWith('# Digital Design Supply\n'));
+   const bundles=text.split('\n## Bundles\n\n')[1]?.split('\n## ')[0]||'';
+   for(const p of publicListings)assert.equal(bundles.includes(']('+storeDomain+productPath(p)+')'),p.kind==='bundle',p.id);
+  }
+  const tag=response.headers.get('etag');
+  assert(tag);
   const head=await fetch(base+path,{method:'HEAD'});
   assert.equal(head.status,200);
-  if(path===changelog.path){
-   assert.equal(head.headers.get('x-catalogue-day'),catalogueDay);
-   assert.equal(head.headers.get('x-catalogue-revision'),process.env.RENDER_GIT_COMMIT||null);
-  }
+  assert.equal(head.headers.get('etag'),tag);
   assert.equal(await head.text(),'');
+  assert.equal((await fetch(base+path,{headers:{'If-None-Match':tag}})).status,304);
+  assert.equal((await fetch(base+path,{headers:{'If-None-Match':'"older-catalogue"'}})).status,200);
  }
+ const head=await fetch(base+changelog.path,{method:'HEAD'});
+ assert.equal(head.status,200);
+ assert.equal(head.headers.get('x-catalogue-day'),catalogueDay);
+ assert.equal(head.headers.get('x-catalogue-revision'),process.env.RENDER_GIT_COMMIT||null);
+ assert.equal(await head.text(),'');
 }
 {
  const requestPage=await (await fetch(base+'/custom-request')).text();
