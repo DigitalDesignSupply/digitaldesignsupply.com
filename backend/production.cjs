@@ -1880,7 +1880,13 @@ function includedFormats(groups){
  }
  return [...formats];
 }
-function seoTitle(p){return p.name+(p.category==='Furniture'||shopCollection(p)==='decorative-details'?' 3D Model':p.id==='sample'?'':' Digital Design Asset')+' | Digital Design Supply'}
+function productPageTitles(p){
+ let suffix='';
+ if(p.id==='gold')suffix=' – SVG Vector Artwork';
+ else if(p.category==='Furniture'||shopCollection(p)==='decorative-details')suffix=' 3D Model';
+ const fallback=p.id==='sample'?'':' Digital Design Asset';
+ return {heading:p.name+suffix,title:p.name+(suffix||fallback)+' | Digital Design Supply'};
+}
 function seoDescription(p,summary){const base=summary.replace(/\s+/g,' ').trim();const suffix=p.category==='Furniture'?' Digital 3D furniture asset. See included model, image and drafting formats.':' Digital design download for scenic and visual design.'; const all=base+suffix;return all.length<=165?all:all.slice(0,162).replace(/\s+\S*$/,'')+'…'}
 function seoHead(title,desc,canonical,image='',extra=''){
  const e=seoEscape;
@@ -1946,7 +1952,8 @@ function seoCategoryPage(group){
 function seoProductPage(p,canCheckout){
  const category=seoCollections.find(g=>g.filter(p))||seoGroups.find(g=>g.path===(p.room==='Outdoor'?'/landscape-design-assets':p.category==='Furniture'?'/3d-furniture':'/set-design-assets'));
  const {intro,groups}=productSpecs(p,'data');
- const image=seoImage(p),route=productPath(p),title=seoTitle(p),description=seoDescription(p,intro);
+ const {heading,title}=productPageTitles(p);
+ const image=seoImage(p),route=productPath(p),description=seoDescription(p,intro);
  const product={
   '@context':'https://schema.org','@type':'Product',name:p.name,description:intro,
   sku:p.id,category:p.category,brand:{'@type':'Brand',name:organization.name},url:storeDomain+route,
@@ -1958,7 +1965,7 @@ function seoProductPage(p,canCheckout){
  if(image)product.image=[storeDomain+image];
  const breadcrumb={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:storeDomain+'/'},{'@type':'ListItem',position:2,name:category.heading,item:storeDomain+category.path},{'@type':'ListItem',position:3,name:p.name,item:storeDomain+route}]};
  const related=publicListings.filter(x=>x.id!==p.id&&category.filter(x)).slice(0,6);
- const body='<p><a href="/">Home</a> / <a href="'+category.path+'">'+seoEscape(category.heading)+'</a></p><section class="panel seo-detail"><div>'+(image?'<img src="'+seoEscape(image)+'" alt="'+seoEscape(p.name+' digital design asset preview')+'">':'')+'<p class="price">'+seoPrice(p)+'</p><a class="btn" href="'+seoEscape(listingPath(p))+'">View listing &amp; add to bag</a>'+fullSetLinks(p)+'<p class="muted">Digital download only. '+(canCheckout?'Secure checkout on the storefront.':'Checkout is temporarily unavailable.')+'</p></div><div><div class="eyebrow">'+seoEscape(p.era+' / '+p.category)+'</div><h1>'+seoEscape(p.name+(p.category==='Furniture'||shopCollection(p)==='decorative-details'?' 3D Model':''))+'</h1>'+productSpecs(p)+'</div></section><section><h2>More '+seoEscape(category.heading.toLowerCase())+'</h2>'+seoCards(related)+seoBrowseLinks()+'</section>';
+ const body='<p><a href="/">Home</a> / <a href="'+category.path+'">'+seoEscape(category.heading)+'</a></p><section class="panel seo-detail"><div>'+(image?'<img src="'+seoEscape(image)+'" alt="'+seoEscape(p.name+' digital design asset preview')+'">':'')+'<p class="price">'+seoPrice(p)+'</p><a class="btn" href="'+seoEscape(listingPath(p))+'">View listing &amp; add to bag</a>'+fullSetLinks(p)+'<p class="muted">Digital download only. '+(canCheckout?'Secure checkout on the storefront.':'Checkout is temporarily unavailable.')+'</p></div><div><div class="eyebrow">'+seoEscape(p.era+' / '+p.category)+'</div><h1>'+seoEscape(heading)+'</h1>'+productSpecs(p)+'</div></section><section><h2>More '+seoEscape(category.heading.toLowerCase())+'</h2>'+seoCards(related)+seoBrowseLinks()+'</section>';
  return seoPage(title,description,route,body,[product,breadcrumb],image);
 }
 function seoSitemap(){
@@ -2264,7 +2271,11 @@ for(const p of publicListings){
  if(p.id==='spool-201-202-outdoor-set')assert.deepEqual(formats,['SKP','BLEND','FBX','OBJ','MTL','GLB','DXF','PNG','STL','3MF']);
  if(p.id==='amish-shaker-chair')assert(!formats.includes('DXF'));
  if(p.id==='floral-archive')assert.deepEqual(formats,['PNG','SVG']);
- if(p.id==='gold')assert.deepEqual(formats,['SVG','TXT']);
+ if(p.id==='gold'){
+  assert.deepEqual(formats,['SVG','TXT']);
+  assert(page.includes('<h1>Gold Acanthus Ornaments – SVG Vector Artwork</h1>'));
+  assert(page.includes('<title>Gold Acanthus Ornaments – SVG Vector Artwork | Digital Design Supply</title>'));
+ }
 }
 assert(!seoSitemap().includes('/products/marble'));
 assert(seoCategoryPage(seoGroups[2]).includes('Antique Bronze Patio'));
