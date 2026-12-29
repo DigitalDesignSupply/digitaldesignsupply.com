@@ -2409,10 +2409,50 @@ function llmsText(){
 ${sections.filter(([,pages])=>pages.length).map(([title,pages])=>'## '+title+'\n\n'+pages.map(link).join('\n')).join('\n\n')}
 `;
 }
+const layoutCache=new Map();
+const sitemap=require('./sitemap.cjs');
+// Exclude navigation, recommendations, scripts and checkout state. The listing
+// cards on the home and collection pages are rendered client-side, so include
+// their own records too, never the whole embedded shopping bag catalogue.
+function sitemapVersions(){
+ const versions={};
+ function add(route,html,cards){
+  const title=html.match(/<title>[^<]*<\/title>/)?.[0];
+  const description=html.match(/<meta name="description"[^>]*>/)?.[0];
+  const structured=html.match(/<script type="application\/ld\+json">.*?<\/script>/gs);
+  const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1]??html;
+  const content=main.split('<section><h2>More ')[0]
+   .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>|<nav\b[^>]*>[\s\S]*?<\/nav>/gi,'')
+   .replace(/\s+/g,' ').trim();
+  versions[route]=hash(JSON.stringify([title,description,structured,content,cards]));
+ }
+ function shopCards(group){
+  return cardCatalog.filter(p=>p.active&&(!group||p.kind!=='bundle'&&group.filter(p)))
+   .map(p=>[p.id,p.name,p.price,p.desc,p.era,p.material,p.category,p.room,p.priceNote,p.bestValue,
+    p.image,fileCards[p.id],group?modelSource(p):'',fullSetLinks(p)]);
+ }
+ add('/',storefront('',null,true),shopCards());
+ add('/custom-request',require('./custom.cjs').form);
+ for(const g of seoCollections)add(g.path,storefront(g.path.slice(1),null,true),shopCards(g));
+ for(const g of seoGroups)add(g.path,seoCategoryPage(g));
+ for(const g of [comparison,comparison.warehouse])add(g.path,seoComparisonPage(g));
+ add(licence.path,licencePage());
+ add(changelog.path,changelogPage());
+ for(const p of publicListings)add(productPath(p),seoProductPage(p,true));
+ return versions;
+}
+const versions=sitemapVersions();
+const {pages:sitemapPages}=sitemap.changes(require('./sitemap-history.json'),versions);
+module.exports.versions=versions;
+
 function seoSitemap(){
  const pages=[...seoCollections,...infoPages,...listingPages];
  const routes=['/','/custom-request',...pages.map(g=>g.path)];
- return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(r=>'<url><loc>'+seoEscape(storeDomain+r)+'</loc></url>').join('')+'</urlset>';
+ const entries=routes.map(route=>{
+  const date=sitemapPages[route]?.lastmod;
+  return '<url><loc>'+seoEscape(storeDomain+route)+'</loc>'+(date?'<lastmod>'+date+'</lastmod>':'')+'</url>';
+ });
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+entries.join('')+'</urlset>';
 }
 function seoRobots(){return 'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /checkout/\nDisallow: /download\nDisallow: /recover\nDisallow: /webhooks/\nSitemap: '+storeDomain+'/sitemap.xml\n'}
 
@@ -2423,11 +2463,11 @@ function catalogueFile(type,body){
  return {type,body,etag};
 }
 const catalogueFiles=new Map([
+ [sitemap.keyPath,catalogueFile('text/plain',sitemap.key)],
  ['/sitemap.xml',catalogueFile('application/xml',seoSitemap())],
  ['/llms.txt',catalogueFile('text/plain',llmsText())]
 ]);
 
-const layoutCache=new Map();
 function storefront(collection='',productId=null,canCheckout=enabled()){
  const items=collection?publicListings.filter(p=>p.kind!=='bundle'&&shopCollection(p)===collection):[];
  const useTiles=tileCollections.has(collection);
@@ -3402,7 +3442,17 @@ for(const suffix of ['','/']){
   const other=xml?['/','/custom-request',...infoPages.map(g=>g.path)]:['/#shop',changelog.path,comparison.path,comparison.warehouse.path,licence.path];
   assert.deepEqual(urls.sort(),[...expected,...other].map(route=>storeDomain+route).sort(),path);
   assert.equal(new Set(urls).size,urls.length,path);
-  if(!xml){
+  if(xml){
+   assert.deepEqual(Object.keys(versions).map(route=>storeDomain+route).sort(),urls);
+   for(const [route,{lastmod}] of Object.entries(sitemapPages)){
+    if(lastmod)assert.match(lastmod,/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/);
+    const entry='<loc>'+storeDomain+route+'</loc>'+(lastmod?'<lastmod>'+lastmod+'</lastmod>':'');
+    assert(text.includes(entry+'</url>'),route);
+   }
+   const proof=await fetch(base+sitemap.keyPath);
+   assert.equal(proof.status,200);
+   assert.equal(await proof.text(),sitemap.key);
+  }else{
    assert(text.startsWith('# Digital Design Supply\n'));
    const bundles=text.split('\n## Bundles\n\n')[1]?.split('\n## ')[0]||'';
    for(const p of publicListings)assert.equal(bundles.includes(']('+storeDomain+productPath(p)+')'),p.kind==='bundle',p.id);

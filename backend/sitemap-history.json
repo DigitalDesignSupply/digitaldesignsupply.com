@@ -1,0 +1,301 @@
+{
+  "pages": {
+    "/": {
+      "lastmod": "2026-12-29T05:35:23Z",
+      "digest": "386ba274d30496bb4066e0d6d4cbea3a07c376c1b285f84cce06a423d22ae077"
+    },
+    "/custom-request": {
+      "lastmod": "2026-12-29T04:59:58Z",
+      "digest": "76506ed5c60f9126dee4dd98e5b188565763a3bfba15d41551ea33449cae9fdd"
+    },
+    "/chairs": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "154214ab054c5c318336204a1cb65914fcfe2efd5935bb056bbd567fabd3fe1a"
+    },
+    "/sofas": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "560c625e1b182a24e1209903220c885475ae781345ce1b1f7cc7cf779be24c4d"
+    },
+    "/tables": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "c3f79db78f6513fcb0dbaa2dd0bb59f4833297092d6beae9988b9a3e96c26fef"
+    },
+    "/bookcases": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "5e7743099d766e65bede8deecab3601f70be1c3b3537e5cb3cbba167b5d71d76"
+    },
+    "/decorative-details": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "b8320882f60b3a4b8717d5028198f802661af3f194098d0b48e044625a3451f1"
+    },
+    "/3d-furniture": {
+      "lastmod": "2026-12-29T03:01:10Z",
+      "digest": "28d5656b58ff38b017638392b51e294e7278e342ac83baab538493d164b5c9e3"
+    },
+    "/set-design-assets": {
+      "lastmod": "2026-12-29T05:35:23Z",
+      "digest": "5c3b18e94237e43dce3828b2df7031d72410f46b1f58d1f829fa4239f3a86e93"
+    },
+    "/landscape-design-assets": {
+      "lastmod": "2026-12-29T03:01:10Z",
+      "digest": "96a6dd24b7a37b5003e94dbce16285244bd91610e638c684edd9b10e93dff3ab"
+    },
+    "/cad-drafting-assets": {
+      "lastmod": "2026-12-29T03:01:10Z",
+      "digest": "c81e064f480e815696a7aa7b979d39447d1a0abccebbb3267bc4015abb32f9e5"
+    },
+    "/compare-3d-furniture": {
+      "lastmod": "2026-12-29T03:16:38Z",
+      "digest": "236072adaad0a31434ccbfcfe68fa4b587522c040d1ad188c5bea874b891751e"
+    },
+    "/3d-warehouse-vs-coordinated-furniture-packs": {
+      "lastmod": "2026-12-29T03:16:38Z",
+      "digest": "050dc03da3eef284774601eca51a7da1c5f73e19a6c0c39a1db3529eea23cc09"
+    },
+    "/licence-and-refunds": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
+    },
+    "/changelog": {
+      "lastmod": "2026-12-29T05:35:23Z",
+      "digest": "98a45b4f2d139a2dc763d3250be552f31eb15ccadf1fa29e64946d530b6fc285"
+    },
+    "/products/gullsudare-pendant-shade": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "7b03b57800d13f552712b5042b727ba03dcd50de5fcc8d414670d32a337f304f"
+    },
+    "/products/low-arm-sectional-with-chaise": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "d41745addd0c4db0a289c8668d2e9d23eca0e5443138e9fd6a2c4976cdbf9571"
+    },
+    "/products/blue-velvet-chaise": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "70ff5fc2ebd7686f63962ec13b6dd798aae168f787773cdc194fc98bfd11a245"
+    },
+    "/products/chestnut-chesterfield-armchair": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "910c55b0e079a802106a484e478d4a6fa0e4d88148d8b57e844556c1450595a5"
+    },
+    "/products/chestnut-chesterfield-loveseat": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "5bf6477d1071f4eb8bca1b72ce790de81ddfed9edc22e281f3202890c3a5edf8"
+    },
+    "/products/chestnut-chesterfield-sofa": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "0d7cc2aea020ee328c6bba598a4c8c90db724295eb1cbcefd5ff1caca71cd214"
+    },
+    "/products/chestnut-chesterfield-set": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "bd9357ae9a25d639a6d1a90958d7ef53329d0c53ac5f831d6cb27eff12ba0873"
+    },
+    "/products/spool-201-202-outdoor-set": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "75729918ad96dc9c7fb760b7b1ec1653c17afc7bbcb4a362a6a831fccf917148"
+    },
+    "/products/double-scroll-corbel": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "94441f7da34e508caec6503c9d9ea1df57748fa4ddd07ce96b085a891f866b87"
+    },
+    "/products/oval-scroll-cartouche": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "64d87d3b00e919249148c5babe79280e299a6e284d3b13c7e90edb57e1c0429e"
+    },
+    "/products/carved-scroll-pilaster-capital": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "fa383da0cfff54cd1422b51728031d1e31dd339e2f4785b01b893ab27f69bcab"
+    },
+    "/products/corinthian-leaf-capital": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "2412cffeb85495fddcaf22ade0b2f6c72f11256139a8825e5f6e2affeb89ac43"
+    },
+    "/products/ball-top-newel-post": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "e3043e75cb2e661f0950f2c4b2e4cf1de68b41527f17b60567290875d4655746"
+    },
+    "/products/red-oak-box-newel-post": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "71fd98e28a3a9ebac993d35b3732ea7f1587c013f53ee915b661136f0f9d2606"
+    },
+    "/products/flat-cap-oak-newel-post": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "b8c96df45f594e480fb3ccea1c54f4d662ca7f055c844cb9c780f9e2ff7e9d1d"
+    },
+    "/products/barley-twist-oak-newel-post": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "95551ef17e7b4046a0b40451752eea39970eb08e5730ce5a83a37279ce0cfa07"
+    },
+    "/products/cherry-slat-bookcase": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "ecd20adf5261ef96ff661994ab1538623794de67067d23a5a024e553f4f4290c"
+    },
+    "/products/staggered-grid-bookcase": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "b65ee6a8d5a2b3782b398731f97af7b94b43a395892442143dee65fced89c92d"
+    },
+    "/products/eight-bay-walnut-bookcase": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "187baf87522206165df7b05bd78066d1d88534c1bf32b46c878636d6b71397bb"
+    },
+    "/products/geometric-half-moon-bookcase-set": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "4802f45850421427373a54f2199f7db6993a62856e0f35bea023441ea1b4558d"
+    },
+    "/products/sunmory-tree-bookcase": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "0618408e8ebb8453acbe8a7baae10dc81eb0fbc2567efa0762aeffb0c771ab3a"
+    },
+    "/products/antinomia-dining-table": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "49aa6d699af92b81b154e779e4b66d0c2e823ec832eb07c6db078b206e6ea6ea"
+    },
+    "/products/lyncohome-walnut-lift-top-coffee-table": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "5558467cc98ecf7bed44425ec4120477a844c8d20372c6572383eb2a9c852440"
+    },
+    "/products/corvus-oval-dining-table": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "58eb9f554117d6e7f788f6830771be5f2bf1d1a5a724df304661a98e767907ba"
+    },
+    "/products/antique-bronze-patio-table": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "07b2b612308c4b195530bc3acfe726c85e43b871b249dd28e3facceb677ac6e6"
+    },
+    "/products/carver-round-nero-dining-table": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "a99969b08d080e91de35469d9149ba269a47c51a504b78a66c94a71fbc761bfa"
+    },
+    "/products/carver-round-teak-dining-table": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "1406eb16022d82f91db579634d31187478dd950e33f46e459f4acf4ff82a9eab"
+    },
+    "/products/spool-201-outdoor-lounge-chair": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "1895c0abf2b72d28c90f62eff06a5bbf6c3f57a221a32c1c5ddeaeeaac3879be"
+    },
+    "/products/antique-bronze-patio-chair": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "7350f41036a4c59d172833cb14c47c52ec5e2a0d83038e68bf187bc2267074d4"
+    },
+    "/products/antique-bronze-patio-dining-set": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "d935ee39ab6dce29711ae77b5e6f1edd9477e617558662ca3b84854eada0b777"
+    },
+    "/products/spool-202-outdoor-sofa": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "a73abea54e875712e089766985098d61bf42db59435ed1418a41088cada0e9ae"
+    },
+    "/products/flows-3-seater-outdoor-sofa": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "13044307e310081a7d9d60f3d338057eb8f1bb8e7ceac488731e0c31fe3164a2"
+    },
+    "/products/stone-gray-cloud-sectional-with-ottoman": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "af8f011d59eae1288e601bcc54c0a16441d5efa03c84413d2183c96e17bd11af"
+    },
+    "/products/cognac-tufted-mid-century-sofa": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "31926bb6d1f5a564b84dd1de15399f6639ce0793c0542e77a2e881a006b3bac6"
+    },
+    "/products/cognac-leather-rolled-arm-sofa": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "bdb450e865d4e316d5f96b2df0fa3486285190bc3d4c9b70a72ba4661ac21936"
+    },
+    "/products/caramel-tufted-mid-century-armchair": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "83d4770824374a3d4ab0172464338f7c0727a739b1728d1475f0ba2b3737f657"
+    },
+    "/products/black-quilted-executive-chair": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "8e65f9e6956585c0fd9e7389ddbd6d0b48b73f0277c442616c25e6a8a6129946"
+    },
+    "/products/dark-mahogany-bentwood-chair": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "423ec081c723fe77df60431a33bc406f03936ccd80bd09e86b4ed0d276a7c5ba"
+    },
+    "/products/cognac-leather-rolled-arm-club-chair": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "84787e634e74b864259ce5445e523baa59e9c57de3c461c64aaf85b5c9c9452c"
+    },
+    "/products/victorian-cane-back-armchair": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "f734f90a232c011b19362b44316be25fc1d9d6dc1a0c993846ab2043436cc063"
+    },
+    "/products/burgundy-wingback-chair": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "04088c7a7c78f9d19966382bcd1c4009b4916a5197a76640ce42485b61397f09"
+    },
+    "/products/amish-shaker-chair": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "6c669db7d7aacdaa3ec3dd9f30f72cafbbb67f2bfe878310e12fde36e594fb0c"
+    },
+    "/products/floral-archive": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "83005732f009bc44d5de5b6ca5c5065b54803292cb8469449c63b9cd8092a966"
+    },
+    "/products/gold": {
+      "lastmod": "2026-12-29T14:08:28Z",
+      "digest": "7cad26e8aad97ff02c352c47444c8637f50a341afc24c024aaae268591bd39df"
+    }
+  },
+  "pending": [
+    "/",
+    "/custom-request",
+    "/chairs",
+    "/sofas",
+    "/tables",
+    "/bookcases",
+    "/decorative-details",
+    "/3d-furniture",
+    "/set-design-assets",
+    "/landscape-design-assets",
+    "/cad-drafting-assets",
+    "/compare-3d-furniture",
+    "/3d-warehouse-vs-coordinated-furniture-packs",
+    "/licence-and-refunds",
+    "/changelog",
+    "/products/gullsudare-pendant-shade",
+    "/products/low-arm-sectional-with-chaise",
+    "/products/blue-velvet-chaise",
+    "/products/chestnut-chesterfield-armchair",
+    "/products/chestnut-chesterfield-loveseat",
+    "/products/chestnut-chesterfield-sofa",
+    "/products/chestnut-chesterfield-set",
+    "/products/spool-201-202-outdoor-set",
+    "/products/double-scroll-corbel",
+    "/products/oval-scroll-cartouche",
+    "/products/carved-scroll-pilaster-capital",
+    "/products/corinthian-leaf-capital",
+    "/products/ball-top-newel-post",
+    "/products/red-oak-box-newel-post",
+    "/products/flat-cap-oak-newel-post",
+    "/products/barley-twist-oak-newel-post",
+    "/products/cherry-slat-bookcase",
+    "/products/staggered-grid-bookcase",
+    "/products/eight-bay-walnut-bookcase",
+    "/products/geometric-half-moon-bookcase-set",
+    "/products/sunmory-tree-bookcase",
+    "/products/antinomia-dining-table",
+    "/products/lyncohome-walnut-lift-top-coffee-table",
+    "/products/corvus-oval-dining-table",
+    "/products/antique-bronze-patio-table",
+    "/products/carver-round-nero-dining-table",
+    "/products/carver-round-teak-dining-table",
+    "/products/spool-201-outdoor-lounge-chair",
+    "/products/antique-bronze-patio-chair",
+    "/products/antique-bronze-patio-dining-set",
+    "/products/spool-202-outdoor-sofa",
+    "/products/flows-3-seater-outdoor-sofa",
+    "/products/stone-gray-cloud-sectional-with-ottoman",
+    "/products/cognac-tufted-mid-century-sofa",
+    "/products/cognac-leather-rolled-arm-sofa",
+    "/products/caramel-tufted-mid-century-armchair",
+    "/products/black-quilted-executive-chair",
+    "/products/dark-mahogany-bentwood-chair",
+    "/products/cognac-leather-rolled-arm-club-chair",
+    "/products/victorian-cane-back-armchair",
+    "/products/burgundy-wingback-chair",
+    "/products/amish-shaker-chair",
+    "/products/floral-archive",
+    "/products/gold"
+  ]
+}
