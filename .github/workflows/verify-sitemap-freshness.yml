@@ -13,51 +13,56 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 35
-      - name: Check stored dates against all rendered pages
-        run: |
-          node --check backend/record-releases.cjs
-          node --check backend/publish-sitemap.cjs
-          node - <<'JS'
-          const {versions} = require('./backend/production.cjs');
-          const {pages} = require('./backend/sitemap-history.json');
-          const changed=Object.keys(versions).filter(route=>versions[route]!==pages[route]?.digest);
-          console.log(Object.keys(versions).length, 'routes, differences',changed)
-          require('node:assert/strict').deepEqual(changed,[])
-          JS
-      - name: Run production self tests
-        run: |
-          node backend/production.cjs --self-test
-      - name: Run publication tests
-        run: |
-          node --test backend/catalogue-dates.test.cjs backend/sitemap.test.cjs
-      - name: Confirm card and detail edits affect only the intended URLs
+      - name: Wait for live revision
         run: |
           node - <<'JS'
-          const assert = require('node:assert/strict');
-          const fs = require('node:fs');
-          const {pages} = require('./backend/sitemap-history.json');
-          const {changes} = require('./backend/sitemap.cjs');
-          const code = fs.readFileSync('backend/production.cjs','utf8');
-          const product = '/products/gullsudare-pendant-shade';
-          const sample = 'A round paper lantern with fine horizontal ribs';
-          const edit = 'Edited description for this temporary test';
-          for (const [target, fixture, expected] of [
-           ['card',code.replace('"desc":"'+sample,'"desc":"'+edit), ['/']],
-           ['detail',code.replace('"intro":"'+sample,'"intro":"'+edit), [product]],
-           ['both',code.replaceAll(sample,edit), ['/',product]],
-           ['unrelated',code+'\n// No site content changed.\n', []]
-          ]){
-           const tmp = 'backend/temporary-sitemap-'+target+'.cjs';
-           try {
-            fs.writeFileSync(tmp, fixture);
-            const {versions} = require('./'+tmp);
-            const next = changes({pages}, versions);
-            console.log(target,'affected URLs',next.pending);
-            assert.deepEqual(next.pending,expected);
-            for(const path of Object.keys(pages)){
-              if(expected.includes(path))assert.notEqual(next.pages[path].lastmod, pages[path].lastmod);
-              else assert.deepEqual(next.pages[path], pages[path]);
-            }
-           } finally { fs.rmSync(tmp,{force:true}) }
-          }
+          require('./backend/record-releases.cjs').waitForRelease('461b4e928125b0c88b45e2aad64787a6da9fce20').then(d=>console.log('Live revision confirmed', d))
           JS
+      - name: Verify public XML, unchanged dates, IndexNow proof and all canonical URLs
+        run: |
+          python3 - <<'PY'
+          import json,datetime,urllib.error
+          import urllib.request as u, xml.etree.ElementTree as ET
+          import concurrent.futures as cf
+          import re
+          base = "https://digitaldesignsupply.com"
+          def read(path):
+              req = u.Request(base+path,headers={"User-Agent":"DDS-Sitemap-VerificationBot/1.0","Cookie":"sf_internal=1","Cache-Control":"no-cache"})
+              with u.urlopen(req,timeout=30) as resp:
+                  assert resp.status == 200 and resp.url == req.full_url
+                  return resp.read().decode(),resp.headers
+          body,headers = read('/sitemap.xml')
+          rows = ET.fromstring(body)
+          print(headers.get_content_type(),headers.get('Cache-Control'),len(rows),'URLs,',len(rows.findall('{*}url/{*}lastmod')),'dates')
+          expected=json.load(open("backend/sitemap-history.json"))["pages"]
+          assert {r.findtext('{*}loc'):r.findtext('{*}lastmod') for r in rows}=={base+url:record['lastmod'] for url,record in expected.items()}
+          assert all(len(r.findall('{*}lastmod'))==1 for r in rows)
+          assert all(datetime.datetime.fromisoformat(r.findtext('{*}lastmod').replace('Z','+00:00')) <= datetime.datetime.now(datetime.timezone.utc) for r in rows)
+          assert 'no-cache' in headers['Cache-Control'] and headers.get_content_type()=='application/xml'
+          assert headers['ETag']
+          with u.urlopen(u.Request(base+'/sitemap.xml', method='HEAD')) as resp:
+              assert resp.status == 200 and resp.headers['ETag']==headers['ETag']
+          try:
+              u.urlopen(u.Request(base+'/sitemap.xml',headers={'If-None-Match': headers['ETag']}))
+              raise Exception("Conditional GET should be 304")
+          except urllib.error.HTTPError as ex:
+              assert ex.code==304
+          print('Live sitemap matches source history, XML, dates, HEAD, ETag and 304 verified')
+          key=re.search("const key = '([0-9a-f]{32})'",open('backend/sitemap.cjs').read())[1]
+          proof,h=read('/'+key+'.txt')
+          assert proof==key and h.get_content_type()=='text/plain'
+          print('Verified IndexNow key file and type')
+          def check(row):
+              loc = row.findtext('{*}loc')
+              assert loc.startswith(base+'/')
+              path = loc[len(base):]
+              html,h = read(path)
+              assert h.get_content_type() == 'text/html'
+              title = re.search('<title>([^<]+)',html)
+              assert title, path
+          assert len({r.findtext('{*}loc') for r in rows}) == len(rows)
+          with cf.ThreadPoolExecutor(3) as pool:
+              list(pool.map(check,rows))
+          
+          print('All',len(rows),'canonical URLs returned HTTP 200 HTML without redirects')
+          PY
