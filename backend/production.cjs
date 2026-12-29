@@ -1922,7 +1922,7 @@ const seoGroups=[
  {path:'/cad-drafting-assets',title:'CAD Furniture Drawings & 2D Design Assets',heading:'CAD and drafting assets',description:'Explore furniture packs with DXF CAD views and transparent PNGs for technical drafting, presentation and visualization.',intro:'Move between presentation and technical documentation with matching CAD and image assets. These furniture packs list DXF drawings and digital images as included formats. Check the exact views, dimensions and scale on each product page.',filter:p=>p.category==='Furniture'&&/\bDXF\b/i.test(p.desc||'')}
 ];
 const comparison=require('./furniture-comparison.cjs');
-const seoGuides=[...seoGroups,comparison,licence];
+const seoGuides=[...seoGroups,comparison,comparison.warehouse,licence];
 const compareLink=`<a class="compare-link" href="${comparison.path}" aria-label="${seoEscape(comparison.heading)}">
  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12l-3-3m3 9H2l3 3"/></svg>Compare</a>`;
 const homeLink=`<a class="home-link" href="/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 2l9 8v11h-6v-7H9v7H3Z"/></svg>Home</a>`;
@@ -2185,13 +2185,14 @@ function licencePage(){
  return seoPage(licence.heading+' | Digital Design Supply',description,licence.path,body,[],'',css);
 }
 
-function seoComparisonPage(){
+function seoComparisonPage(guide=comparison){
  const chair=seoById.get(CHESTNUT_ARMCHAIR.id);
- const {body,schema}=comparison.render({
+ const {groups,previews}=productSpecs(chair,'data');
+ const {body,schema=[]}=guide.render({
   chair,chairPath:productPath(chair),price:seoPrice(chair),setPrice:seoPrice(seoById.get(CHESTNUT_SET.id)),
-  previews:productSpecs(chair,'data').previews,escape:seoEscape
+  previews,formats:includedFormats(groups),skp:downloadDetails[chair.id].skp,escape:seoEscape
  });
- return seoPage(comparison.title,comparison.description,comparison.path,body,schema,seoImage(chair),comparison.css);
+ return seoPage(guide.title,guide.description,guide.path,body,schema,seoImage(chair),comparison.css);
 }
 function seoCategoryPage(group){
  const items=publicListings.filter(group.filter);
@@ -2338,7 +2339,7 @@ if(['GET','HEAD'].includes(req.method)){
   res.writeHead(200,h);
   if(req.method==='HEAD')return res.end();
   if(group===licence)return res.end(licencePage());
-  if(group===comparison)return res.end(seoComparisonPage());
+  if(group===comparison||group===comparison.warehouse)return res.end(seoComparisonPage(group));
   return res.end(group?seoCategoryPage(group):seoProductPage(product,isEnabled()));
  }
 }
@@ -2546,9 +2547,11 @@ for(const html of [testHomeHtml,...seoCollections.map(c=>storefront(c.path.slice
  if(html.includes('id="modal"'))assert(html.includes(homeLink+'<div id="modalContent">'));
 }
 assert(testHomeHtml.match(/<section class="hero">[\s\S]*?<\/section>/)[0].includes('href="'+comparison.path+'"'));
-assert(seoDirectory('').includes('href="'+comparison.path+'"'));
-assert(seoSitemap().includes('<loc>'+storeDomain+comparison.path+'</loc>'));
-assert(analyticsScript().includes(JSON.stringify(comparison.path)));
+for(const guide of [comparison,comparison.warehouse]){
+ assert(seoDirectory('').includes('href="'+guide.path+'"'));
+ assert(seoSitemap().includes('<loc>'+storeDomain+guide.path+'</loc>'));
+ assert(analyticsScript().includes(JSON.stringify(guide.path)));
+}
 const homeBlocks=readSchema(testHomeHtml);
 assert.deepEqual(homeBlocks.map(x=>x['@type']),['WebSite','Organization']);
 const [site,org]=homeBlocks;
@@ -3067,6 +3070,19 @@ for(const suffix of ['','/']){
  assert(html.includes('href="'+productPath(CHESTNUT_ARMCHAIR)+'"'));
  assert(html.includes(seoPrice(CHESTNUT_ARMCHAIR))&&html.includes('3dsky')&&html.includes('TurboSquid'));
  assert(!hasCompareNav(html));
+ assert(html.includes('href="'+comparison.warehouse.path+'"'));
+ const table=html.match(/<table class="formats"[^>]*>[\s\S]*?<\/table>/)[0];
+ const rows=[...table.matchAll(/<tr><th scope="row">([^<]+)[\s\S]*?<\/th>(.*?)<\/tr>/g)];
+ const cellsFor=html=>[...html.matchAll(/<td>(.*?)<\/td>/g)].map(m=>m[1].replace(/<[^>]*>/g,''));
+ assert.deepEqual(rows.map(([,name,cells])=>[name,...cellsFor(cells)]),[
+  ['Price',seoPrice(CHESTNUT_ARMCHAIR),'$7','$9'],
+  ['SKP','Yes','Not listed','Not listed'],
+  ['BLEND','Yes','Not listed','Yes'],
+  ['FBX','Yes','Not listed','Yes'],
+  ['OBJ','Yes','Yes','Yes'],
+  ['DXF','Yes','Not listed','Not listed'],
+  ['PNG','Yes','Not listed','Not listed']
+ ]);
  const [faq]=readSchema(html);
  assert.equal(faq['@type'],'FAQPage');
  assert(faq.mainEntity.length>0);
@@ -3077,6 +3093,23 @@ for(const suffix of ['','/']){
   assert(html.includes('<summary>'+seoEscape(q.name)+'</summary><p>'+seoEscape(q.acceptedAnswer.text)+'</p>'));
  }
  const head=await fetch(base+comparison.path,{method:'HEAD'});
+ assert.equal(head.status,200);
+ assert.equal(await head.text(),'');
+}
+{
+ const guide=comparison.warehouse;
+ const response=await fetch(base+guide.path);
+ assert.equal(response.status,200);
+ const html=await response.text();
+ assertHomeNav(html);
+ assert(hasLicenceFooter(html)&&hasCompareNav(html));
+ assert(html.includes('<link rel="canonical" href="'+storeDomain+guide.path+'">'));
+ assert(html.includes('<h1>'+guide.heading+'</h1>'));
+ assert(html.includes('href="'+productPath(CHESTNUT_ARMCHAIR)+'"'));
+ assert(html.includes('$0')&&html.includes(seoPrice(CHESTNUT_ARMCHAIR)));
+ assert(html.includes('PNG')&&html.includes('DXF')&&html.includes('href="/#reading-room"'));
+ assert.doesNotMatch(html,retiredOffer);
+ const head=await fetch(base+guide.path,{method:'HEAD'});
  assert.equal(head.status,200);
  assert.equal(await head.text(),'');
 }
