@@ -16,12 +16,13 @@ jobs:
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           dist=node_modules/@heycatch/sdk/dist
-          grep -A140 '^interface HeyCatchConfig' $dist/shared*.d.ts | head -150
-          head -120 $dist/server.d.ts
-          grep -iE 'before_send|person_properties|url.?filter|filter.?url|optOutCapturingByDefault|requestBatching|current_url|sanitize|^function init\(' $dist/index.js | cut -c1-190 | tail -60
-          grep -iE 'require\(|server event|fetch\(|abort|timeout|tracing' $dist/server.cjs | cut -c1-190 | head -50
-          node -e 'const {analytics}=require("@heycatch/sdk"); analytics.init({projectKey:"hck_pk_XmpBQKlJVE8epobdXVntGoeuNFZpN2w1"});console.log(Object.keys(analytics))'
-          curl -fsSL "https://esm.sh/@heycatch/sdk@0.8.6/es2022/sdk.mjs" > "$RUNNER_TEMP/sdk.mjs"
-          wc -c "$RUNNER_TEMP/sdk.mjs" "$dist/server.cjs"
-          head -c 180 "$RUNNER_TEMP/sdk.mjs"
-          tail -c 520 "$RUNNER_TEMP/sdk.mjs"
+          grep -B6 -A18 -E 'interface HeyCatchCapturedEvent|type HeyCatchBeforeSend|interface ServerTrackOptions' $dist/shared*.d.ts
+          node -e 'const sdk=require("@heycatch/sdk"); console.log("HeyCatch target",sdk.STAGE,sdk.SDK_VERSION,sdk.TRACING_HEADERS);if(sdk.STAGE!=="prod")process.exit(1)'
+          node - <<'JS'
+          const fs=require('node:fs');
+          const b=fs.readFileSync('node_modules/@heycatch/sdk/dist/index.js','utf8');
+          const s=fs.readFileSync('node_modules/@heycatch/sdk/dist/server.cjs','utf8');
+          for(const [data,label,n] of [[b,'optOutCapturingByDefault',450],[b,'beforeSend',380],[b,'X-HeyCatch-Session-Id',300],[s,'X-HeyCatch-Session-Id',300],[s,'requestTimeout',100]]) {
+            for (const m of Array.from(data.matchAll(new RegExp(label,'gi'))).slice(-4)) console.log(data.slice(m.index-n,m.index+n).replace(/hck_[A-Za-z0-9_]+/g,'REDACTED'))
+          }
+          JS
