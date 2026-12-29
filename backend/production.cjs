@@ -2236,9 +2236,13 @@ function seoPage(title,desc,route,body,structured,image='',pageCss=''){
  const head=seoHead(title,desc,storeDomain+route,image,[].concat(structured).map(seoJson).join(''));
  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/dds-mark.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'+head+'<style>'+brandCss+pageCss+'</style>'+specStyle+seoStyles+'</head><body class="seo-page"><div class="topline">Digital design assets created by designers, for designers.</div><header><a class="brand" href="/" aria-label="Digital Design Supply home"><img src="/dds-logo.svg" width="588" height="112" alt="Digital Design Supply"></a>'+shopNavigation('<a class="nav" href="/#shop">Shop collections</a>',route!==comparison.path)+'</header><main>'+body+'</main><footer>Digital Design Supply · Digital downloads, not physical products<br>'+footerLinks+independentNotice+'</footer>'+analyticsNotice+'<script src="/analytics-page.js" defer></script></body></html>';
 }
-// Record the first successful storefront release (America/New_York), including
-// bundle IDs under packs. Resolve names and links from the active catalogue only.
-const catalogueReleases=require('./catalogue-releases.json');
+// Show new entries as soon as this build is served. The publisher saves the
+// same date in Git only after the public storefront serves this revision.
+const {addReleases,releaseDay}=require('./catalogue-dates.cjs');
+const catalogue={packs:publicListings.map(p=>p.id),collections:seoCollections.map(g=>g.path)};
+const catalogueDay=releaseDay();
+const catalogueReleases=addReleases(require('./catalogue-releases.json'),catalogue,catalogueDay);
+module.exports={catalogue};
 const releaseDate=new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'UTC'});
 function changelogPage(){
  const description='See when new furniture packs, decorative details and collections were added to Digital Design Supply. Open a listing to check the files included.';
@@ -2503,6 +2507,10 @@ if(['GET','HEAD'].includes(req.method)){
  if(group||product){
   if(req.method==='GET'&&!internalTraffic(req))event('store_view');
   const h={...headers,'Content-Type':'text/html; charset=utf-8'};
+  if(group===changelog&&req.method==='HEAD'){
+   h['X-Catalogue-Day']=catalogueDay;
+   if(process.env.RENDER_GIT_COMMIT)h['X-Catalogue-Revision']=process.env.RENDER_GIT_COMMIT;
+  }
   if(!browser)h['Set-Cookie']='sf_prod='+crypto.randomBytes(32).toString('hex')+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800';
   res.writeHead(200,h);
   if(req.method==='HEAD')return res.end();
@@ -3293,7 +3301,7 @@ for(const suffix of ['','/']){
  }
  const paths=[...entries.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]);
  const expected=[...publicListings.map(productPath),...seoCollections.map(g=>g.path)];
- assert.deepEqual(paths.sort(),expected.sort(),'Add every public pack and collection once in catalogue-releases.json');
+ assert.deepEqual(paths.sort(),expected.sort(),'Every live listing and collection must appear exactly once');
  const redirect=await fetch(base+changelog.path+'/',{redirect:'manual'});
  assert.equal(redirect.status,301);
  assert.equal(redirect.headers.get('location'),changelog.path);
@@ -3308,6 +3316,10 @@ for(const suffix of ['','/']){
  for(const path of [changelog.path,'/llms.txt']){
   const head=await fetch(base+path,{method:'HEAD'});
   assert.equal(head.status,200);
+  if(path===changelog.path){
+   assert.equal(head.headers.get('x-catalogue-day'),catalogueDay);
+   assert.equal(head.headers.get('x-catalogue-revision'),process.env.RENDER_GIT_COMMIT||null);
+  }
   assert.equal(await head.text(),'');
  }
 }
