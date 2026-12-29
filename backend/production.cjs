@@ -2131,14 +2131,15 @@ function licencePage(){
    <dl>
     <div><dt>Personal projects</dt><dd>Use the files in your own models, mood boards, renderings and drawings.</dd></div>
     <div><dt>Client projects</dt><dd>Use the assets in paid design work. You can send clients finished plans, elevations, renderings and presentations.</dd></div>
-    <div><dt>Studio work</dt><dd>Use the files on studio projects and share the finished work with your team. If several designers need the source files, <a href="/feedback">ask us about shared access</a>.</dd></div>
+    <div><dt>Studio work</dt><dd>Use the files on studio projects and share the finished work with your team. We don’t currently offer multi-user access.</dd></div>
    </dl>
    <p>Don’t resell or redistribute the ZIP or any files inside it. Don’t use the models or drawings as fabrication plans.</p>
   </section>
   <section>
    <h2>Refunds and re-downloads</h2>
    <p><strong>${importPromise}</strong></p>
-   <p>The private link in your receipt or on your confirmation page works for <strong>${maxAge/86400} days after checkout</strong>. You can download again on another device. Save a copy before the link expires.</p>
+   <p>Each purchase is tied to the email address used at checkout. Anyone with access to that inbox can download the files using the private link in the receipt.</p>
+   <p>The link also appears on your confirmation page. It works across devices for <strong>${maxAge/86400} days after checkout</strong>. Save a copy before it expires.</p>
    <p>For a fix, a refund or help with an expired link, <a href="/feedback">use our feedback form</a>. Describe the problem under “How was your visit?” Add your email and order details under “More details.” Leave out card numbers and private links.</p>
   </section>
   <section>
@@ -3052,6 +3053,8 @@ assert.equal(termsResponse.status,200);
 const termsHtml=await termsResponse.text();
 assert.equal(termsHtml.match(/<section>/g).length,3);
 assert(termsHtml.includes(importPromise)&&termsHtml.includes(maxAge/86400+' days after checkout'));
+assert(termsHtml.includes('email address used at checkout')&&termsHtml.includes('Anyone with access to that inbox can download the files'));
+assert(termsHtml.includes('We don’t currently offer multi-user access.')&&!termsHtml.includes('ask us about shared access'));
 assert(termsHtml.includes('href="/feedback"'));
 assert.equal((await fetch(base+licence.path,{method:'HEAD'})).status,200);
 for(const page of [testChairsHtml,testSofasHtml,testHomeHtml,await (await fetch(base+'/feedback')).text(),await (await fetch(base+'/recover')).text()]){
