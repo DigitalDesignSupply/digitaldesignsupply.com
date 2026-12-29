@@ -2198,20 +2198,28 @@ function seoCategoryPage(group){
  const breadcrumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:storeDomain+'/'},{'@type':'ListItem',position:2,name:group.heading,item:storeDomain+group.path}]};
  return seoPage(group.title+' | Digital Design Supply',group.description,group.path,'<section class="panel"><h1>'+seoEscape(group.heading)+'</h1><p>'+seoEscape(group.intro)+'</p>'+seoCards(items)+'<h2>Browse other design assets</h2>'+seoBrowseLinks()+'</section>',breadcrumbs);
 }
-function seoProductPage(p,canCheckout){
- const category=seoCollections.find(g=>g.filter(p))||seoGroups.find(g=>g.path===(p.room==='Outdoor'?'/landscape-design-assets':p.category==='Furniture'?'/3d-furniture':'/set-design-assets'));
- const {intro,groups}=productSpecs(p,'data');
- const {heading,title}=productPageTitles(p);
- const image=seoImage(p),route=productPath(p),description=seoDescription(p,intro);
+const formatList=new Intl.ListFormat('en-US');
+function productSchema(p,canCheckout,{intro,groups}=productSpecs(p,'data'),image=seoImage(p)){
+ const formats=includedFormats(groups);
+ const url=storeDomain+productPath(p);
  const product={
-  '@context':'https://schema.org','@type':'Product',name:p.name,description:intro,
-  sku:p.id,category:p.category,brand:{'@type':'Brand',name:organization.name},url:storeDomain+route,
-  additionalProperty:includedFormats(groups).map(value=>({'@type':'PropertyValue',name:'Included format',value})),
-  offers:{'@type':'Offer',url:storeDomain+route,price:Number(p.price),priceCurrency:'USD',
+  '@context':'https://schema.org','@type':'Product',name:p.name,
+  description:formats.length?intro+' File formats include '+formatList.format(formats)+'.':intro,
+  sku:p.id,category:p.category,brand:{'@type':'Brand',name:organization.name},url,
+  additionalProperty:formats.map(value=>({'@type':'PropertyValue',name:'Included format',value})),
+  offers:{'@type':'Offer',url,price:Number(p.price),priceCurrency:'USD',
    availability:'https://schema.org/'+(canCheckout?'InStock':'OutOfStock'),
    seller:{'@type':'Organization','@id':organization['@id'],name:organization.name}}
  };
  if(image)product.image=[storeDomain+image];
+ return product;
+}
+function seoProductPage(p,canCheckout){
+ const category=seoCollections.find(g=>g.filter(p))||seoGroups.find(g=>g.path===(p.room==='Outdoor'?'/landscape-design-assets':p.category==='Furniture'?'/3d-furniture':'/set-design-assets'));
+ const specs=productSpecs(p,'data');
+ const {heading,title}=productPageTitles(p);
+ const image=seoImage(p),route=productPath(p),description=seoDescription(p,specs.intro);
+ const product=productSchema(p,canCheckout,specs,image);
  const breadcrumb={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:storeDomain+'/'},{'@type':'ListItem',position:2,name:category.heading,item:storeDomain+category.path},{'@type':'ListItem',position:3,name:p.name,item:storeDomain+route}]};
  const related=publicListings.filter(x=>x.id!==p.id&&category.filter(x)).slice(0,6);
  const body='<p><a href="/">Home</a> / <a href="'+category.path+'">'+seoEscape(category.heading)+'</a></p><section class="panel seo-detail"><div>'+(image?'<img src="'+seoEscape(image)+'" alt="'+seoEscape(p.name+' digital design asset preview')+'">':'')+'<p class="price">'+seoPrice(p)+'</p><a class="btn" href="'+seoEscape(listingPath(p))+'">View listing &amp; add to bag</a>'+fullSetLinks(p)+'<p class="muted">Digital download only. '+(canCheckout?'Secure checkout on the storefront.':'Checkout is temporarily unavailable.')+'</p></div><div><div class="eyebrow">'+seoEscape(p.era+' / '+p.category)+'</div><h1>'+seoEscape(heading)+'</h1>'+productSpecs(p)+'</div></section><section><h2>More '+seoEscape(category.heading.toLowerCase())+'</h2>'+seoCards(related)+seoBrowseLinks()+'</section>';
@@ -2224,7 +2232,8 @@ function seoSitemap(){
 function seoRobots(){return 'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /checkout/\nDisallow: /download\nDisallow: /recover\nDisallow: /webhooks/\nSitemap: '+storeDomain+'/sitemap.xml\n'}
 
 const testLayouts=process.argv.includes('--self-test')?new Map():null;
-function storefront(collection='',productId=null){
+function storefront(collection='',productId=null,canCheckout=enabled()){
+ const items=collection?publicListings.filter(p=>p.kind!=='bundle'&&shopCollection(p)===collection):[];
  const layoutKey=collection+':'+enabled();
  let raw=testLayouts?.get(layoutKey);
  if(!raw){
@@ -2251,7 +2260,6 @@ function storefront(collection='',productId=null){
  .replace("$('products').innerHTML=list.length?list.map(p=>","$('products').innerHTML=displayCount?collectionCards(grouped.groups)+list.map(p=>")
  .replace('No collections match these filters.','No items match these filters.').replace('function detail(id){',()=>productSpecs.toString()+'\nfunction detail(id){').replace('<p>${esc(p.desc)}</p>${members.length?',()=>'${productSpecs(p)}${members.length?').replace('const image=p=>',"const image=p=>"+storefrontCatalog.filter(p=>p.active&&(p.id===LOW_ARM_SECTIONAL.id||p.id===BLUE_CHAISE.id||p.room==='Millwork'||p.id.startsWith('chestnut-chesterfield-'))&&Object.hasOwn(SOFA_ART,p.image)).map(p=>"p?.id==="+JSON.stringify(p.id)+"?"+JSON.stringify(p.image)+":").join('')+"p?.id==='lyncohome-walnut-lift-top-coffee-table'?'/preview/lyncohome-walnut-lift-top-coffee-table-reference.jpg':p?.id==='cherry-slat-bookcase'?'/preview/cherry-slat-bookcase-reference.jpg':p?.id==='staggered-grid-bookcase'?'/preview/staggered-grid-bookcase-reference.jpg':p?.id==='eight-bay-walnut-bookcase'?'/preview/eight-bay-walnut-bookcase-reference.jpg':p?.id==='geometric-half-moon-bookcase-set'?'/preview/geometric-half-moon-bookcase-set-reference.jpg':p?.id==='sunmory-tree-bookcase'?"+JSON.stringify(SUNMORY.image)+":p?.id==='spool-201-202-outdoor-set'?'/preview/spool-201-202-outdoor-set.jpg':p?.id==='spool-202-outdoor-sofa'?'/preview/spool-202-outdoor-sofa-reference.jpg':p?.id==='"+FLOWS.id+"'?"+JSON.stringify(FLOWS.image)+":p?.id==='carver-round-nero-dining-table'?'/preview/carver-round-nero-dining-table-reference.jpg':p?.id==='carver-round-teak-dining-table'?'/preview/carver-round-teak-dining-table-reference.jpg':p?.id==='"+ANTINOMIA.id+"'?"+JSON.stringify(ANTINOMIA.image)+":p?.id==='"+CORVUS.id+"'?"+JSON.stringify(CORVUS.image)+":p?.id==='"+PATIO_TABLE.id+"'?"+JSON.stringify(PATIO_TABLE.image)+":p?.id==='"+SPOOL201.id+"'?"+JSON.stringify(SPOOL201.image)+":p?.id==='"+PATIO_CHAIR.id+"'?"+JSON.stringify(PATIO_CHAIR.image)+":p?.id==='"+PATIO_LISTING.id+"'?"+JSON.stringify(PATIO_LISTING.image)+":p?.id==='"+CARAMEL_LISTING.id+"'?"+JSON.stringify(CARAMEL_LISTING.image)+":p?.id==='"+EXECUTIVE_LISTING.id+"'?"+JSON.stringify(EXECUTIVE_LISTING.image)+":p?.id==='"+SECTIONAL_LISTING.id+"'?"+JSON.stringify(SECTIONAL_LISTING.image)+":p?.id==='"+TUFTED_LISTING.id+"'?"+JSON.stringify(TUFTED_LISTING.image)+":p?.id==='"+SOFA_LISTING.id+"'?"+JSON.stringify(SOFA_LISTING.image)+":"+JSON.stringify(Object.keys(BRANDED_PREVIEW))+".includes(p?.id)?'/preview/branded/'+p.id+'.svg?v=dds1':['gold','marble'].includes(p?.id)?'/preview/catalog/'+p.id+'.webp':").replace("${live?'Continue to checkout':'Checkout coming soon'} ↗",'Checkout').replace("${live?'Taxes may apply at checkout.':'Preview only. No payments or downloads are available yet.'}",'USD · digital downloads after verified checkout.');
  if(collection){
-  const items=storefrontCatalog.filter(p=>p.active&&p.kind!=='bundle'&&shopCollection(p)===collection);
   raw=raw.replace('<div class="grid" id="products"></div>',grid=>items.length?
     '<div class="collection-layout">'+collectionMenu(items,title)+grid+'</div>':grid);
   raw=raw.replace('<body>','<body class="collection-page '+collection+'-page">').replace(/<section class="hero">[\s\S]*?<\/section>/,'').replace('<title>Digital Design Supply | Digital design assets created by designers, for designers.</title>','<title>'+title+' | Digital Design Supply</title>').replace('<meta name="description" content="Digital design assets created by designers, for designers.">','<meta name="description" content="Shop individual digital ' +singular+' models, drafting views and 3D design assets at Digital Design Supply.">').replace('href="#" aria-label="Digital Design Supply home"','href="/" aria-label="Digital Design Supply home"').replace('<a href="#shop">Collections</a>','<a href="/#shop">Collections</a>').replace('<a href="#bundles">Bundles</a>','<a href="/#bundles">Bundles</a>').replace('<a href="#about">About</a>','<a href="/#about">About</a>').replace('<div class="section-head"><h2>Shop collections</h2>','<a class="collection-back" href="/#shop">← All collections</a><div class="section-head"><h1>'+title+'</h1>').replaceAll('Search assets','Search '+title.toLowerCase());
@@ -2288,12 +2296,13 @@ function storefront(collection='',productId=null){
  let decorated=sharing.decorate(raw,productId);
  const product=seoById.get(productId);
  if(product){
-  decorated=decorated.replace(/<link rel="canonical" href="[^"]*">/,()=>'<link rel="canonical" href="'+storeDomain+productPath(product)+'">');
+  decorated=decorated.replace(/<link rel="canonical" href="[^"]*">/,()=>'<link rel="canonical" href="'+storeDomain+productPath(product)+'">'+seoJson(productSchema(product,canCheckout)));
  }else{
   const canonical=storeDomain+'/'+collection;
   const title=collection==='decorative-details'?'Decorative Details & Architectural Ornaments | Digital Design Supply':collection==='bookcases'?'3D Bookcase Models for SketchUp & Blender | Digital Design Supply':collection==='tables'?'3D Table Models for SketchUp & Blender | Digital Design Supply':collection==='chairs'?'3D Chair Models for SketchUp & Blender | Digital Design Supply':collection==='sofas'?'3D Sofa Models for SketchUp & Blender | Digital Design Supply':'3D Models, CAD & Set Design Assets | Digital Design Supply';
   const description=collection==='decorative-details'?'Shop decorative architectural details, pilaster capitals, cartouches, millwork and ornaments, with coordinated 3D models, CAD and image assets where included.':collection==='bookcases'?'Explore bookcase and bookshelf models for SketchUp and Blender with matching scaled CAD drawings and transparent PNG views.':collection==='tables'?'Shop dining and outdoor table models for SketchUp and Blender with scaled CAD drawings and transparent PNG views.':collection==='chairs'?'Shop digital dining, office, living room and outdoor chair models, with matching CAD and PNG views where included.':collection==='sofas'?'Shop digital sofa and sectional 3D furniture models for rendering, concept development and drafting.':'Shop coordinated 3D furniture models, scenic and set design assets, CAD drawings, textures and transparent images for theatre, film and landscape visualization.';
-  const extra=productId?'<meta name="robots" content="noindex, follow">':collection?seoJson(website):homeSchema;
+  let extra=productId?'<meta name="robots" content="noindex, follow">':collection?seoJson(website):homeSchema;
+  if(collection&&!productId)extra+=items.map(p=>seoJson(productSchema(p,canCheckout))).join('');
   decorated=decorated.replace(/<title>[^<]*<\/title><meta name="description" content="[^"]*">/,()=>!productId?seoHead(title,description,canonical,'',extra):'<title>'+seoEscape(title)+'</title><meta name="description" content="'+seoEscape(description)+'"><link rel="canonical" href="'+canonical+'">'+extra);
  }
  return decorated;
@@ -2392,7 +2401,7 @@ if(['GET','HEAD'].includes(req.method)&&['/','/chairs','/chairs/','/sofas','/sof
  if(flag==='1'||flag==='0'){res.writeHead(303,{...headers,Location:u.pathname,'Set-Cookie':'sf_internal='+flag+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age='+(flag==='1'?31536000:0)});return res.end()}
  if(req.method==='GET'&&!internalTraffic(req))event('store_view');const h={...headers,'Content-Type':'text/html; charset=utf-8'};if(!browser)h['Set-Cookie']='sf_prod='+crypto.randomBytes(32).toString('hex')+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800';res.writeHead(200,h);
  if(req.method==='HEAD')return res.end();
- const html=storefront(u.pathname.split('/')[1],u.searchParams.get('product'));
+ const html=storefront(u.pathname.split('/')[1],u.searchParams.get('product'),isEnabled());
  return res.end(u.pathname==='/'&&isConfigured()?promo.withDeliveries(html,deliveries.current()):html)}
 if(req.method==='GET'&&u.pathname==='/recover.js'){res.writeHead(200,{...headers,'Content-Type':'application/javascript'});return res.end("const t=location.hash.slice(1);history.replaceState(null,'','/recover');if(t)fetch('/api/recover',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:t})}).then(async r=>{const d=await r.json();if(r.ok)location.replace(d.url);else document.getElementById('recovery-status').textContent='This order link is invalid, expired, or temporarily unavailable.'}).catch(()=>{document.getElementById('recovery-status').textContent='Recovery temporarily unavailable. Reopen your original private link to retry.'});")}
 if(req.method==='GET'&&u.pathname==='/recover')return page(res,200,'<div class="eyebrow">Order access</div><h1>Recover your downloads</h1><p id="recovery-status">Open the private link from your original order confirmation or receipt to access your files.</p><script src="/recover.js" defer></script><a href="/">Back to shop</a>');
@@ -2547,17 +2556,28 @@ assert.equal(site.publisher['@id'],org['@id']);
 assert.equal(org.name,'Digital Design Supply');
 assert.equal(org.logo,storeDomain+'/dds-logo.svg');
 assert(org.sameAs.length>0&&org.sameAs.every(url=>new URL(url).protocol==='https:'));
-assert.deepEqual(readSchema(testChairsHtml).map(x=>x['@type']),['WebSite']);
+const collectionProducts=new Map();
+for(const group of seoCollections){
+ const [siteBlock,...products]=readSchema(storefront(group.path.slice(1),null,true));
+ assert.deepEqual(siteBlock,website);
+ const listed=publicListings.filter(p=>p.kind!=='bundle'&&group.filter(p));
+ assert.deepEqual(products.map(p=>p.sku),listed.map(p=>p.id),group.path);
+ for(const product of products)collectionProducts.set(product.sku,product);
+}
+assert.deepEqual(readSchema(storefront('chairs','marble')),[]);
 for(const p of publicListings){
  const page=seoProductPage(p,true),url=storeDomain+productPath(p);
  assertHomeNav(page);
  assert(hasCompareNav(page));
  assert(page.includes('href="'+url+'"'));
  assert(seoSitemap().includes(url));
- assert(storefront(shopCollection(p),p.id).includes('<link rel="canonical" href="'+url+'">'));
+ const shared=storefront(shopCollection(p),p.id,true);
+ assert(shared.includes('<link rel="canonical" href="'+url+'">'));
  const blocks=readSchema(page);
  assert.deepEqual(blocks.map(x=>x['@type']),['Product','BreadcrumbList']);
  const [product]=blocks;
+ assert.deepEqual(readSchema(shared),[product],p.id);
+ if(shopCollection(p)&&p.kind!=='bundle')assert.deepEqual(collectionProducts.get(p.id),product,p.id);
  assert.equal(product.url,url);
  assert.equal(product.name,p.name);
  const card=fileCards[p.id];
@@ -2571,12 +2591,17 @@ for(const p of publicListings){
   assert(card.includes('OBJ + MTL'),p.id);
   assert(card.includes('PNG')&&/front/i.test(card),p.id);
  }
- assert(page.includes('<p>'+seoEscape(product.description)+'</p>'));
+ const {intro}=productSpecs(p,'data');
+ assert(page.includes('<p>'+seoEscape(intro)+'</p>'));
+ assert(product.description.startsWith(intro),p.id);
+ assert.equal(product.offers['@type'],'Offer');
+ assert.equal(product.offers.url,url);
  assert.equal(product.offers.price,p.price);
  assert.equal(product.offers.priceCurrency,'USD');
  assert.equal(product.offers.seller['@id'],org['@id']);
  const formats=product.additionalProperty.map(row=>row.value);
  assert(formats.length>0&&new Set(formats).size===formats.length,p.id);
+ assert(product.description.slice(intro.length).includes(formatList.format(formats)),p.id);
  if(p.id==='spool-201-202-outdoor-set')assert.deepEqual(formats,['SKP','BLEND','FBX','OBJ','MTL','GLB','DXF','PNG','STL','3MF']);
  if(p.id==='amish-shaker-chair')assert(!formats.includes('DXF'));
  if(p.id==='floral-archive')assert.deepEqual(formats,['PNG','SVG']);
