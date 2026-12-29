@@ -1847,7 +1847,33 @@ const storefrontCatalog=[
 ].filter(p=>!['metal-bundle','railings','sample','london','victorian-bundle'].includes(p.id)).map(p=>hiddenIds.has(p.id)?{...p,active:false}:['floral-archive','gold'].includes(p.id)?{...p,price:9}:p)
  .map(p=>shopCollection(p)?{...p,room:productRoom(p)}:p);
 const independentNotice='<aside style="max-width:78ch;margin:20px auto 0;padding:16px 0 0;border-top:1px solid currentColor;font-size:13px;line-height:1.55;text-align:left"><strong>Independent Design Resources</strong><p style="margin:6px 0">Digital Design Supply independently creates digital models and design resources for visualization, concept development, rendering and drafting.</p><p style="margin:6px 0">We reference products, manufacturers and retailers to help you identify and source physical items. Digital Design Supply is not affiliated with, sponsored by or endorsed by the manufacturers or retailers we reference.</p>All third-party trademarks and other intellectual property belong to their respective owners.</aside>';
-const storeTemplate=(template.slice(0,seedStart)+JSON.stringify(storefrontCatalog).replaceAll('<','\\u003c')+template.slice(seedEnd)).replace(/<button\b[^>]*data-open="sample"[^>]*>[^<]*<\/button>/g,'');
+function cardPriceNote(p){
+ if(p.id==='gold')return 'Get all 20 SVG ornaments as individual files and on one sheet.';
+ if(p.id==='floral-archive')return 'One purchase includes all 24 wallpapers in both PNG and SVG.';
+ if(p.id==='amish-shaker-chair')return 'Get the 3D model, five PNG views and textures in one download.';
+ const {groups}=productSpecs(p,'data');
+ const formats=includedFormats(groups);
+ if(!['SKP','PNG','DXF'].every(f=>formats.includes(f)))return '';
+ const transparent=groups.some(([,rows])=>rows.some(([label,detail])=>label==='PNG'&&/transparent/i.test(detail)));
+ const views=transparent?'transparent views':'PNG views';
+ return p.kind==='bundle'
+  ? 'One purchase includes the 3D model, '+views+' and CAD for each piece.'
+  : 'Buy once and get the 3D model, '+views+' and CAD from the same geometry.';
+}
+// Compare the savings shown on the cards in cents, using only pieces sold individually.
+function bestValueBundle(listings){
+ const prices=new Map(listings.filter(p=>p.active&&p.kind!=='bundle').map(p=>[p.id,Math.round(p.price*100)]));
+ let best=null,largestSaving=0;
+ for(const p of listings){
+  if(!p.active||p.kind!=='bundle'||!p.members.every(id=>prices.has(id)))continue;
+  const saving=p.members.reduce((sum,id)=>sum+prices.get(id),0)-Math.round(p.price*100);
+  if(saving>largestSaving){best=p;largestSaving=saving}
+ }
+ return best;
+}
+const bestBundle=bestValueBundle(storefrontCatalog);
+const cardCatalog=storefrontCatalog.map(p=>p.active?{...p,priceNote:cardPriceNote(p),bestValue:p===bestBundle}:p);
+const storeTemplate=(template.slice(0,seedStart)+JSON.stringify(cardCatalog).replaceAll('<','\\u003c')+template.slice(seedEnd)).replace(/<button\b[^>]*data-open="sample"[^>]*>[^<]*<\/button>/g,'');
 
 const publicTemplate=storeTemplate.replace('</footer>','<div class="shell">'+independentNotice+'</div></footer>');
 const promo=require('./promo.cjs');
@@ -2809,6 +2835,21 @@ const sample=PRODUCTS.sample;assert(paid({...s,amount_total:0,metadata:{...s.met
 const audited=activeAuditItems();assert(audited.length>0);assert(audited.every(p=>validCart({ids:[p.id],requestId:crypto.randomUUID()})));assert(!audited.some(p=>['marble','deco-wallpaper','london','frame','crest'].includes(p.id)));assert(audited.some(p=>p.id==='carved-scroll-pilaster-capital'));assert(!audited.some(p=>p.id==='metal-bundle'));assert(audited.some(p=>p.id==='gold'));assert(!seoSitemap().includes('/products/metal-bundle'));assert(itemsFor(['marble','deco-wallpaper']));
 assert(!validCart({ids:['invalid'],requestId:crypto.randomUUID()}));assert(!validCart({ids:['frame'],requestId:crypto.randomUUID()}));assert(!validCart({ids:['crest'],requestId:crypto.randomUUID()}));assert(itemsFor(['frame','crest']));assert(!validCart({ids:['floral','floral'],requestId:crypto.randomUUID()}));assert(!validCart({ids:['floral'],requestId:crypto.randomUUID()}));assert(!validCart({ids:['wallpaper-bundle'],requestId:crypto.randomUUID()}));assert(!validCart({ids:['textures'],requestId:crypto.randomUUID()}));assert(!validCart({ids:['marble'],requestId:crypto.randomUUID()}));assert(itemsFor(['marble']));assert(!validCart({ids:['deco-wallpaper','metal-bundle'],requestId:crypto.randomUUID()}));assert(!validCart({ids:['deco-wallpaper'],requestId:crypto.randomUUID()}));assert(!validCart({ids:['deco-bundle'],requestId:crypto.randomUUID()}));assert(!validCart({ids:['lamps'],requestId:crypto.randomUUID()}));for(const retired of ['deco','georgian','ornament','victorian']){assert(!validCart({ids:[retired],requestId:crypto.randomUUID()}));assert(itemsFor([retired]));}assert(!validCart({ids:['victorian-bundle'],requestId:crypto.randomUUID()}));assert(itemsFor(['lamps','victorian-bundle']));assert(validCart({ids:['gold'],requestId:crypto.randomUUID()}));assert(itemsFor(['deco-wallpaper','deco-bundle']));
 const browserListings=JSON.parse(testHomeHtml.split('const SEED=')[1].split('; const live=')[0]);
+assert.deepEqual(browserListings.filter(p=>p.bestValue).map(p=>p.id),bestBundle?[bestBundle.id]:[]);
+const bundlePieces=[SPOOL201,SPOOL202,CHESTNUT_ARMCHAIR,CHESTNUT_LOVESEAT,CHESTNUT_SOFA];
+assert.equal(bestValueBundle([...bundlePieces,SPOOL_SET,CHESTNUT_SET]),CHESTNUT_SET);
+assert.equal(bestValueBundle([...bundlePieces,SPOOL_SET,{...CHESTNUT_SET,price:8.97}]),SPOOL_SET);
+assert.equal(bestValueBundle([SPOOL_SET,SPOOL201]),null);
+assert.equal(bestValueBundle([...bundlePieces,SPOOL_SET,{...CHESTNUT_SET,active:false}]),SPOOL_SET);
+for(const p of browserListings.filter(p=>p.active)){
+ assert(p.priceNote,'Missing price note for '+p.id);
+ const formats=includedFormats(productSpecs(p,'data').groups);
+ assert.equal(p.priceNote.includes('CAD'),formats.includes('DXF'),p.id);
+}
+for(const html of [testHomeHtml,testChairsHtml,testSofasHtml,testTablesHtml]){
+ assert(html.includes('<strong>${price(p.price)}</strong></div>${priceNote(p)}'));
+ assert(html.includes('</span>${priceNote(p)}<div class="bundle-actions">'));
+}
 for(const id of ['metal-bundle','railings','sample','london','victorian-bundle']){assert(!browserListings.some(p=>p.id===id));assert(!validCart({ids:[id],requestId:crypto.randomUUID()}));assert(itemsFor([id]));}
 for(const id of ['marble','frame','crest','floral','wallpaper-bundle','textures','deco-wallpaper','deco-bundle','lamps','deco','georgian','ornament','victorian']){
  assert.equal(browserListings.find(item=>item.id===id)?.active,false);
