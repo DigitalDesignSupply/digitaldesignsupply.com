@@ -2042,6 +2042,11 @@ const organization={
  description:'Digital Design Supply sells downloadable 3D models, transparent PNG views and scaled CAD drawings for theatre, film, interiors and landscape visualization.',
  sameAs:['https://www.instagram.com/digitaldesignsupply/','https://www.pinterest.com/stagefolddigitalassets/','https://x.com/digidessupply']
 };
+// The seven-day limit applies to download links. Publish the storewide guarantee by URL.
+const returnPolicy={
+ '@type':'MerchantReturnPolicy','@id':storeDomain+licence.path+'#refunds',
+ merchantReturnLink:storeDomain+licence.path
+};
 const website={'@context':'https://schema.org','@type':'WebSite',name:organization.name,url:organization.url};
 const homeSchema=seoJson({...website,publisher:{'@id':organization['@id']}})+seoJson(organization);
 
@@ -2315,7 +2320,7 @@ function licencePage(){
    <p>Don’t resell or redistribute the ZIP or any files inside it. Don’t use the models or drawings as fabrication plans.</p>
   </section>
   <section>
-   <h2>Refunds and re-downloads</h2>
+   <h2 id="refunds">Refunds and re-downloads</h2>
    <p><strong>${importPromise}</strong></p>
    <p>Each purchase is tied to the email address used at checkout. Anyone with access to that inbox can download the files using the private link in the receipt.</p>
    <p>The link also appears on your confirmation page. It works across devices for <strong>${maxAge/86400} days after checkout</strong>. Save a copy before it expires.</p>
@@ -2338,7 +2343,8 @@ function licencePage(){
   .terms dt,.terms a{font-weight:650}
   .terms a{text-underline-offset:3px}
   @media(max-width:600px){.terms{font-size:15px}.terms dl>div{display:block}.terms dt{margin-bottom:2px}}`;
- return seoPage(licence.heading+' | Digital Design Supply',description,licence.path,body,[],'',css);
+ const merchant={...organization,hasMerchantReturnPolicy:returnPolicy};
+ return seoPage(licence.heading+' | Digital Design Supply',description,licence.path,body,[merchant],'',css);
 }
 
 function seoComparisonPage(guide=comparison){
@@ -2366,6 +2372,8 @@ function productSchema(p,canCheckout,{intro,groups}=productSpecs(p,'data'),image
   additionalProperty:formats.map(value=>({'@type':'PropertyValue',name:'Included format',value})),
   offers:{'@type':'Offer',url,price:Number(p.price),priceCurrency:'USD',
    availability:'https://schema.org/'+(canCheckout?'InStock':'OutOfStock'),
+   hasMerchantReturnPolicy:{'@id':returnPolicy['@id']},
+   availableDeliveryMethod:'http://purl.org/goodrelations/v1#DeliveryModeDirectDownload',
    seller:{'@type':'Organization','@id':organization['@id'],name:organization.name}}
  };
  if(image)product.image=[storeDomain+image];
@@ -2778,6 +2786,13 @@ assert.equal(site.publisher['@id'],org['@id']);
 assert.equal(org.name,'Digital Design Supply');
 assert.equal(org.logo,storeDomain+'/dds-logo.svg');
 assert(org.sameAs.length>0&&org.sameAs.every(url=>new URL(url).protocol==='https:'));
+const [policyOrg]=readSchema(licencePage());
+assert.equal(policyOrg['@type'],'Organization');
+assert.equal(policyOrg['@id'],org['@id']);
+const policyUrl=storeDomain+licence.path;
+assert.deepEqual(policyOrg.hasMerchantReturnPolicy,{
+ '@type':'MerchantReturnPolicy','@id':policyUrl+'#refunds',merchantReturnLink:policyUrl
+});
 const collectionProducts=new Map();
 for(const group of seoCollections){
  const [siteBlock,...products]=readSchema(storefront(group.path.slice(1),null,true));
@@ -2821,6 +2836,10 @@ for(const p of publicListings){
  assert.equal(product.offers.price,p.price);
  assert.equal(product.offers.priceCurrency,'USD');
  assert.equal(product.offers.seller['@id'],org['@id']);
+ assert.deepEqual(product.offers.hasMerchantReturnPolicy,{'@id':policyOrg.hasMerchantReturnPolicy['@id']},p.id);
+ assert.equal(product.offers.availableDeliveryMethod,'http://purl.org/goodrelations/v1#DeliveryModeDirectDownload',p.id);
+ assert(!('shippingDetails' in product.offers),p.id);
+ assert(!('review' in product)&&!('aggregateRating' in product),p.id);
  const formats=product.additionalProperty.map(row=>row.value);
  assert(formats.length>0&&new Set(formats).size===formats.length,p.id);
  assert(product.description.slice(intro.length).includes(formatList.format(formats)),p.id);
@@ -3534,6 +3553,8 @@ const termsResponse=await fetch(base+licence.path);
 assert.equal(termsResponse.status,200);
 const termsHtml=await termsResponse.text();
 assert.equal(termsHtml.match(/<section>/g).length,3);
+assert(termsHtml.includes('id="refunds"'));
+assert.deepEqual(readSchema(termsHtml),[policyOrg]);
 assert(termsHtml.includes(importPromise)&&termsHtml.includes(maxAge/86400+' days after checkout'));
 assert(termsHtml.includes('email address used at checkout')&&termsHtml.includes('Anyone with access to that inbox can download the files'));
 assert(termsHtml.includes('We don’t currently offer multi-user access.')&&!termsHtml.includes('ask us about shared access'));
