@@ -18,13 +18,14 @@ jobs:
           node --version
           node --check backend/production.cjs
           node --check backend/sharing.cjs
+          node --test backend/sitemap.test.cjs
           node backend/production.cjs --self-test
       - name: Compare HTML and verify browser titles
         shell: bash
         run: |
           set -eo pipefail
           mkdir previous
-          git archive 5bb094266103c035d32a39e13180e4a5db1f6dfb | tar -x -C previous
+          git archive 461b4e928125b0c88b45e2aad64787a6da9fce20 | tar -x -C previous
           for src in backend/production.cjs previous/backend/production.cjs; do
             printf '\nmodule.exports.makeServer=makeServer;\n' >> "$src"
           done
