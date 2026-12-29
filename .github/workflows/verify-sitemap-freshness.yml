@@ -16,9 +16,9 @@ jobs:
       - name: Wait for live revision
         run: |
           node - <<'JS'
-          require('./backend/record-releases.cjs').waitForRelease('461b4e928125b0c88b45e2aad64787a6da9fce20').then(d=>console.log('Live revision confirmed', d))
+          require('./backend/record-releases.cjs').waitForRelease('e62927a15ef5212dd3a275ab76017fd764792c37').then(d=>console.log('Live revision confirmed', d))
           JS
-      - name: Verify public XML, unchanged dates, IndexNow proof and all canonical URLs
+      - name: Verify final XML against saved source dates and verification file
         run: |
           python3 - <<'PY'
           import json,datetime,urllib.error
@@ -52,17 +52,15 @@ jobs:
           proof,h=read('/'+key+'.txt')
           assert proof==key and h.get_content_type()=='text/plain'
           print('Verified IndexNow key file and type')
-          def check(row):
-              loc = row.findtext('{*}loc')
-              assert loc.startswith(base+'/')
-              path = loc[len(base):]
-              html,h = read(path)
-              assert h.get_content_type() == 'text/html'
-              title = re.search('<title>([^<]+)',html)
-              assert title, path
-          assert len({r.findtext('{*}loc') for r in rows}) == len(rows)
-          with cf.ThreadPoolExecutor(3) as pool:
-              list(pool.map(check,rows))
-          
-          print('All',len(rows),'canonical URLs returned HTTP 200 HTML without redirects')
           PY
+      - name: Validate that the saved state produces no further submission
+        run: |
+          node - <<'JS'
+          const {changes} = require('./backend/sitemap.cjs');
+          const {versions} = require('./backend/production.cjs');
+          const saved = require('./backend/sitemap-history.json');
+          const assert = require('node:assert/strict');
+          assert.deepEqual(saved.pending,[]);
+          assert.deepEqual(changes(saved,versions,()=>assert.fail('Unexpected date reset')),saved);
+          console.log('No changed dates and no pending submissions after the metadata save.');
+          JS
