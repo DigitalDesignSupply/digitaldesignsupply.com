@@ -46,12 +46,15 @@ async function publish() {
   const {catalogue} = require('./production.cjs');
   const day = await waitForRelease(GITHUB_SHA);
   const url = `https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/backend/catalogue-releases.json`;
-  const saved = await record(catalogue, day, update => fetch(update ? url : url + '?ref=main', {
+  const api = url => update => fetch(update ? url : url + '?ref=main', {
     method: update ? 'PUT' : 'GET',
     headers: {Authorization: 'Bearer ' + GITHUB_TOKEN, 'Content-Type': 'application/json'},
     body: JSON.stringify(update), signal: AbortSignal.timeout(15000), redirect: 'error'
-  }));
+  });
+  const saved = await record(catalogue, day, api(url));
   console.log('Confirmed storefront revision', GITHUB_SHA, day, saved ? 'Dates saved.' : 'All dates already recorded.');
+  const history = url.replace('catalogue-releases.json', 'sitemap-history.json');
+  await require('./publish-sitemap.cjs').publish(require('./production.cjs').versions, api(history));
 }
 
 if (require.main === module) publish().catch(error => { console.error(error.message); process.exitCode = 1; });
