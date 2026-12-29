@@ -30,7 +30,7 @@ jobs:
           def opening(html):
               main = re.search(r'<main\b[^>]*>(.*?)</main>',html,re.S|re.I)[1]
               paragraph = re.search(r'<p\b[^>]*>(.*?)</p>',main,re.S|re.I)[1]
-              assert re.search(r'</h1>',main,re.I).end() < re.search(r'<p\b',main,re.I).start()
+              assert re.search(r'</h1>',main,re.I).end() <= re.search(r'<p\b',main,re.I).start()
               assert re.match(r'^[^<.?!]+ is [^<.?!]+\.',paragraph)
               return ' '.join(unescape(re.sub('<[^>]*>', '', paragraph)).split())
           def routes(origin):
