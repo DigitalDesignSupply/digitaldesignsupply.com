@@ -30,7 +30,7 @@ jobs:
       - name: Run publication tests
         run: |
           node --test backend/catalogue-dates.test.cjs backend/sitemap.test.cjs
-      - name: Check a single description edit in a temporary copy
+      - name: Confirm card and detail edits affect only the intended URLs
         run: |
           node - <<'JS'
           const assert = require('node:assert/strict');
@@ -38,13 +38,26 @@ jobs:
           const {pages} = require('./backend/sitemap-history.json');
           const {changes} = require('./backend/sitemap.cjs');
           const code = fs.readFileSync('backend/production.cjs','utf8');
-          const tmp = 'backend/temporary-sitemap-test.cjs';
-          try {
-            fs.writeFileSync(tmp, code.replace('A round paper lantern with fine horizontal ribs','Test update to this description'));
+          const product = '/products/gullsudare-pendant-shade';
+          const sample = 'A round paper lantern with fine horizontal ribs';
+          const edit = 'Edited description for this temporary test';
+          for (const [target, fixture, expected] of [
+           ['card',code.replace('"desc":"'+sample,'"desc":"'+edit), ['/']],
+           ['detail',code.replace('"intro":"'+sample,'"intro":"'+edit), [product]],
+           ['both',code.replaceAll(sample,edit), ['/',product]],
+           ['unrelated',code+'\n// No site content changed.\n', []]
+          ]){
+           const tmp = 'backend/temporary-sitemap-'+target+'.cjs';
+           try {
+            fs.writeFileSync(tmp, fixture);
             const {versions} = require('./'+tmp);
             const next = changes({pages}, versions);
-            assert.deepEqual(next.pending, ['/products/gullsudare-pendant-shade']);
-            assert.notEqual(next.pages[next.pending[0]].lastmod, pages[next.pending[0]].lastmod);
-            console.log('Single description change:', next.pending, next.pages[next.pending[0]].lastmod, 'other 58 unchanged.');
-          } finally { fs.rmSync(tmp,{force:true}) }
+            console.log(target,'affected URLs',next.pending);
+            assert.deepEqual(next.pending,expected);
+            for(const path of Object.keys(pages)){
+              if(expected.includes(path))assert.notEqual(next.pages[path].lastmod, pages[path].lastmod);
+              else assert.deepEqual(next.pages[path], pages[path]);
+            }
+           } finally { fs.rmSync(tmp,{force:true}) }
+          }
           JS
