@@ -965,6 +965,19 @@ function analyticsBrowser(campaigns,normalize,referrerCategory,products,guidePat
  }
  window.sfAnalytics=send;
  window.ddsAnalyticsAllowed=()=>!testing&&!disabled();
+ // One exposure per page. GA4 can group faq_view and purchase by session.
+ const faq=location.pathname==='/'&&document.getElementById('faq');
+ if(faq&&!disabled()&&!document.querySelector('meta[name="dds-internal"]')&&'IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   if(document.hidden||!entries.some(e=>e.isIntersecting&&e.intersectionRatio>=0.25))return;
+   observer.disconnect();
+   document.removeEventListener('visibilitychange',observeFaq);
+   emit('faq_view');
+  },{threshold:0.25});
+  function observeFaq(){if(document.hidden)observer.disconnect();else observer.observe(faq)}
+  document.addEventListener('visibilitychange',observeFaq);
+  observeFaq();
+ }
  const button=document.getElementById('sf-analytics-toggle');
  if(button){const label=()=>{button.textContent=disabled()?'Analytics off':'Opt out of analytics'};label();button.addEventListener('click',()=>{try{localStorage.setItem('sf-analytics-off','1')}catch{}pending=[];frame?.remove();frame=null;label()})}
  if(location.pathname==='/checkout/return'){
@@ -2124,7 +2137,53 @@ const returnPolicy={
  merchantReturnLink:storeDomain+licence.path
 };
 const website={'@context':'https://schema.org','@type':'WebSite',name:organization.name,url:organization.url};
-const homeSchema=seoJson({...website,publisher:{'@id':organization['@id']}})+seoJson(organization);
+// Keep the text in the page and the FAQPage answers identical. Only the HTML adds links.
+const homeFaq=[
+ ['What formats are included?',
+  `Formats vary by pack. Each product card lists the files you’ll get. For example, the ${CHESTNUT_ARMCHAIR.name} includes SketchUp (SKP) and Blender (BLEND) models, FBX, OBJ and GLB files, seven transparent PNG views and a scaled DXF with six views.`,
+  CHESTNUT_ARMCHAIR.name,productPath(CHESTNUT_ARMCHAIR)],
+ ['Can I use a pack in a client project?',
+  'Yes. You can use a pack in paid design work and send your client finished plans, elevations, renderings and presentations. Don’t share or resell the ZIP or the files inside it. You can’t use the models or drawings as fabrication plans. We don’t offer multi-user access.'],
+ ["What happens if a file won't import?",
+  importPromise+' Use the feedback form to tell us which file you tried, what software you used and what went wrong.',
+  'feedback form','/feedback'],
+ ['How do refunds work?',
+  'To request a refund for an import or texture problem, open the feedback form. Describe the problem under “How was your visit?” and add your email and order details under “More details.” Leave out card numbers and private links.',
+  'feedback form','/feedback'],
+ ['Do you ship physical items?',
+  `No. We sell digital downloads only. The private link on your confirmation page and in your email receipt works across devices for ${maxAge/86400} days after checkout. Save a copy before it expires. If the link has expired, use the feedback form for help.`,
+  'feedback form','/feedback'],
+ ['How do custom requests work?',
+  'Use the custom request form to send a reference link or image, specifications, formats, views and your deadline. Each item costs $15–$50 depending on size, detail and turnaround. We’ll email you an exact price and confirm whether we can meet your deadline. There’s no upfront payment. When the files are ready, we’ll email you a link to pay and download them.',
+  'custom request form','/custom-request']
+];
+const homeSchema=seoJson({...website,publisher:{'@id':organization['@id']}})+seoJson(organization)+seoJson({
+ '@context':'https://schema.org','@type':'FAQPage',
+ mainEntity:homeFaq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))
+});
+const faqSection=`<section id="faq" class="shell section" aria-labelledby="faq-title">
+ <div><h2 id="faq-title">Frequently asked questions</h2>${licenceLink}</div>
+ <div>${homeFaq.map(([name,text,label,href])=>{
+  const answer=seoEscape(text);
+  const linked=href?answer.replace(seoEscape(label),`<a href="${seoEscape(href)}">${seoEscape(label)}</a>`):answer;
+  return `<details><summary>${seoEscape(name)}</summary><p>${linked}</p></details>`;
+ }).join('\n')}</div>
+</section>`;
+const faqStyle=`<style>
+#faq{display:grid;grid-template-columns:2fr 3fr;gap:clamp(24px,5vw,72px);scroll-margin-top:112px;padding-block:28px 12px}
+#faq h2{max-width:14ch}
+#faq details{border-top:1px solid var(--line)}
+#faq details:last-child{border-bottom:1px solid var(--line)}
+#faq summary{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 5px;cursor:pointer;list-style:none;font-size:clamp(16px,1.3vw,19px);font-weight:650;line-height:1.35}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary::after{content:"";flex:none;width:8px;height:8px;margin-right:4px;border:solid var(--teal);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#faq details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+#faq summary:hover{color:var(--teal);background:var(--surface)}
+#faq summary:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+#faq p{max-width:68ch;margin:0 5px 20px;line-height:1.65;color:#425149}
+#faq p a{color:var(--teal);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+@media(max-width:760px){#faq{grid-template-columns:1fr;gap:12px}#faq h2{max-width:none}}
+</style>`;
 
 // Use the same file rows as the listing. Bundles group extensions together,
 // and some OBJ rows list the accompanying MTL file in the detail column.
@@ -2703,6 +2762,10 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
   const title=collectionTitles[collection]||socialTitle;
   const description=collection==='light-fixtures'?'Browse pendant lamps, floor lamps, desk lamps and pendant shades for SketchUp and Blender. Each lighting model includes transparent PNG views and scaled CAD drawings.':collection==='decorative-details'?'Shop decorative architectural details, pilaster capitals, cartouches, millwork and ornaments, with coordinated 3D models, CAD and image assets where included.':collection==='bookcases'?'Explore bookcase and bookshelf models for SketchUp and Blender with matching scaled CAD drawings and transparent PNG views.':collection==='tables'?'Shop dining and outdoor table models for SketchUp and Blender with scaled CAD drawings and transparent PNG views.':collection==='chairs'?'Shop digital dining, office, living room and outdoor chair models, with matching CAD and PNG views where included.':collection==='sofas'?'Shop digital sofa and sectional 3D furniture models for rendering, concept development and drafting.':'Shop coordinated 3D furniture models, scenic and set design assets, CAD drawings, textures and transparent images for theatre, film and landscape visualization.';
   let extra=productId?'<meta name="robots" content="noindex, follow">':collection?seoJson(website):homeSchema;
+  if(!collection&&!productId){
+   extra+=faqStyle;
+   decorated=decorated.replace('</main>',()=>faqSection+'</main>');
+  }
   if(collection&&!productId)extra+=items.map(p=>seoJson(productSchema(p,canCheckout))).join('');
   decorated=decorated.replace(/<title>[^<]*<\/title><meta name="description" content="[^"]*">/,()=>!productId?seoHead({title,socialTitle},description,canonical,'',extra):'<title>'+seoEscape(title)+'</title><meta name="description" content="'+seoEscape(description)+'"><link rel="canonical" href="'+canonical+'">'+extra);
  }
@@ -2808,7 +2871,7 @@ if(req.method==='GET'&&u.pathname==='/dds-measure'){
  if(e.source!==parent||e.origin!==location.origin||(!diagnostic&&localStorage.getItem('sf-analytics-off')==='1'))return;
  const {name,data}=e.data||{};
  if(diagnostic&&(!data?.debug_mode||name==='purchase'))return;
- if(['dds_tag_test','page_view','view_item','add_to_cart','begin_checkout','purchase','file_download'].includes(name))tag('event',name,data);
+ if(['dds_tag_test','page_view','faq_view','view_item','add_to_cart','begin_checkout','purchase','file_download'].includes(name))tag('event',name,data);
  });
  const script=document.createElement('script');script.src='https://www.googletagmanager.com/gtag/js?id='+id;if(diagnostic)script.onload=()=>parent.postMessage('dds-loaded',location.origin);document.head.append(script);
  parent.postMessage('dds-ready',location.origin);
@@ -3042,8 +3105,23 @@ for(const guide of [comparison,comparison.warehouse]){
  assert(analyticsScript().includes(JSON.stringify(guide.path)));
 }
 const homeBlocks=readSchema(testHomeHtml);
-assert.deepEqual(homeBlocks.map(x=>x['@type']),['WebSite','Organization']);
-const [site,org]=homeBlocks;
+assert.deepEqual(homeBlocks.map(x=>x['@type']),['WebSite','Organization','FAQPage']);
+const [site,org,faq]=homeBlocks;
+assert.equal(faq['@context'],'https://schema.org');
+assert.equal(faq.mainEntity.length,6);
+assert(testHomeHtml.includes(faqSection+'</main>'+feedbackInvite));
+const faqRows=[...faqSection.matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/g)];
+assert.equal(faqRows.length,faq.mainEntity.length);
+for(const [i,q] of faq.mainEntity.entries()){
+ assert.equal(q['@type'],'Question');
+ assert.equal(q.acceptedAnswer['@type'],'Answer');
+ assert.equal(faqRows[i][1],seoEscape(q.name));
+ assert.equal(faqRows[i][2].replace(/<\/?a\b[^>]*>/g,''),seoEscape(q.acceptedAnswer.text));
+}
+assert(faqSection.includes(importPromise)&&faqSection.includes(maxAge/86400+' days after checkout'));
+for(const url of [licence.path,'/feedback','/custom-request'])assert(faqSection.includes('href="'+url+'"'));
+assert(!testChairsHtml.includes('id="faq"'));
+assert(!storefront('',STOCKHOLM.id).includes('id="faq"'));
 assert.equal(site.publisher['@id'],org['@id']);
 assert.equal(org.name,'Digital Design Supply');
 assert.equal(org.logo,storeDomain+'/dds-logo.svg');
