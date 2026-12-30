@@ -1,4 +1,4 @@
-/* Homepage and Chairs. Keep the visible navigation above section links. */
+/* Homepage, Chairs and Outdoor Furniture. Keep the visible navigation above section links. */
 @media (max-width:760px) {
   .nav .brand {display:flex;align-items:center;min-height:44px}
   .nav .website-share {width:44px;height:44px}
@@ -18,28 +18,36 @@
 @media (max-width:480px) {
   /* Give the file list the whole card width. Pair the preview with its
      name and price, then put both actions immediately below them. */
-  body.chairs-page #shop {padding-top:8px}
+  body:is(.chairs-page,.outdoor-furniture-page) #shop {padding-top:8px}
   .chairs-page .collection-back {float:right}
-  .chairs-page #shop .section-head {justify-content:flex-start;gap:10px;min-height:44px}
-  .chairs-page .collection-intro {margin-bottom:6px}
-  .chairs-page .collection-intro:last-of-type {margin-bottom:0}
-  .chairs-page .collection-layout {gap:8px}
-  .chairs-page #products {grid-template-columns:minmax(0,1fr);gap:16px}
-  .chairs-page .product {
+  .outdoor-furniture-page .collection-back {float:left;position:relative;z-index:1}
+  .outdoor-furniture-page #shop .section-head {display:block;padding-top:44px;position:relative}
+  .outdoor-furniture-page #shop .section-head h1 {font-size:clamp(26px,8.6vw,36px)}
+  .outdoor-furniture-page #count {position:absolute;top:0;right:0;line-height:44px}
+  :is(.chairs-page,.outdoor-furniture-page) #shop .section-head {justify-content:flex-start;gap:10px;min-height:44px}
+  :is(.chairs-page,.outdoor-furniture-page) .collection-intro {margin-bottom:6px}
+  :is(.chairs-page,.outdoor-furniture-page) .collection-intro:last-of-type {margin-bottom:0}
+  :is(.chairs-page,.outdoor-furniture-page) .collection-layout {gap:8px}
+  :is(.chairs-page,.outdoor-furniture-page) #products {grid-template-columns:minmax(0,1fr);gap:16px}
+  :is(.chairs-page,.outdoor-furniture-page) .product {
     display:grid;grid-template-columns:42% minmax(0,1fr);
     column-gap:12px;padding:12px;
   }
-  .chairs-page .product .cardbody {display:contents}
-  .chairs-page .cardbody > * {grid-column:1/-1}
-  .chairs-page .product .image {
+  :is(.chairs-page,.outdoor-furniture-page) .product .cardbody {display:contents}
+  :is(.chairs-page,.outdoor-furniture-page) .cardbody > * {grid-column:1/-1}
+  :is(.chairs-page,.outdoor-furniture-page) .product .image {
     grid-column:1;grid-row:1/3;align-self:center;
     border:1px solid var(--line);border-radius:7px
   }
-  .chairs-page .cardbody .share-row {grid-column:2;grid-row:1}
-  .chairs-page .cardbody .prodmeta {grid-column:2;grid-row:2}
-  .chairs-page .prodmeta h3,.chairs-page .prodmeta strong {font-size:18px}
-  .chairs-page .card-actions {
+  :is(.chairs-page,.outdoor-furniture-page) .cardbody .share-row {grid-column:2;grid-row:1}
+  :is(.chairs-page,.outdoor-furniture-page) .cardbody .prodmeta {grid-column:2;grid-row:2}
+  :is(.chairs-page,.outdoor-furniture-page) .prodmeta h3,:is(.chairs-page,.outdoor-furniture-page) .prodmeta strong {font-size:18px}
+  :is(.chairs-page,.outdoor-furniture-page) .card-actions {
     grid-row:3;display:grid;grid-template-columns:42% 1fr;gap:12px;margin:10px 0 4px
   }
-  .chairs-page .model-source,.chairs-page .price-note {font-size:14px}
+  :is(.chairs-page,.outdoor-furniture-page) .model-source,:is(.chairs-page,.outdoor-furniture-page) .price-note {font-size:14px}
+}
+
+@media (max-width:355px) {
+  .outdoor-furniture-page #products .product .tag {font-size:10px;letter-spacing:0}
 }

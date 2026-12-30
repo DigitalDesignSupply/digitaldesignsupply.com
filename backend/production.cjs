@@ -854,7 +854,7 @@ const analyticsEvents=new Set(['page_view','product_view','add_to_cart']);
 const scenicSearch=require('./scenic-search.cjs');
 const analyticsCookieValue=(name,id,age)=>name+'='+id+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age='+age;
 // Attribution accepts only predefined campaign labels and broad platform categories.
-const attributionCampaigns=[...new Set([...Object.keys(PRODUCTS),'launch','shaker-chair','burgundy-wingback-chair','victorian-cane-chair','bentwood-chair','floral-archive','art-deco-railings','historic-london-storefronts','free-sample','chairs','sofas','tables','bookcases','light-fixtures','decorative-details','analytics-verification','heycatch'].map(s=>s.toLowerCase().replace(/_/g,'-')))];
+const attributionCampaigns=[...new Set([...Object.keys(PRODUCTS),'launch','shaker-chair','burgundy-wingback-chair','victorian-cane-chair','bentwood-chair','floral-archive','art-deco-railings','historic-london-storefronts','free-sample','chairs','sofas','tables','bookcases','light-fixtures','decorative-details','outdoor-furniture','analytics-verification','heycatch'].map(s=>s.toLowerCase().replace(/_/g,'-')))];
 function normalizeTraffic(d,campaigns){
  const clean=(v)=>typeof v==='string'&&v.length<=80?v.trim().toLowerCase().replace(/_/g,'-'):'';
  const sources=['x','instagram','pinterest','facebook','google','bing','duckduckgo','linkedin','threads','tiktok','reddit','youtube','newsletter','email','chatgpt'];
@@ -1179,7 +1179,7 @@ for(const filename of fs.readdirSync(path.join(__dirname,'cards'))){
 }
 // Only the collection grid uses these smaller copies of the public sheets.
 // Build the responsive image list once, without an image codec on the server.
-const tileCollections=new Set(['chairs','sofas','tables','bookcases','light-fixtures']);
+const tileCollections=new Set(['chairs','sofas','tables','bookcases','light-fixtures','outdoor-furniture']);
 const tileAssets=new Map(),tileVariants=new Map();
 for(const filename of fs.readdirSync(path.join(__dirname,'tiles'))){
  const match=/^([a-z0-9-]+)-(\d+)x(\d+)\.webp$/.exec(filename);
@@ -1192,15 +1192,25 @@ for(const filename of fs.readdirSync(path.join(__dirname,'tiles'))){
 }
 // Frame only the main product on the homepage. Reuse the public 6:5
 // collection tiles so these images need no additional origin fetches.
-const lightFixtureCovers={};
-for(const [id,crop] of [[STOCKHOLM.id,[1064,269,494,479]],[LAUTERS.id,[110,281,460,990]],[FORSA.id,[155,278,827,978]],[GULLSUDARE.id,[61,285,1065,1025]]]){
- const sheet=tileAssets.get('/preview/tiles/'+id+'-672x560.webp');
- if(!sheet)continue;
- const bytes=Buffer.from(previewSvg('data:image/webp;base64,'+sheet.bytes.toString('base64'),{width:1800,height:1500,crop}));
- const url='/preview/tiles/'+id+'-cover.svg';
- tileAssets.set(url,{bytes,status:'HIT',mime:'image/svg+xml; charset=utf-8',etag:'"'+crypto.createHash('sha256').update(bytes).digest('hex')+'"'});
- lightFixtureCovers[id]=url;
+function makeTileCovers(crops){
+ const covers={};
+ for(const [id,crop] of crops){
+  const sheet=tileAssets.get('/preview/tiles/'+id+'-672x560.webp');
+  if(!sheet)continue;
+  const bytes=Buffer.from(previewSvg('data:image/webp;base64,'+sheet.bytes.toString('base64'),{width:1800,height:1500,crop}));
+  const url='/preview/tiles/'+id+'-cover.svg';
+  tileAssets.set(url,{bytes,status:'HIT',mime:'image/svg+xml; charset=utf-8',etag:'"'+crypto.createHash('sha256').update(bytes).digest('hex')+'"'});
+  covers[id]=url;
+ }
+ return covers;
 }
+const lightFixtureCovers=makeTileCovers([[STOCKHOLM.id,[1064,269,494,479]],[LAUTERS.id,[110,281,460,990]],[FORSA.id,[155,278,827,978]],[GULLSUDARE.id,[61,285,1065,1025]]]);
+const outdoorCovers=makeTileCovers([
+ [BONDHOLMEN_ARMCHAIR.id,[90,274,800,1034]],
+ [EUCALYPTUS_TABLE.id,TABLE_COLLECTION_CROPS[EUCALYPTUS_TABLE.id].crop],
+ [BONDHOLMEN_LOVESEAT.id,SOFA_COLLECTION_CROPS[BONDHOLMEN_LOVESEAT.id].crop],
+ [SPOOL201.id,[98,407,892,894]]
+]);
 function collectionTileSources(items){
  const sources={};
  for(const {id} of items){
@@ -1596,19 +1606,32 @@ function productRoom(p){
  return 'Other';
 }
 
+// Keep a product's original share route and allow outdoor pieces and sets
+// to appear together in a second collection. Used on the server and in the shop.
+function inCollection(p,slug){
+ if(slug==='outdoor-furniture')return p.category==='Furniture'&&productRoom(p)==='Outdoor';
+ return p.kind!=='bundle'&&shopCollection(p)===slug;
+}
+function outdoorType(p){
+ if(p.kind==='bundle'||/\bsets?\b/i.test(p.name))return 'Sets';
+ return ({chairs:'Chairs',sofas:'Sofas',tables:'Tables'})[shopCollection(p)]||'Other';
+}
+
 // The index is independent of the filtered grid. Using data-open keeps the
 // existing detail window, share links and focus return for all entry points.
 function decorativeDetailsMenu(items){
- const labels=['Capitals','Corbels','Cartouches','Moldings','Newel Posts','Ornaments'];
+ return typeMenu(items,'Decorative Details',['Capitals','Corbels','Cartouches','Moldings','Newel Posts','Ornaments'],decorativeDetailType);
+}
+function typeMenu(items,title,labels,typeFor){
  const filter=(label,value,active=false)=>'<button type="button" class="detail-type-filter" data-detail-type="'+safeHtml(value)+'" aria-pressed="'+String(active)+'">'+safeHtml(label)+'</button>';
  const sections=labels.map(label=>{
-  const products=items.filter(p=>decorativeDetailType(p)===label).sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true,sensitivity:'base'}));
+  const products=items.filter(p=>typeFor(p)===label).sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true,sensitivity:'base'}));
   const entries=products.map(p=>'<li><button type="button" data-open="'+safeHtml(p.id)+'" aria-haspopup="dialog">'+safeHtml(p.name)+'</button></li>').join('');
   return '<details><summary>'+safeHtml(label)+' <span class="room-count">'+products.length+'</span></summary><ul><li>'+filter('View all '+label,label)+'</li>'+entries+(entries?'':'<li class="detail-empty">No products yet</li>')+'</ul></details>';
  }).join('');
- return '<details class="collection-browser" open><summary>Browse by type</summary><nav class="collection-nav" aria-label="Decorative Details by type"><h2>Browse by type</h2><div class="detail-type-reset">'+filter('All Decorative Details ('+items.length+')','',true)+'</div>'+sections+'</nav></details><script>('+installDecorativeDetailFilters.toString()+')();</script>';
+ return '<details class="collection-browser" open><summary>Browse by type</summary><nav class="collection-nav" aria-label="'+safeHtml(title)+' by type"><h2>Browse by type</h2><div class="detail-type-reset">'+filter('All '+title+' ('+items.length+')','',true)+'</div>'+sections+'</nav></details><script>('+installTypeFilters.toString()+')();</script>';
 }
-function installDecorativeDetailFilters(){
+function installTypeFilters(){
  const menu=document.querySelector('.collection-browser'),narrow=matchMedia('(max-width: 760px)');
  const fit=()=>{menu.open=!narrow.matches;};
  fit();narrow.addEventListener('change',fit);
@@ -1619,6 +1642,10 @@ function installDecorativeDetailFilters(){
 }
 function collectionMenu(items,title){
  if(title==='Decorative Details')return decorativeDetailsMenu(items);
+ if(title==='Outdoor Furniture'){
+  const labels=['Chairs','Sofas','Tables','Sets','Other'].filter(label=>items.some(p=>outdoorType(p)===label));
+  return typeMenu(items,title,labels,outdoorType);
+ }
  const rooms=new Map();
  const browseLabel=title==='Light Fixtures'?'type':'room';
  for(const p of items){
@@ -1801,8 +1828,9 @@ function createProductSearch(){
  hide();
  return function search(list,q,filtered){
   const terms=words(q);
-  const detailType=collectionPage==='decorative-details'?(document.querySelector('[data-detail-type][aria-pressed="true"]')?.getAttribute('data-detail-type')||''):'';
-   matches=list.filter(p=>(!collectionPage||shopCollection(p)===collectionPage)&&(!detailType||decorativeDetailType(p)===detailType));
+  const typeFor=collectionPage==='decorative-details'?decorativeDetailType:collectionPage==='outdoor-furniture'?outdoorType:null;
+  const detailType=typeFor?(document.querySelector('[data-detail-type][aria-pressed="true"]')?.getAttribute('data-detail-type')||''):'';
+  matches=list.filter(p=>(!collectionPage||inCollection(p,collectionPage))&&(!detailType||typeFor(p)===detailType));
   if(q){
    const ranked=fuzzy=>matches.map(p=>({p,rank:score(p,terms,fuzzy)}))
     .filter(x=>x.rank).sort((a,b)=>b.rank-a.rank||a.p.name.localeCompare(b.p.name)).map(x=>x.p);
@@ -1816,12 +1844,12 @@ function createProductSearch(){
 }
 
 function groupShopItems(matching,catalog,collection){
- const products=matching.filter(p=>shopCollection(p)===collection);
+ const products=matching.filter(p=>inCollection(p,collection));
  const groups=[];
  if(!collection){
   for(const id of collectionSlugs){
-   if(matching.some(p=>shopCollection(p)===id)){
-    const items=catalog.filter(p=>p.active&&p.kind!=='bundle'&&shopCollection(p)===id);
+   if(matching.some(p=>inCollection(p,id))){
+    const items=catalog.filter(p=>p.active&&inCollection(p,id));
     groups.push({id,items});
    }
   }
@@ -1883,7 +1911,16 @@ function previewAlt(p,tile=false){
  }
 }
 function collectionCards(groups){
- return groups.map(g=>g.id==='light-fixtures'?lightFixturesCollectionCard(g.items):g.id==='decorative-details'?decorativeDetailsCollectionCard(g.items):g.id==='bookcases'?bookcaseCollectionCard(g.items):g.id==='tables'?tableCollectionCard(g.items):g.id==='sofas'?sofaCollectionCard(g.items):chairCollectionCard(g.items)).join('');
+ return groups.map(g=>g.id==='outdoor-furniture'?outdoorCollectionCard(g.items):g.id==='light-fixtures'?lightFixturesCollectionCard(g.items):g.id==='decorative-details'?decorativeDetailsCollectionCard(g.items):g.id==='bookcases'?bookcaseCollectionCard(g.items):g.id==='tables'?tableCollectionCard(g.items):g.id==='sofas'?sofaCollectionCard(g.items):chairCollectionCard(g.items)).join('');
+}
+function outdoorCollectionCard(items){
+ const label=items.length+(items.length===1?' design':' designs');
+ const covers=Object.keys(outdoorCovers).map(id=>items.find(p=>p.id===id)).filter(Boolean);
+ const samples=covers.length?covers:items.slice(0,4);
+ const tiles=samples.map(p=>'<div class="table-tile"><img loading="lazy" decoding="async" src="'+esc(outdoorCovers[p.id]||image(p))+'" alt="'+esc(previewAlt(p,!!outdoorCovers[p.id]))+'" title="'+esc(p.name)+'"></div>').join('');
+ return '<a class="product tables-collection outdoor-collection" href="/outdoor-furniture" aria-label="Browse Outdoor Furniture collection, '+label+'">'+
+  '<div class="image tables-collection-art" style="--table-columns:'+Math.ceil(Math.sqrt(samples.length))+'">'+tiles+'</div>'+
+  '<div class="cardbody"><div class="tag">Furniture</div><div class="prodmeta"><h3>Outdoor Furniture</h3></div><div class="sub">'+label+'</div><div class="card-actions"><span class="mini primary">View collection <span aria-hidden="true">→</span></span></div></div></a>';
 }
 function lightFixturesCollectionCard(items){
  const label=items.length+(items.length===1?' design':' designs');
@@ -1950,6 +1987,19 @@ const collectionStyle=`<style>
 @media(max-width:760px){.nav-actions{grid-column:2;grid-row:1;gap:6px}.website-share{width:42px;height:42px}}
 .tables-collection .tables-collection-art{display:grid;grid-template-columns:repeat(var(--table-columns),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:5px;padding:10px;background:#f3eee7}
 .table-tile{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;background:#fff}
+/* The seventh collection shares a row with much taller single packs if
+   left in the normal three-column flow. Keep its previews and action together. */
+#products .outdoor-collection{grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr;align-items:stretch}
+.outdoor-collection .tables-collection-art{aspect-ratio:auto;grid-template-columns:repeat(4,minmax(0,1fr));border:0;min-height:0}
+.outdoor-collection .table-tile{aspect-ratio:1.15}
+.outdoor-collection .cardbody{justify-content:center}
+.outdoor-collection .card-actions{margin-top:0}
+@media(max-width:760px){
+ #products .outdoor-collection{grid-template-columns:1fr 1fr}
+ .outdoor-collection .tables-collection-art{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .outdoor-collection .table-tile{aspect-ratio:auto}
+ .outdoor-collection .cardbody{min-height:150px}
+}
 .light-fixtures-collection .table-tile:first-child:nth-last-child(3){grid-row:span 2}
 .tables-collection .table-tile img{display:block;position:static;width:100%;height:100%;object-fit:contain;transform:none!important}
 @media(max-width:760px){.tables-collection .tables-collection-art{padding:6px;gap:4px}}
@@ -2394,6 +2444,9 @@ const modelReferences={
  [TUFTED_LISTING.id]:{source:'Wayfair product drawing'}
 };
 function modelSource(p){
+ // A set has separate documented dimensions and references for each piece.
+ if(p.kind==='bundle')return p.members.map(id=>seoById.get(id)).filter(item=>item&&item.kind!=='bundle')
+  .map(item=>'<strong>'+esc(item.name)+'</strong>'+modelSource(item)).join('');
  const spec=productSpecs(p,'data'),record=modelReferences[p.id]||{};
  const size=spec.size||record.size;
  if(!size)return '';
@@ -2485,6 +2538,7 @@ const collectionTitles={
  'tables':'3D Table Models (SketchUp & Blender)'+titleBrand,
  'bookcases':'3D Bookcase Models for SketchUp'+titleBrand,
  'light-fixtures':'3D Light Fixtures for SketchUp'+titleBrand,
+ 'outdoor-furniture':'Outdoor Furniture 3D Models'+titleBrand,
  'decorative-details':'Decorative Details & Ornaments'+titleBrand
 };
 const sharing=require('./sharing.cjs').createSharing(storefrontCatalog,storeDomain,shopCollection,p=>productSpecs(p,'data').intro,{productTitles,collectionTitles,previewUrl});
@@ -2494,16 +2548,18 @@ const collectionDefinitions={
  'tables':'The Tables collection is a library of 3D dining, coffee and patio tables for SketchUp and Blender.',
  'bookcases':'The Bookcases collection is a library of 3D shelving models with matching PNG views and scaled CAD drawings.',
  'light-fixtures':'The Light Fixtures collection is a library of 3D lamps and pendant shades with matching transparent PNG views and scaled CAD drawings.',
+ 'outdoor-furniture':'The Outdoor Furniture collection is a library of 3D chairs, sofas, tables and sets for patios, gardens and terraces.',
  'decorative-details':'The Decorative Details collection is a library of 3D architectural details and SVG ornaments, from carved capitals to acanthus flourishes.'
 };
-const collectionSlugs=['chairs','sofas','tables','bookcases','light-fixtures','decorative-details'];
+const collectionSlugs=['chairs','sofas','tables','bookcases','light-fixtures','decorative-details','outdoor-furniture'];
 const seoCollections=collectionSlugs.map(slug=>({
  path:'/'+slug,heading:slug.replaceAll('-', ' ').replace(/\b[a-z]/g,c=>c.toUpperCase()),
- filter:p=>shopCollection(p)===slug
+ filter:p=>inCollection(p,slug)
 }));
 const storefrontPaths=new Set(['/',...seoCollections.flatMap(g=>[g.path,g.path+'/'])]);
 // Keep navigation in the first HTML response, independent of the product grid and its filters.
 const categoryIcons={
+ '/outdoor-furniture':'M16 3V5M2 13Q16 -3 30 13ZM10 13Q16 -3 22 13M16 13V27M6 19H26V22H6ZM9 22L7 28M23 22L25 28M12 28H20',
  '/chairs':'M9 16V7Q9 4 12 4H20Q23 4 23 7V16M9 10H23M13 10V16M19 10V16M7 17H25V21H7ZM10 21L8 28M22 21L24 28',
  '/sofas':'M5 15V11Q5 7 9 7H23Q27 7 27 11V15M16 7V18M8 19V17A3 3 0 0 0 2 17V22Q2 24 4 24H28Q30 24 30 22V17A3 3 0 0 0 24 17V19ZM6 24V27M26 24V27',
  '/tables':'M2 9H30V13H2ZM7 13L5 26H8L10 13M22 13L24 26H27L25 13M10 16H22',
@@ -2548,7 +2604,7 @@ a.dds-full-set:focus-visible{outline:3px solid #94ba35;outline-offset:2px}
 </style>`;
 const seoStyles=setLinkStyles+navigationStyle+'<style>.seo-browse{display:flex;gap:8px 18px;flex-wrap:wrap;margin:14px 0}.seo-browse a{font-size:13px;font-weight:650;color:var(--teal);text-decoration:underline;text-underline-offset:3px}.seo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0;list-style:none}.seo-grid>li{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seo-grid>li:hover{border-color:var(--teal)}.seo-grid .item-link{display:block;text-decoration:none;color:var(--ink)}.seo-grid .item-link:after{content:"";position:absolute;inset:0}.seo-grid .item-link:hover{text-decoration:underline}.seo-grid .item-link:focus-visible:after{outline:3px solid #739b37;outline-offset:-4px}.seo-grid .licence-link{position:relative;z-index:1;margin:0 12px 4px}.seo-grid img{display:block;width:100%;aspect-ratio:1.5;object-fit:contain;background:#f3eee7}.seo-grid div{padding:12px;line-height:1.4}.seo-grid strong{display:block}.seo-grid small{color:var(--muted)}.seo-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}.seo-detail img{width:100%;height:auto;max-height:550px;object-fit:contain;background:#f3eee7;border-radius:10px}.seo-detail h1{margin:8px 0 16px}.seo-page main>nav[aria-label="Breadcrumb"],.seo-detail .muted{margin:12px 0 20px}.seo-detail .price{font-size:24px;font-weight:800;margin:8px 0}.seo-detail .btn{display:block;text-align:center}.seo-directory{padding-block:20px;border-top:1px solid var(--line)}.seo-directory summary{cursor:pointer;font-weight:700;color:var(--teal);padding:9px 0}.seo-directory ul{columns:2;list-style:none;padding:0;margin:9px 0}.seo-directory li{break-inside:avoid;padding:4px 0}.seo-directory li a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}.seo-page main{max-width:1180px}.seo-page .panel{padding:clamp(18px,4vw,38px)}.seo-page .file-specs .spec-facts{background:#f7f7f2}@media(max-width:740px){.seo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.seo-detail{grid-template-columns:1fr;gap:17px}.seo-directory ul{columns:1}}@media(max-width:360px){.seo-grid{grid-template-columns:1fr}}</style>';
 function seoDirectory(collection){
- const items=collection?publicListings.filter(p=>shopCollection(p)===collection):publicListings;
+ const items=collection?publicListings.filter(p=>inCollection(p,collection)):publicListings;
  return '<section class="shell seo-directory" aria-label="Find digital assets"><h2 style="font-size:22px">Find assets for your project</h2>'+seoBrowseLinks()+'<details><summary>Browse individual '+(collection.replaceAll('-', ' ')||'design assets')+'</summary><ul>'+items.map(p=>'<li><a href="'+productPath(p)+'">'+seoEscape(p.name)+'</a></li>').join('')+'</ul></details></section>';
 }
 function seoCards(items){
@@ -2737,7 +2793,7 @@ function sitemapVersions(){
   versions[route]=hash(JSON.stringify([title,description,structured,content,cards]));
  }
  function shopCards(group){
-  return cardCatalog.filter(p=>p.active&&(!group||p.kind!=='bundle'&&group.filter(p)))
+  return cardCatalog.filter(p=>p.active&&(!group||group.filter(p)))
    .map(p=>[p.id,p.name,p.price,p.desc,p.era,p.material,p.category,p.room,p.priceNote,p.bestValue,
     p.image,fileCards[p.id],group?modelSource(p):'',fullSetLinks(p)]);
  }
@@ -2780,13 +2836,13 @@ const catalogueFiles=new Map([
 ]);
 
 function storefront(collection='',productId=null,canCheckout=enabled()){
- const items=collection?publicListings.filter(p=>p.kind!=='bundle'&&shopCollection(p)===collection):[];
+ const items=collection?publicListings.filter(p=>inCollection(p,collection)):[];
  const useTiles=tileCollections.has(collection);
  const layoutKey=collection+':'+canCheckout;
  let raw=layoutCache.get(layoutKey);
  if(!raw){
  const title=seoCollections.find(g=>g.path==='/'+collection)?.heading||'';
- const singular=title.toLowerCase().slice(0,-1);
+ const singular=collection==='outdoor-furniture'?'outdoor furniture':title.toLowerCase().slice(0,-1);
  raw=(useTiles?furnitureTemplate:publicTemplate)
  .replace('<nav class="links" aria-label="Primary">',nav=>nav+homeLink)
  .replace('<div id="modalContent">',content=>homeLink+content)
@@ -2801,10 +2857,10 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
  .replace('alt="${esc(m.name)}"','alt="${esc(previewAlt(m))}"')
  .replace("${members.slice(0,4).map",()=>"${[\"chestnut-chesterfield-set\",\"spool-201-202-outdoor-set\"].includes(p.id)?'<img style=\"grid-column:1/-1;object-fit:contain;background:white\" src=\"'+esc(image(p))+'\" alt=\"'+esc(previewAlt(p))+'\">':members.slice(0,4).map")
  .replace("${members.length} collections",()=>"${members.length} ${[\"spool-201-202-outdoor-set\",\"chestnut-chesterfield-set\"].includes(p.id)?\"pieces\":\"collections\"}").replace('<button type="button" data-cat="Wallpaper"', '<button type="button" data-cat="Furniture" aria-pressed="false">Furniture</button><button type="button" data-cat="Lighting" aria-pressed="false">Light Fixtures</button><button type="button" data-cat="Wallpaper"').replace('<button type="button" class="bag" id="cartBtn" aria-label="Shopping bag">Bag <span id="bagCount">0</span></button>','<div class="nav-actions"><button type="button" id="websiteShare" class="website-share" aria-label="Share website" title="Share website"><svg class="share-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M8 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg><svg class="share-confirmation" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></button><button type="button" class="bag" id="cartBtn" aria-label="Shopping bag">Bag <span id="bagCount">0</span></button></div>').replace('</head>',()=>specStyle+collectionStyle+'<script>('+previewRecovery.toString()+')();</script></head>')
- .replace('function initFilters(){',()=>[createProductSearch,isChair,isSofa,decorativeDetailType,shopCollection,groupShopItems,previewAlt,collectionCards,chairCollectionCard,sofaCollectionCard,tableCollectionCard,bookcaseCollectionCard,lightFixturesCollectionCard,decorativeDetailsCollectionCard].map(f=>f.toString()).join('\n')+'\nconst lightFixtureCovers='+JSON.stringify(lightFixtureCovers)+';\nconst bookcaseCropIds='+JSON.stringify(Object.keys(BOOKCASE_COLLECTION_CROPS))+';\nconst tableCropIds='+JSON.stringify(Object.keys(TABLE_COLLECTION_CROPS))+';\nconst collectionSlugs='+JSON.stringify(collectionSlugs)+';\nconst collectionPage='+JSON.stringify(collection)+';\nconst searchProducts=createProductSearch();\nfunction initFilters(){')
- .replace("catalog.filter(p=>p.active&&p.kind!=='bundle').map(p=>p[k])","catalog.filter(p=>p.active&&p.kind!=='bundle'&&(!collectionPage||shopCollection(p)===collectionPage)).map(p=>p[k])")
+ .replace('function initFilters(){',()=>[createProductSearch,isChair,isSofa,decorativeDetailType,shopCollection,productRoom,inCollection,outdoorType,groupShopItems,previewAlt,collectionCards,outdoorCollectionCard,chairCollectionCard,sofaCollectionCard,tableCollectionCard,bookcaseCollectionCard,lightFixturesCollectionCard,decorativeDetailsCollectionCard].map(f=>f.toString()).join('\n')+'\nconst lightFixtureCovers='+JSON.stringify(lightFixtureCovers)+';\nconst outdoorCovers='+JSON.stringify(outdoorCovers)+';\nconst bookcaseCropIds='+JSON.stringify(Object.keys(BOOKCASE_COLLECTION_CROPS))+';\nconst tableCropIds='+JSON.stringify(Object.keys(TABLE_COLLECTION_CROPS))+';\nconst collectionSlugs='+JSON.stringify(collectionSlugs)+';\nconst collectionPage='+JSON.stringify(collection)+';\nconst searchProducts=createProductSearch();\nfunction initFilters(){')
+ .replaceAll("catalog.filter(p=>p.active&&p.kind!=='bundle'", "catalog.filter(p=>p.active&&(collectionPage?inCollection(p,collectionPage):p.kind!=='bundle')")
  .replace("&&(!q||[p.name,p.era,p.category,p.material,p.desc].join(' ').toLowerCase().includes(q)));$('count').textContent=list.length+' '+(list.length===1?'collection':'collections');",
-  " );const filtered=!!(era||mat||cat!=='All');const grouped=searchProducts(list,q,filtered);list=grouped.products;const displayCount=grouped.count;const noun=q||filtered?'products':collectionPage.replaceAll('-', ' ')||'collections';$('count').textContent=displayCount+' '+(displayCount===1?noun.slice(0,-1):noun);")
+  " );const filtered=!!(era||mat||cat!=='All');const grouped=searchProducts(list,q,filtered);list=grouped.products;const displayCount=grouped.groups.length||grouped.count;const noun=q||filtered||collectionPage==='outdoor-furniture'?'products':collectionPage.replaceAll('-', ' ')||'collections';$('count').textContent=displayCount+' '+(displayCount===1?noun.slice(0,-1):noun);")
  .replace("$('products').innerHTML=list.length?list.map(p=>","$('products').innerHTML=displayCount?collectionCards(grouped.groups)+list.map(p=>")
  .replace('No collections match these filters.','No items match these filters.').replace('function detail(id){',()=>productSpecs.toString()+'\nfunction detail(id){').replace('<p>${esc(p.desc)}</p>${members.length?',()=>'${productSpecs(p)}${members.length?').replace('const image=p=>',"const image=p=>"+storefrontCatalog.filter(p=>p.active&&(p.id===DOCKSTA.id||p.category==='Lighting'||p.id===ROUND_ARM_SOFA.id||p.id===BONDHOLMEN_LOVESEAT.id||p.id===BONDHOLMEN_ARMCHAIR.id||p.id===RECTANGULAR_EUCALYPTUS.id||p.id===EUCALYPTUS_TABLE.id||p.id===LOW_ARM_SECTIONAL.id||p.id===BLUE_CHAISE.id||p.room==='Millwork'||p.id.startsWith('chestnut-chesterfield-'))&&Object.hasOwn(SOFA_ART,p.image)).map(p=>"p?.id==="+JSON.stringify(p.id)+"?"+JSON.stringify(previewUrl(p.id,p.image))+":").join('')+"p?.id==='lyncohome-walnut-lift-top-coffee-table'?'/preview/lyncohome-walnut-lift-top-coffee-table-reference.jpg':p?.id==='cherry-slat-bookcase'?'/preview/cherry-slat-bookcase-reference.jpg':p?.id==='staggered-grid-bookcase'?'/preview/staggered-grid-bookcase-reference.jpg':p?.id==='eight-bay-walnut-bookcase'?'/preview/eight-bay-walnut-bookcase-reference.jpg':p?.id==='geometric-half-moon-bookcase-set'?'/preview/geometric-half-moon-bookcase-set-reference.jpg':p?.id==='sunmory-tree-bookcase'?"+JSON.stringify(SUNMORY.image)+":p?.id==='spool-201-202-outdoor-set'?'/preview/spool-201-202-outdoor-set.jpg':p?.id==='spool-202-outdoor-sofa'?'/preview/spool-202-outdoor-sofa-reference.jpg':p?.id==='"+FLOWS.id+"'?"+JSON.stringify(FLOWS.image)+":p?.id==='carver-round-nero-dining-table'?'/preview/carver-round-nero-dining-table-reference.jpg':p?.id==='carver-round-teak-dining-table'?'/preview/carver-round-teak-dining-table-reference.jpg':p?.id==='"+ANTINOMIA.id+"'?"+JSON.stringify(ANTINOMIA.image)+":p?.id==='"+CORVUS.id+"'?"+JSON.stringify(CORVUS.image)+":p?.id==='"+PATIO_TABLE.id+"'?"+JSON.stringify(PATIO_TABLE.image)+":p?.id==='"+SPOOL201.id+"'?"+JSON.stringify(SPOOL201.image)+":p?.id==='"+PATIO_CHAIR.id+"'?"+JSON.stringify(PATIO_CHAIR.image)+":p?.id==='"+PATIO_LISTING.id+"'?"+JSON.stringify(PATIO_LISTING.image)+":p?.id==='"+CARAMEL_LISTING.id+"'?"+JSON.stringify(CARAMEL_LISTING.image)+":p?.id==='"+EXECUTIVE_LISTING.id+"'?"+JSON.stringify(EXECUTIVE_LISTING.image)+":p?.id==='"+SECTIONAL_LISTING.id+"'?"+JSON.stringify(SECTIONAL_LISTING.image)+":p?.id==='"+TUFTED_LISTING.id+"'?"+JSON.stringify(TUFTED_LISTING.image)+":p?.id==='"+SOFA_LISTING.id+"'?"+JSON.stringify(SOFA_LISTING.image)+":"+JSON.stringify(Object.keys(BRANDED_PREVIEW))+".includes(p?.id)?'/preview/branded/'+p.id+'.svg?v=dds1':['gold','marble'].includes(p?.id)?'/preview/catalog/'+p.id+'.webp':").replace("${live?'Continue to checkout':'Checkout coming soon'} ↗",'Checkout').replace("${live?'Taxes may apply at checkout.':'Preview only. No payments or downloads are available yet.'}",'USD · digital downloads after verified checkout.');
  if(useTiles){
@@ -2852,7 +2908,7 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
 </style></head>`);
  if(!collection)raw=promo.decorate(raw.replace(/<div class="actions"><a href="#shop"[\s\S]*?<\/div>/,homeCategories));
  if(!canCheckout)raw=raw.replace(/(<div id="demoBanner"[^>]*>)[^<]*/,'$1Checkout is temporarily closed.');
- if(!collection||collection==='chairs')raw=raw.replace('</head>',()=>'<style>'+mobileShopStyle+'</style></head>');
+ if(!collection||collection==='chairs'||collection==='outdoor-furniture')raw=raw.replace('</head>',()=>'<style>'+mobileShopStyle+'</style></head>');
  // Cache only the shared layout. Apply product-specific metadata below.
  if(useTiles||process.argv.includes('--self-test'))layoutCache.set(layoutKey,raw);
  }
@@ -2864,9 +2920,9 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
   decorated=decorated.replace(/<link rel="canonical" href="[^"]*">/,()=>'<link rel="canonical" href="'+storeDomain+productPath(product)+'">'+seoJson(productSchema(product,canCheckout)));
  }else{
   const canonical=storeDomain+'/'+collection;
-  const socialTitle=collection==='light-fixtures'?'3D Light Fixtures for SketchUp & Blender | Digital Design Supply':collection==='decorative-details'?'Decorative Details & Architectural Ornaments | Digital Design Supply':collection==='bookcases'?'3D Bookcase Models for SketchUp & Blender | Digital Design Supply':collection==='tables'?'3D Table Models for SketchUp & Blender | Digital Design Supply':collection==='chairs'?'3D Chair Models for SketchUp & Blender | Digital Design Supply':collection==='sofas'?'3D Sofa Models for SketchUp & Blender | Digital Design Supply':'3D Models, CAD & Set Design Assets | Digital Design Supply';
+  const socialTitle=collection==='outdoor-furniture'?'Outdoor Furniture 3D Models for SketchUp & Blender | Digital Design Supply':collection==='light-fixtures'?'3D Light Fixtures for SketchUp & Blender | Digital Design Supply':collection==='decorative-details'?'Decorative Details & Architectural Ornaments | Digital Design Supply':collection==='bookcases'?'3D Bookcase Models for SketchUp & Blender | Digital Design Supply':collection==='tables'?'3D Table Models for SketchUp & Blender | Digital Design Supply':collection==='chairs'?'3D Chair Models for SketchUp & Blender | Digital Design Supply':collection==='sofas'?'3D Sofa Models for SketchUp & Blender | Digital Design Supply':'3D Models, CAD & Set Design Assets | Digital Design Supply';
   const title=collectionTitles[collection]||socialTitle;
-  const description=collection==='light-fixtures'?'Browse pendant lamps, floor lamps, desk lamps and pendant shades for SketchUp and Blender. Each lighting model includes transparent PNG views and scaled CAD drawings.':collection==='decorative-details'?'Shop decorative architectural details, pilaster capitals, cartouches, millwork and ornaments, with coordinated 3D models, CAD and image assets where included.':collection==='bookcases'?'Explore bookcase and bookshelf models for SketchUp and Blender with matching scaled CAD drawings and transparent PNG views.':collection==='tables'?'Shop dining and outdoor table models for SketchUp and Blender with scaled CAD drawings and transparent PNG views.':collection==='chairs'?'Shop digital dining, office, living room and outdoor chair models, with matching CAD and PNG views where included.':collection==='sofas'?'Shop digital sofa and sectional 3D furniture models for rendering, concept development and drafting.':'Shop coordinated 3D furniture models, scenic and set design assets, CAD drawings, textures and transparent images for theatre, film and landscape visualization.';
+  const description=collection==='outdoor-furniture'?'Browse outdoor chairs, sofas, dining tables and patio sets for SketchUp and Blender. Download matching PNG views and scaled CAD drawings.':collection==='light-fixtures'?'Browse pendant lamps, floor lamps, desk lamps and pendant shades for SketchUp and Blender. Each lighting model includes transparent PNG views and scaled CAD drawings.':collection==='decorative-details'?'Shop decorative architectural details, pilaster capitals, cartouches, millwork and ornaments, with coordinated 3D models, CAD and image assets where included.':collection==='bookcases'?'Explore bookcase and bookshelf models for SketchUp and Blender with matching scaled CAD drawings and transparent PNG views.':collection==='tables'?'Shop dining and outdoor table models for SketchUp and Blender with scaled CAD drawings and transparent PNG views.':collection==='chairs'?'Shop digital dining, office, living room and outdoor chair models, with matching CAD and PNG views where included.':collection==='sofas'?'Shop digital sofa and sectional 3D furniture models for rendering, concept development and drafting.':'Shop coordinated 3D furniture models, scenic and set design assets, CAD drawings, textures and transparent images for theatre, film and landscape visualization.';
   let extra=productId?'<meta name="robots" content="noindex, follow">':collection?seoJson(website):homeSchema;
   if(!collection&&!productId){
    extra+=faqStyle;
@@ -3264,7 +3320,7 @@ const collectionProducts=new Map();
 for(const group of seoCollections){
  const [siteBlock,...products]=readSchema(storefront(group.path.slice(1),null,true));
  assert.deepEqual(siteBlock,website);
- const listed=publicListings.filter(p=>p.kind!=='bundle'&&group.filter(p));
+ const listed=publicListings.filter(group.filter);
  assert.deepEqual(products.map(p=>p.sku),listed.map(p=>p.id),group.path);
  for(const product of products)collectionProducts.set(product.sku,product);
 }
@@ -3630,10 +3686,32 @@ const decorativeDetails=[DOUBLE_SCROLL,OVAL_SCROLL,SCROLL_CAPITAL,CORINTHIAN_LEA
 const fixtures=[STOCKHOLM,LAUTERS,FORSA,GULLSUDARE];
 const catalogFixture=[...chairs,...sofas,...tables,...bookcases,...fixtures,...decorativeDetails,FLORAL_ARCHIVE_LISTING];
 const groupsHome=groupShopItems(catalogFixture,catalogFixture,'');
-assert.equal(groupsHome.count,7);
-assert.deepEqual(groupsHome.groups,[{id:'chairs',items:chairs},{id:'sofas',items:sofas},{id:'tables',items:tables},{id:'bookcases',items:bookcases},{id:'light-fixtures',items:fixtures},{id:'decorative-details',items:decorativeDetails}]);
+const outdoorPieces=catalogFixture.filter(p=>p.category==='Furniture'&&p.room==='Outdoor');
+assert.equal(groupsHome.count,8);
+assert.deepEqual(groupsHome.groups,[{id:'chairs',items:chairs},{id:'sofas',items:sofas},{id:'tables',items:tables},{id:'bookcases',items:bookcases},{id:'light-fixtures',items:fixtures},{id:'decorative-details',items:decorativeDetails},{id:'outdoor-furniture',items:outdoorPieces}]);
 assert.deepEqual(groupsHome.products,[FLORAL_ARCHIVE_LISTING]);
 assert.equal(shopCollection({category:'Lighting',name:'Wall Sconce'}),'light-fixtures');
+const outdoorPage=storefront('outdoor-furniture');
+const outdoorListings=publicListings.filter(p=>p.category==='Furniture'&&p.room==='Outdoor');
+const outdoorIds=outdoorListings.map(p=>p.id).sort();
+for(const piece of [...outdoorPieces,SPOOL_SET,PATIO_LISTING])assert(outdoorIds.includes(piece.id),piece.id);
+assert(!outdoorIds.includes(ROUND_ARM_SOFA.id));
+assert(inCollection({category:'Furniture',name:'Garden bench'},'outdoor-furniture'));
+assert(!inCollection({category:'Lighting',room:'Outdoor',name:'Garden lamp'},'outdoor-furniture'));
+const outdoorGroup=groupShopItems(publicListings.filter(p=>p.kind!=='bundle'),publicListings,'').groups.find(g=>g.id==='outdoor-furniture');
+assert.deepEqual(outdoorGroup.items,outdoorListings);
+const outdoorCard=require('node:vm').runInNewContext(outdoorCollectionCard.toString()+'\n('+collectionCards.toString()+')([group])',{
+ group:outdoorGroup,outdoorCovers,previewAlt,esc:seoEscape,image:p=>p.image
+});
+assert(outdoorCard.includes('href="/outdoor-furniture"')&&outdoorCard.includes(outdoorIds.length+' designs')&&!outdoorCard.includes('data-add'));
+assert.equal(Object.keys(outdoorCovers).length,4);
+for(const [id,url] of Object.entries(outdoorCovers)){
+ assert(tileAssets.has(url)&&outdoorCard.includes(url)&&outdoorCard.includes(esc(previewAlt(seoById.get(id),true))));
+}
+const outdoorNav=outdoorPage.match(/<nav class="collection-nav" aria-label="Outdoor Furniture by type">([\s\S]*?)<\/nav>/)[1];
+assert.deepEqual([...outdoorNav.matchAll(/data-open="([^"]+)"/g)].map(m=>m[1]).sort(),outdoorIds);
+for(const label of ['Chairs','Sofas','Tables','Sets'])assert(outdoorNav.includes('data-detail-type="'+label+'"'));
+assert(seoSitemap().includes(storeDomain+'/outdoor-furniture</loc>'));
 const fixturesPage=storefront('light-fixtures');
 assert(fixturesPage.includes('aria-label="Light Fixtures by type"'));
 assert(fixturesPage.includes('<summary>Pendant Lamps <span class="room-count">') && fixturesPage.includes('data-open="'+STOCKHOLM.id+'"'));
@@ -3682,7 +3760,7 @@ assert(seoSitemap().includes(storeDomain+'/light-fixtures</loc>'));
 for(const {id,items} of groupsHome.groups){
  assert.deepEqual(groupShopItems(catalogFixture,catalogFixture,id),{products:items,groups:[],count:items.length});
  assert.equal(groupShopItems([FLORAL_ARCHIVE_LISTING],catalogFixture,id).count,0);
- assert.equal(groupShopItems([items[0]],catalogFixture,'').count,1);
+ assert.equal(groupShopItems([items[0]],catalogFixture,'').count,inCollection(items[0],'outdoor-furniture')?2:1);
 }
 const sofaCard=require('node:vm').runInNewContext('('+sofaCollectionCard.toString()+')(sofas)',{sofas,previewAlt,esc:seoEscape,image:p=>p.image});
 assert(sofaCard.includes('href="/sofas"'));assert(sofaCard.includes(sofas.length+' individual sofas'));assert(!sofaCard.includes('data-add'));
@@ -3716,12 +3794,23 @@ for(const [page,name] of [[testChairsHtml,'Chairs'],[testSofasHtml,'Sofas'],[tes
  const element=()=>({value:'',parentElement:{before(){}},append(){},addEventListener(){},setAttribute(){},removeAttribute(){}});
  const entries=storefrontCatalog.filter(p=>p.active&&p.kind!=='bundle');
  const search=require('node:vm').runInNewContext('('+createProductSearch.toString()+')()',{
-  document:{createElement:element},$:element,shopCollection,collectionPage:'',catalog:entries,groupShopItems
+  document:{createElement:element},$:element,shopCollection,inCollection,collectionPage:'',catalog:entries,groupShopItems
  });
  const ids=q=>Array.from(search(entries,q,false).products,p=>p.id);
  let chosenType='Capitals';
+ const outdoorSearch=require('node:vm').runInNewContext('('+createProductSearch.toString()+')()',{
+  document:{createElement:element,querySelector:()=>({getAttribute:()=>chosenType})},$:element,shopCollection,inCollection,outdoorType,collectionPage:'outdoor-furniture',catalog:publicListings,groupShopItems
+ });
+ for(const label of ['Chairs','Sofas','Tables','Sets','']){
+  chosenType=label;
+  const expected=outdoorListings.filter(p=>!label||outdoorType(p)===label).map(p=>p.id);
+  assert.deepEqual(Array.from(outdoorSearch(publicListings,'',false).products,p=>p.id),expected);
+ }
+ assert.deepEqual(Array.from(outdoorSearch(publicListings,'lounge set',false).products,p=>p.id),[SPOOL_SET.id]);
+ assert.equal(outdoorSearch(publicListings,'bentwood',false).count,0);
+ chosenType='Capitals';
  const detailSearch=require('node:vm').runInNewContext('('+createProductSearch.toString()+')()',{
-  document:{createElement:element,querySelector:()=>({getAttribute:()=>chosenType})},$:element,shopCollection,decorativeDetailType,collectionPage:'decorative-details',catalog:entries,groupShopItems
+  document:{createElement:element,querySelector:()=>({getAttribute:()=>chosenType})},$:element,shopCollection,inCollection,decorativeDetailType,collectionPage:'decorative-details',catalog:entries,groupShopItems
  });
  assert(Array.from(detailSearch(entries,'',false).products,p=>p.id).includes(SCROLL_CAPITAL.id));
  assert(detailSearch(entries,'',false).products.every(p=>decorativeDetailType(p)==='Capitals'));
@@ -3752,7 +3841,7 @@ for(const [page,name] of [[testChairsHtml,'Chairs'],[testSofasHtml,'Sofas'],[tes
  assert.deepEqual(ids('brown leather chair'),ids('leather chair brown'));
  for(const p of entries)assert.equal(ids(p.name)[0],p.id);
 }
-for(const page of [testHomeHtml,testChairsHtml,testSofasHtml,testTablesHtml,fixturesPage]){assert(page.includes('const grouped=searchProducts(list,q,filtered)'));assert(page.includes('displayCount?collectionCards(grouped.groups)'));for(const [,code] of page.matchAll(/<script>([\s\S]*?)<\/script>/g))new (require('node:vm').Script)(code);}
+for(const page of [testHomeHtml,testChairsHtml,testSofasHtml,testTablesHtml,fixturesPage,outdoorPage]){assert(page.includes('const grouped=searchProducts(list,q,filtered)'));assert(page.includes('displayCount?collectionCards(grouped.groups)'));for(const [,code] of page.matchAll(/<script>([\s\S]*?)<\/script>/g))new (require('node:vm').Script)(code);}
 assert(validCart({ids:[BENTWOOD_LISTING.id],requestId:crypto.randomUUID()}));
 assert.equal(total(itemsFor([BENTWOOD_LISTING.id])),299);
 assert(testHomeHtml.includes(BENTWOOD_LISTING.name));
@@ -3933,19 +4022,19 @@ if(origin===storeDomain){
  const analyticsResp=await new Promise((resolve,reject)=>{const req=http.request(base+'/api/analytics',{method:'POST',headers:{host:new URL(storeDomain).host,origin:storeDomain,'user-agent':'StudioSupply-Synthetic-Monitor/1.0',cookie:'sf_internal=1','content-type':'application/json','content-length':Buffer.byteLength(analyticsPayload)}},res=>{const chunks=[];res.on('data',c=>chunks.push(c));res.on('end',()=>resolve({status:res.statusCode,data:Buffer.concat(chunks).toString()}));});req.on('error',reject);req.end(analyticsPayload)});
  assert.equal(analyticsResp.status,200);assert.deepEqual(JSON.parse(analyticsResp.data),{version:2,traffic_source:'pinterest',utm_source:'pinterest',utm_medium:'organic',utm_campaign:'bentwood-chair',referrer:'internal'});
 }
-for(const name of ['Chairs','Sofas','Tables','Bookcases','Light Fixtures']){
+for(const name of ['Chairs','Sofas','Tables','Bookcases','Light Fixtures','Outdoor Furniture']){
  const slug=name.toLowerCase().replaceAll(' ','-');
  for(const suffix of ['','/']){
   const r=await fetch(base+'/'+slug+suffix);assert.equal(r.status,200);
   const body=await r.text();
-  const expectedTitle=name==='Light Fixtures'?'3D Light Fixtures for SketchUp':name==='Bookcases'?'3D Bookcase Models for SketchUp':'3D '+name.slice(0,-1)+' Models (SketchUp &amp; Blender)';
+  const expectedTitle=name==='Outdoor Furniture'?'Outdoor Furniture 3D Models':name==='Light Fixtures'?'3D Light Fixtures for SketchUp':name==='Bookcases'?'3D Bookcase Models for SketchUp':'3D '+name.slice(0,-1)+' Models (SketchUp &amp; Blender)';
   assert(body.includes('<title>'+expectedTitle+' | Digital Design Supply</title>'));
   assert(body.includes('<h1>'+name+'</h1>'));assert(body.includes('const collectionPage="'+slug+'";'));
   assert(!body.includes('data:image/webp;base64,'),'Unexpected inline catalog previews');
   assert(body.includes('${tileAttributes(p,index,columns)}'));
   if(suffix)continue;
   const tileSources=JSON.parse(body.match(/const tileSources=(.*);\n/)[1]);
-  const items=publicListings.filter(p=>p.kind!=='bundle'&&shopCollection(p)===slug);
+  const items=publicListings.filter(p=>inCollection(p,slug));
   assert.deepEqual(Object.keys(tileSources).sort(),items.map(p=>p.id).sort());
   const attrs=require('node:vm').runInNewContext('('+tileAttributes.toString()+')',{tileSources,image:resolveCard,esc:seoEscape});
   for(const p of items){

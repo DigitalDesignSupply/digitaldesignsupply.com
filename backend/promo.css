@@ -27,6 +27,7 @@
   color:var(--teal);background:var(--paper);border-radius:7px;
   font-size:15px;font-weight:700;line-height:1.15;letter-spacing:-.015em;overflow-wrap:anywhere
 }
+.hero-categories a[href="/outdoor-furniture"]:last-child {grid-column:1/-1;justify-content:center}
 .hero-categories svg {flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hero-categories a:is(:hover,:focus-visible,:active) {background:var(--gold)}
 @media(max-width:1200px) {
