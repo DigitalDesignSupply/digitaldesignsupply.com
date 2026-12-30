@@ -587,13 +587,18 @@ const licenceCss=`
 a.licence-link,.footer-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--teal);font-size:14px;line-height:1.35;font-weight:650;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 a.licence-link:hover,a.licence-link:focus-visible,.footer-links a:is(:hover,:focus-visible){text-decoration-thickness:2px}
 footer.footer .footer-links a{color:var(--paper)}
-.shop-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 20px;min-width:0}
+.section-head.shop-heading{align-items:center;flex-wrap:wrap;gap:8px 16px}
+.shop-heading p{display:flex;flex:1 1 480px;align-items:center;justify-content:center;gap:0 16px;margin:0;color:var(--ink);font-size:14px;line-height:1.45;text-wrap:balance}
+.shop-heading a.licence-link{flex-shrink:0}
+@media(max-width:1150px){
+ .shop-heading p{order:1;flex-basis:100%;justify-content:flex-start}
+}
 .collection-intro a.licence-link{margin-left:5px}
 .card-files:has(+.licence-link){margin-bottom:0}
 .card-files+a.licence-link{align-self:flex-start;font-size:13px;margin-bottom:4px}
 .file-specs a.licence-link{margin-top:4px}
 @media(max-width:600px){
- .shop-heading{flex-direction:column}
+ .shop-heading p{flex-direction:column;align-items:flex-start;text-wrap:pretty}
  .collection-intro a.licence-link{display:flex;width:fit-content;margin-left:0}
 }
 `;
@@ -2658,7 +2663,8 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
  }
  if(!collection){
   raw=raw.replace('<h1>Build worlds. <em>Down to the detail.</em></h1>','<h1>From first concept <em>to final drawing.</em></h1>')
-   .replace('<h2>Shop collections</h2>',heading=>'<div class="shop-heading">'+heading+licenceLink+'</div>')
+   .replace('<div class="section-head"><h2>Shop collections</h2>',
+    '<div class="section-head shop-heading"><h2>Shop collections</h2><p><strong>'+importPromise+'</strong> '+licenceLink+'</p>')
    .replace('<p class="tagline">Digital design assets created by designers, for designers.</p>','<p class="tagline">Digital Design Supply is a library of 3D models, transparent images and CAD drawings created by designers, for designers.</p>')
    .replace('Patterns, textures, ornament and architecture for scenic, production and visual design.','Our coordinated digital assets support the entire design process, from the first idea to the final documentation.')
    .replace('</div></div></div></section>\n<section class="section" id="shop">','</div></div><!--home-promo--><p class="workflow-note"><span class="workflow-desktop">Our multi-format furniture packs bring these stages together. Included formats vary by product.</span><span class="workflow-mobile">Coordinated furniture packs. Formats vary by product.</span><a href="'+comparison.path+'">Compare DDS with 3dsky and TurboSquid <span aria-hidden="true">→</span></a></p></div></section>\n<section class="section" id="shop">')
@@ -2991,7 +2997,7 @@ assert(seoSitemap().includes(storeDomain+'/custom-request</loc>'));
 assert(seoSitemap().includes(storeDomain+licence.path+'</loc>'));
 assert(seoSitemap().includes(storeDomain+changelog.path+'</loc>'));
 assert(analyticsScript().includes(JSON.stringify(changelog.path)));
-assert(testHomeHtml.includes('<h2>Shop collections</h2>'+licenceLink));
+assert(testHomeHtml.includes('<h2>Shop collections</h2><p><strong>'+importPromise+'</strong> '+licenceLink+'</p><span id="count" aria-live="polite"></span>'));
 const hasShopFooter=html=>html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0].includes(footerLinks);
 for(const html of [licencePage(),seoComparisonPage(),...seoGroups.map(seoCategoryPage)])assert(hasShopFooter(html));
 for(const group of seoCollections)assert(seoDirectory('').includes('href="'+group.path+'"'));
