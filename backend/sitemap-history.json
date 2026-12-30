@@ -1,8 +1,8 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2026-12-30T16:20:40Z",
-      "digest": "b6503cd9c2a295c53d8081644f6ffb2b38f4d9e68ce71a612b421b6204a7a4bc"
+      "lastmod": "2026-12-30T16:24:45Z",
+      "digest": "287d8df6e2194b6c6902a52f594e92606b0f459dbae5276c713887906ce9cd51"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
@@ -13,8 +13,8 @@
       "digest": "b42d061eb4eeef021550c7645c5c96d940fcd1890a9eb29d242356eaca559e1f"
     },
     "/sofas": {
-      "lastmod": "2026-12-30T16:20:40Z",
-      "digest": "04ed5e92d85380c6b405070f1ef1ee3f0bf49fd907a6f10a5f83ae6144105b4b"
+      "lastmod": "2026-12-30T16:24:45Z",
+      "digest": "fe6b708e151e5b0975591f086e67da7d8fa3bea82c7bd450782c3203ef38f06c"
     },
     "/tables": {
       "lastmod": "2026-12-30T16:13:29Z",
@@ -33,20 +33,20 @@
       "digest": "e2d0dbcfbbc04162e7b33534e4e0fa7562753a59eae314e55388525c735aa59b"
     },
     "/3d-furniture": {
-      "lastmod": "2026-12-30T16:20:40Z",
-      "digest": "dcd8d22034801fce44cb35e84270419a83f27ff0acb2f5864361da78e47b544e"
+      "lastmod": "2026-12-30T16:24:45Z",
+      "digest": "d16ab26ac1f6a16bfe04a90496098dcd691904ff20080162c6152a6f0a72a878"
     },
     "/set-design-assets": {
-      "lastmod": "2026-12-30T16:20:40Z",
-      "digest": "c9125bf288514549a23847ce13a2a75e1b54276dbd587d5735eb3b30f861613a"
+      "lastmod": "2026-12-30T16:24:45Z",
+      "digest": "e8e3145818dd3c14692724a3cd2df9660e11be8f5fa57e75a7ff80d9906898fc"
     },
     "/landscape-design-assets": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "471d08434c92180dc2652e8715d0bd07567f48a7311d56957631006e7c1c2b5a"
+      "lastmod": "2026-12-30T16:24:45Z",
+      "digest": "f7389e45456b559b70986738fe7a58cba440b0da03b0d7ad8b1e03d6b553c159"
     },
     "/cad-drafting-assets": {
-      "lastmod": "2026-12-30T16:20:40Z",
-      "digest": "38239da8365b7ad3870597bc02de8c0e5c7e77ddc1211f715dfc65d4a6f9ea0c"
+      "lastmod": "2026-12-30T16:24:45Z",
+      "digest": "b562769b91d837a66685b73fcf7cb925f70149c6f47fe483481d3e83b0ece9c2"
     },
     "/compare-3d-furniture": {
       "lastmod": "2026-12-29T14:26:02Z",
@@ -61,8 +61,8 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2026-12-30T16:20:40Z",
-      "digest": "664695b46e6c852601483fbda9a3e52a07d548124868ceb80623d44cdf44e551"
+      "lastmod": "2026-12-30T16:24:45Z",
+      "digest": "aa1ab7850963449b3deb9bac08dcf68781be991828723aef6dddc930bc974035"
     },
     "/products/stockholm-2025-pendant-lamp": {
       "lastmod": "2026-12-30T02:12:13Z",
@@ -203,6 +203,10 @@
     "/products/antique-bronze-patio-dining-set": {
       "lastmod": "2026-12-29T14:26:02Z",
       "digest": "125e2c6f1998ac27bc774e3a876d734ddfe8b019627a987fa42d6bc402da28e7"
+    },
+    "/products/diamond-back-eucalyptus-outdoor-loveseat": {
+      "lastmod": "2026-12-30T16:24:45Z",
+      "digest": "839faf04c6a8a9e5be5f1a6ea8ed9b7891d1b624c26ef9f17160248d6974eaa1"
     },
     "/products/spool-202-outdoor-sofa": {
       "lastmod": "2026-12-29T14:26:02Z",
