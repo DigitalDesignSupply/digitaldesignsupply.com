@@ -1,16 +1,16 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2026-12-30T16:24:45Z",
-      "digest": "287d8df6e2194b6c6902a52f594e92606b0f459dbae5276c713887906ce9cd51"
+      "lastmod": "2026-12-30T16:27:49Z",
+      "digest": "4ecb94eb138a4d7f1a3512c7b29138cfb55231413284945a54e4c5312b6cd7fd"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
       "digest": "76506ed5c60f9126dee4dd98e5b188565763a3bfba15d41551ea33449cae9fdd"
     },
     "/chairs": {
-      "lastmod": "2026-12-30T01:07:32Z",
-      "digest": "b42d061eb4eeef021550c7645c5c96d940fcd1890a9eb29d242356eaca559e1f"
+      "lastmod": "2026-12-30T16:27:49Z",
+      "digest": "2c9121fd75338182f2b39e48530c25f0ecf7f2e4e037acd9014061f303b0683e"
     },
     "/sofas": {
       "lastmod": "2026-12-30T16:24:45Z",
@@ -33,16 +33,16 @@
       "digest": "e2d0dbcfbbc04162e7b33534e4e0fa7562753a59eae314e55388525c735aa59b"
     },
     "/3d-furniture": {
-      "lastmod": "2026-12-30T16:24:45Z",
-      "digest": "d16ab26ac1f6a16bfe04a90496098dcd691904ff20080162c6152a6f0a72a878"
+      "lastmod": "2026-12-30T16:27:49Z",
+      "digest": "95a4d6d969eee4db69ea72d09de369a904bdf85b3254f77faa632ce71ce90b62"
     },
     "/set-design-assets": {
-      "lastmod": "2026-12-30T16:24:45Z",
-      "digest": "e8e3145818dd3c14692724a3cd2df9660e11be8f5fa57e75a7ff80d9906898fc"
+      "lastmod": "2026-12-30T16:27:49Z",
+      "digest": "17200dd6a685b3ce91b60671410fc58efe51844da6f4f5ffd3eb45ef9eb2584c"
     },
     "/landscape-design-assets": {
-      "lastmod": "2026-12-30T16:24:45Z",
-      "digest": "f7389e45456b559b70986738fe7a58cba440b0da03b0d7ad8b1e03d6b553c159"
+      "lastmod": "2026-12-30T16:27:49Z",
+      "digest": "dd40cb82d07960b2e09c3895188de2c3eaf8f0437a6e68ce393e1781fde9c299"
     },
     "/cad-drafting-assets": {
       "lastmod": "2026-12-30T16:24:45Z",
@@ -61,8 +61,8 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2026-12-30T16:24:45Z",
-      "digest": "aa1ab7850963449b3deb9bac08dcf68781be991828723aef6dddc930bc974035"
+      "lastmod": "2026-12-30T16:27:49Z",
+      "digest": "2de249f0882c4ba1f77f49adb0d3d5990e0a37630efa814546819863e3c6766b"
     },
     "/products/stockholm-2025-pendant-lamp": {
       "lastmod": "2026-12-30T02:12:13Z",
@@ -191,6 +191,10 @@
     "/products/carver-round-teak-dining-table": {
       "lastmod": "2026-12-29T14:26:02Z",
       "digest": "95060773a9ebfa03ab9d24c69679e3d0d413f720ab2eaa8c55ce113ab83e1a62"
+    },
+    "/products/diamond-back-eucalyptus-outdoor-armchair": {
+      "lastmod": "2026-12-30T16:27:49Z",
+      "digest": "58778059b97c2e4dc8b6c1d39c5c6afe0e486679b1a163c15f6007f824b45bb7"
     },
     "/products/spool-201-outdoor-lounge-chair": {
       "lastmod": "2026-12-29T14:26:02Z",
