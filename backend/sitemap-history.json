@@ -1,8 +1,8 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2026-12-30T16:04:00Z",
-      "digest": "78f4f96a2d5f905a2694174bde8d541cbd1ae5eb1007e1c0821d3f30cb012199"
+      "lastmod": "2026-12-30T16:20:40Z",
+      "digest": "b6503cd9c2a295c53d8081644f6ffb2b38f4d9e68ce71a612b421b6204a7a4bc"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
@@ -13,8 +13,8 @@
       "digest": "b42d061eb4eeef021550c7645c5c96d940fcd1890a9eb29d242356eaca559e1f"
     },
     "/sofas": {
-      "lastmod": "2026-12-30T01:07:32Z",
-      "digest": "3d3b8e985045f1c22b87df4c99ab6f0da07bd67c8cdf0c6c62df0bf1eae6e3ea"
+      "lastmod": "2026-12-30T16:20:40Z",
+      "digest": "04ed5e92d85380c6b405070f1ef1ee3f0bf49fd907a6f10a5f83ae6144105b4b"
     },
     "/tables": {
       "lastmod": "2026-12-30T16:13:29Z",
@@ -33,20 +33,20 @@
       "digest": "e2d0dbcfbbc04162e7b33534e4e0fa7562753a59eae314e55388525c735aa59b"
     },
     "/3d-furniture": {
-      "lastmod": "2026-12-30T16:13:29Z",
-      "digest": "eb170469e0006d4e57ec4cfeaf634bdc471bd672a2d5e6aba96ad6371cb5b34c"
+      "lastmod": "2026-12-30T16:20:40Z",
+      "digest": "dcd8d22034801fce44cb35e84270419a83f27ff0acb2f5864361da78e47b544e"
     },
     "/set-design-assets": {
-      "lastmod": "2026-12-30T16:13:29Z",
-      "digest": "26655356c82cf6f1a75806f3f580507746739dfe52233f50cdba8ead7971082a"
+      "lastmod": "2026-12-30T16:20:40Z",
+      "digest": "c9125bf288514549a23847ce13a2a75e1b54276dbd587d5735eb3b30f861613a"
     },
     "/landscape-design-assets": {
       "lastmod": "2026-12-29T14:26:02Z",
       "digest": "471d08434c92180dc2652e8715d0bd07567f48a7311d56957631006e7c1c2b5a"
     },
     "/cad-drafting-assets": {
-      "lastmod": "2026-12-30T16:13:29Z",
-      "digest": "0e535ea7646b9da82c0a77c860a49c6d29959b4548b4b3faf70d4a3d549e19bc"
+      "lastmod": "2026-12-30T16:20:40Z",
+      "digest": "38239da8365b7ad3870597bc02de8c0e5c7e77ddc1211f715dfc65d4a6f9ea0c"
     },
     "/compare-3d-furniture": {
       "lastmod": "2026-12-29T14:26:02Z",
@@ -61,8 +61,8 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2026-12-30T16:04:00Z",
-      "digest": "3deaa627f212c9c93e6296cd5a35591cefbbb819a49d153f3663afddbc2284fb"
+      "lastmod": "2026-12-30T16:20:40Z",
+      "digest": "664695b46e6c852601483fbda9a3e52a07d548124868ceb80623d44cdf44e551"
     },
     "/products/stockholm-2025-pendant-lamp": {
       "lastmod": "2026-12-30T02:12:13Z",
@@ -79,6 +79,10 @@
     "/products/gullsudare-pendant-shade": {
       "lastmod": "2026-12-30T01:07:32Z",
       "digest": "74069d7ea735d09c579185083bb3c5c638248deb615460ed9efe22890866f070"
+    },
+    "/products/gray-beige-round-arm-sofa": {
+      "lastmod": "2026-12-30T16:20:40Z",
+      "digest": "fc797bf56397aa0aedfd58f7109556c06120c8871e34db0868319010e5bc8230"
     },
     "/products/low-arm-sectional-with-chaise": {
       "lastmod": "2026-12-29T14:26:02Z",
