@@ -8,7 +8,7 @@ const escapeHTML = value => String(value).replace(/[&<>"']/g, c =>
 
 // Use the public listing only. Never derive a shared URL from location.href,
 // checkout data, a request header or a customer-supplied query string.
-function createSharing(listings, domain, collectionFor, summaryFor, {productTitles, collectionTitles}) {
+function createSharing(listings, domain, collectionFor, summaryFor, {productTitles, collectionTitles, previewUrl = (id, src) => src}) {
   const byId = new Map();
   const art = new Map();
   const brand = '/social/dds-store.jpg';
@@ -23,7 +23,7 @@ function createSharing(listings, domain, collectionFor, summaryFor, {productTitl
     let image = /^\/preview\/[a-z0-9-]+\.(?:jpg|png|webp)$/.test(p.image) ? p.image : '';
     if (fs.existsSync(file)) {
       art.set(asset, fs.readFileSync(file));
-      image = asset;
+      image = previewUrl(p.id, asset);
     }
     if (!image) image = brand;
     const {listingTitle}=productTitles.get(p.id);
@@ -50,7 +50,7 @@ function createSharing(listings, domain, collectionFor, summaryFor, {productTitl
         '<meta property="og:image:alt" content="' + alt + '">',
         '<meta name="twitter:image" content="' + domain + image + '">',
         '<meta name="twitter:image:alt" content="' + alt + '">');
-      if (art.has(image)) tags.push('<meta property="og:image:type" content="image/jpeg">',
+      if (art.has(image.split('?')[0])) tags.push('<meta property="og:image:type" content="image/jpeg">',
         '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">');
     }
     byId.set(p.id, tags.join('\n'));

@@ -2431,7 +2431,7 @@ const collectionTitles={
  'light-fixtures':'3D Light Fixtures for SketchUp'+titleBrand,
  'decorative-details':'Decorative Details & Ornaments'+titleBrand
 };
-const sharing=require('./sharing.cjs').createSharing(storefrontCatalog,storeDomain,shopCollection,p=>productSpecs(p,'data').intro,{productTitles,collectionTitles});
+const sharing=require('./sharing.cjs').createSharing(storefrontCatalog,storeDomain,shopCollection,p=>productSpecs(p,'data').intro,{productTitles,collectionTitles,previewUrl});
 const collectionDefinitions={
  'chairs':'The Chairs collection is a library of 3D chair models for dining rooms, offices, living rooms and outdoor spaces.',
  'sofas':'The Sofas collection is a library of 3D sofas, loveseats, sectionals and chaises for interior and outdoor scenes.',
@@ -4006,11 +4006,11 @@ for(const asset of ['dds-promo-wide','dds-promo-tall','dds-reel']){
 }
 assert.equal((await fetch(base+'/promo/production.cjs')).status,404);
 const headPreview=await fetch(base+SOFA_LISTING.image,{method:'HEAD'});assert.equal(headPreview.status,200);assert.equal(headPreview.headers.get('content-length'),String(firstBytes.length));
-for(const item of [STOCKHOLM,LAUTERS,CARAMEL_LISTING,CHAIR_LISTING,SOFA_LISTING]){
+for(const item of [DOCKSTA,STOCKHOLM,LAUTERS,CARAMEL_LISTING,CHAIR_LISTING,SOFA_LISTING]){
  const url='/'+shopCollection(item)+'?product='+item.id;
  const page=await (await fetch(base+url+'&utm_source=facebook')).text();
  assert(page.includes('<meta property="og:url" content="'+storeDomain+url+'">'));
- const imagePath='/social/'+item.id+'.jpg';
+ const imagePath='/social/'+item.id+'.jpg'+(item.id===DOCKSTA.id?'?v=2':'');
  assert(page.includes('<meta property="og:image" content="'+storeDomain+imagePath+'">'));
  const social=await fetch(base+imagePath);
  assert.equal(social.status,200);assert.equal(social.headers.get('content-type'),'image/jpeg');
