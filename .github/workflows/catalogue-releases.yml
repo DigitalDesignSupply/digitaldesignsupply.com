@@ -9,13 +9,40 @@ on:
       - 'social/**'
       - 'index.html'
       - '.github/workflows/catalogue-releases.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - 'social/**'
+      - 'index.html'
+      - '.github/workflows/catalogue-releases.yml'
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
+  definitions:
+    name: Check DDS opening definitions
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Test new items, bundles and collections
+        run: node --test backend/opening-definitions.test.cjs
+      - name: Check all rendered pages in the proposed catalogue
+        if: github.ref != 'refs/heads/main'
+        run: node backend/check-openings.cjs
+      - name: Check rendered pages and verify the same revision on the live site
+        if: github.ref == 'refs/heads/main'
+        run: node backend/check-openings.cjs --live
+
   record:
+    needs: definitions
+    permissions:
+      contents: write
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 12

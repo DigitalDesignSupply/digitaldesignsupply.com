@@ -4,6 +4,7 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
 const {Readable}=require('node:stream');
 const {pipeline}=require('node:stream/promises');
 const heycatch=require('./heycatch.cjs');
+const definitions=require('./opening-definitions.cjs');
 const ACCOUNT='acct_1UnC0ACHLflCsYNH';
 const FLORAL_ARCHIVE_PREVIEW=Object.freeze({"file":"id:PVbe0j3d8MEAAAAAAAA79g","filename":"Stagefold_Floral_Collection_Catalog.jpg","size":4170157});
 const FLORAL_ARCHIVE_LISTING=Object.freeze({"id":"floral-archive","name":"The Floral Archive","era":"Mixed historical styles","category":"Wallpaper","material":"Pattern","price":9,"image":"/preview/floral-archive.jpg","desc":"24 small-scale floral wallpaper designs, from subdued botanical patterns to colorful chintz. Price $9.00 USD. Includes 24 × 120 inch panels, upscaled 300-DPI PNGs (7,200 × 36,000 px), simplified scalable vector SVGs, raster-backed SVGs, original artwork and horizontal repeat previews. Delivered in 12 ZIP volumes (approximately 1.06 GB total). Print proof recommended for close-view applications.","kind":"collection","members":[],"active":true});
@@ -1272,12 +1273,8 @@ function internalTraffic(req){
 function productSpecs(p,mode='html') {
   // Only the public detail page needs the definition. Keep the shorter
   // summaries for product windows, search metadata and sharing.
-  const subject=p.id==='gold'?'The '+p.name+' collection':/^The /.test(p.name)?p.name:'The '+p.name;
-  const lead=(summary,definition,details='')=>{
-    if(mode!=='page')return summary+details;
-    const description=definition||'a 3D model of '+summary[0].toLowerCase()+summary.slice(1);
-    return subject+' is '+description+details;
-  };
+  const lead=(summary,definition,details='')=>mode==='page'&&definition
+    ? definitions.productSubject(p)+' is '+definition+details : summary+details;
   const models = [['SKP','SketchUp model'],['BLEND','Blender model'],['FBX','3D model for Cinema 4D and other apps'],['OBJ','3D model with texture files'],['MTL','Material definitions for the OBJ model']];
   const prints = [['STL','Full-size print mesh in millimeters'],['3MF','Full-size print model in millimeters']];
   const extras = [['RB','SketchUp Ruby scripts'],['JSON','Model data'],['TXT','User guide']];
@@ -1413,7 +1410,13 @@ function productSpecs(p,mode='html') {
   };
   const item=specs[p.id];
   if(mode==='data')return item||{intro:p.desc||p.name,groups:[]};
-  if(!item) return '<p>'+esc(p.desc)+'</p>';
+  // The page is server-rendered. The browser's product window keeps its summary.
+  if(mode==='page'){
+    const intro=definitions.productIntro(p,item?.intro,includedFormats(item?.groups||[]),seoById);
+    if(!item)return '<p>'+esc(intro)+'</p>';
+    item.intro=intro;
+  }
+  if(!item) return '<p>'+esc(p.desc||p.name)+'</p>';
   const row=([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>';
   const facts=[['Download',item.download]];
   if(item.size)facts.unshift([item.sizeLabel||'Size',item.size]);
@@ -2539,9 +2542,15 @@ const sitemap=require('./sitemap.cjs');
 // Exclude navigation, recommendations, scripts and checkout state. The listing
 // cards on the home and collection pages are rendered client-side, so include
 // their own records too, never the whole embedded shopping bag catalogue.
+const openingParagraphs=new Map();
 function sitemapVersions(){
  const versions={};
- function add(route,html,cards){
+ function add(route,html,cards,subject){
+  // Reuse the actual rendered HTML at startup. Service and policy pages
+  // lead with instructions rather than catalogue definitions.
+  if(route!=='/custom-request'&&route!==licence.path){
+   openingParagraphs.set(route,definitions.readOpening(route,html,seoEscape(subject)));
+  }
   const title=html.match(/<title>[^<]*<\/title>/)?.[0];
   const description=html.match(/<meta name="description"[^>]*>/)?.[0];
   const structured=html.match(/<script type="application\/ld\+json">.*?<\/script>/gs);
@@ -2558,17 +2567,18 @@ function sitemapVersions(){
  }
  add('/',storefront('',null,true),shopCards());
  add('/custom-request',require('./custom.cjs').form);
- for(const g of seoCollections)add(g.path,storefront(g.path.slice(1),null,true),shopCards(g));
+ for(const g of seoCollections)add(g.path,storefront(g.path.slice(1),null,true),shopCards(g),definitions.collectionSubject(g.heading));
  for(const g of seoGroups)add(g.path,seoCategoryPage(g));
  for(const g of [comparison,comparison.warehouse])add(g.path,seoComparisonPage(g));
  add(licence.path,licencePage());
  add(changelog.path,changelogPage());
- for(const p of publicListings)add(productPath(p),seoProductPage(p,true));
+ for(const p of publicListings)add(productPath(p),seoProductPage(p,true),null,definitions.productSubject(p));
  return versions;
 }
 const versions=sitemapVersions();
 const {pages:sitemapPages}=sitemap.changes(require('./sitemap-history.json'),versions);
 module.exports.versions=versions;
+module.exports.openingParagraphs=openingParagraphs;
 
 function seoSitemap(){
  const pages=[...seoCollections,...infoPages,...listingPages];
@@ -2649,7 +2659,7 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
    .replace('<title>Digital Design Supply | Digital design assets created by designers, for designers.</title>','<title>Digital Design Supply | Design Assets from Concept to Drafting</title>')
    .replace('<meta name="description" content="Digital design assets created by designers, for designers.">','<meta name="description" content="Digital design assets created by designers, for designers. Coordinated 3D models, transparent images and CAD drawings support concept development, modeling, rendering and drafting.">');
  }else{
-  raw=raw.replace('<span id="count" aria-live="polite"></span></div><div class="filters"','<span id="count" aria-live="polite"></span></div><p class="collection-intro">'+seoEscape(collectionDefinitions[collection])+'</p><p class="collection-intro"><strong>'+importPromise+'</strong> We tested FBX and OBJ imports in Blender 4.3. '+licenceLink+'</p><div class="filters"');
+  raw=raw.replace('<span id="count" aria-live="polite"></span></div><div class="filters"','<span id="count" aria-live="polite"></span></div><p class="collection-intro">'+seoEscape(definitions.collectionIntro(title,items,collectionDefinitions[collection]))+'</p><p class="collection-intro"><strong>'+importPromise+'</strong> We tested FBX and OBJ imports in Blender 4.3. '+licenceLink+'</p><div class="filters"');
  }
  const script='<script>catalog=SEED;bag=bag.filter(id=>catalog.some(p=>p.id===id&&p.active));save("sf-bag",bag);const originalCart=cart;cart=function(){originalCart();const b=$("checkout");if(b){b.textContent="Checkout";const p=b.parentElement.querySelector("p.muted");if(p)p.textContent="USD · digital downloads after verified checkout."}};$("cartBtn").onclick=cart;checkout=async function(){const msg=$("checkoutMessage"),b=$("checkout");b.disabled=true;try{window.ddsCheckout(bag)}catch{}try{const requestId=crypto.randomUUID();const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ids:bag,requestId,metrics:window.ddsAnalyticsAllowed?.()===true})});const d=await r.json();if(!r.ok)throw Error(d.error);location.assign(d.url)}catch(e){msg.textContent=e.message;b.disabled=false}};const owner=$("adminBtn");if(owner)owner.style.display="none";$("demoBanner").textContent='+JSON.stringify(enabled()?'Secure Stripe checkout · instant digital delivery.':'Checkout is temporarily closed.')+';initFilters();render();</script>';
  raw=raw.replace(/<footer\b/i,()=>feedbackInvite+'<footer').replace(/function track\(type,id=''\)\{[^\n]+\}/,()=> 'function track(type,id=\'\'){if(window.sfAnalytics)window.sfAnalytics(type,id);else (window.sfPendingAnalytics=window.sfPendingAnalytics||[]).push([type,id])}').replace('</body>',script+'<script>('+productImageViewer.toString()+')();</script>'+analyticsNotice+'<script>'+analyticsScript()+'for(const a of (window.sfPendingAnalytics||[]))window.sfAnalytics(...a);delete window.sfPendingAnalytics;</script><script>('+installWebsiteShare.toString()+')();</script></body>');
@@ -2984,12 +2994,15 @@ function assertHomeNav(html){
  assert(header.includes('class="brand"'));
  assert.equal(header.split(homeLink).length,2,'Expected a single Home button alongside the logo');
 }
-function assertOpeningDefinition(html){
- const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1]||'';
- const opening=main.match(/<p\b[^>]*>([\s\S]*?)<\/p>/)?.[1]||'';
- assert.match(opening,/^[^<.?!]+ is [^<.?!]+\./);
+function assertOpeningDefinition(route,html){
+ const expected=openingParagraphs.get(route);
+ assert(expected,route+' is missing from the opening definition checks');
+ assert.equal(definitions.firstParagraph(route,html),expected,route+' changed its first paragraph');
 }
-for(const html of [testHomeHtml,changelogPage(),seoComparisonPage(),seoComparisonPage(comparison.warehouse),...seoGroups.map(seoCategoryPage)])assertOpeningDefinition(html);
+assertOpeningDefinition('/',testHomeHtml);
+assertOpeningDefinition(changelog.path,changelogPage());
+for(const guide of [comparison,comparison.warehouse])assertOpeningDefinition(guide.path,seoComparisonPage(guide));
+for(const group of seoGroups)assertOpeningDefinition(group.path,seoCategoryPage(group));
 assertHomeNav(licencePage());
 assertHomeNav(seoComparisonPage());
 const hasCompareNav=html=>html.slice(0,html.indexOf('</header>')).includes(compareLink);
@@ -3057,7 +3070,7 @@ for(const p of publicListings){
   assert(card.includes('PNG')&&/front/i.test(card),p.id);
  }
  const {intro}=productSpecs(p,'data');
- assertOpeningDefinition(page);
+ assertOpeningDefinition(productPath(p),page);
  assert(productSpecs(p).includes('<p>'+seoEscape(intro)+'</p>'),p.id);
  assert(product.description.startsWith(intro),p.id);
  assert.equal(product.offers['@type'],'Offer');
@@ -3110,7 +3123,7 @@ const lightingIds=publicListings.filter(p=>p.category==='Lighting'&&p.kind!=='bu
 assert.deepEqual(Object.keys(homeCards).filter(id=>homeCards[id].includes('model-source')).sort(),lightingIds);
 for(const {path,filter} of seoCollections){
  const html=storefront(path.slice(1));
- assertOpeningDefinition(html);
+ assertOpeningDefinition(path,html);
  assert(html.includes('<p class="collection-intro"><strong>'+importPromise+'</strong> We tested FBX and OBJ imports in Blender 4.3. '+licenceLink+'</p>'));
  assert.match(html,/<select id="era" aria-describedby="period-note"[^>]*>.*?<\/select><\/div><p id="period-note">/);
  assert.equal(html.split('id="period-note"').length,2);
