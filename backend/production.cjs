@@ -2199,9 +2199,9 @@ const seoImage=p=>{
 };
 const seoGroups=[
  {path:'/3d-furniture',title:'3D Furniture Models for SketchUp',socialTitle:'3D Furniture Models for SketchUp & Blender',heading:'3D furniture models',description:'Download digital chair, sofa and patio furniture models for SketchUp, Blender and other 3D software. Explore matching images and CAD drawings where included.',intro:'A 3D furniture model is a digital object you can place in a scene to check a layout or render a room. Our furniture assets are designed for scenic designers, interior designers, architectural visualizers and 3D artists. Select a model for its exact available file formats, dimensions and matching views.',filter:p=>p.category==='Furniture'},
- {path:'/set-design-assets',title:'Set Design Assets for Theatre & Film',socialTitle:'Scenic & Set Design Assets for Theatre and Film',heading:'Scenic and set design assets',description:'Digital scenery, furniture, wallpaper, ornament and drafting resources for theatrical scenic design, film production design and immersive environments.',intro:'A set design asset is a digital model, drawing or image used to design a stage set, film environment or immersive space. Explore furniture for blocking and renderings, architectural details for scenic models and decorative patterns for concept boards and scenic artwork. Review each asset’s file formats before purchase.',filter:p=>p.category==='Furniture'||['Architecture','Ornament','Wallpaper','Bundles','Lighting'].includes(p.category)},
+ {path:'/set-design-assets',title:'Set Design Assets for Theatre & Film',socialTitle:'Scenic & Set Design Assets for Theatre and Film',heading:'Scenic and set design assets',description:'Browse theatre and film set design assets for ground plans, model boxes and renderings. Compare 3D furniture, lighting and architectural details.',intro:'A set design asset is a digital model, drawing or image used to design a stage set, film environment or immersive space. Explore furniture for blocking and renderings, architectural details for scenic models and decorative patterns for concept boards and scenic artwork. Review each asset’s file formats before purchase.',filter:p=>p.category==='Furniture'||['Architecture','Ornament','Wallpaper','Bundles','Lighting'].includes(p.category)},
  {path:'/landscape-design-assets',title:'Landscape Design Assets & Furniture',socialTitle:'Outdoor Furniture 3D Models & Landscape Design Assets',heading:'Outdoor and landscape design assets',description:'Outdoor patio dining furniture models and architectural details for garden, terrace, courtyard and landscape visualization. Explore SketchUp, Blender, CAD and PNG formats where available.',intro:'A landscape design asset is a digital model or drawing used to plan and visualize an outdoor space. This selection includes patio seating, tables and dining sets for courtyards, terraces and gardens.',filter:p=>p.room==='Outdoor'||p.id==='railings'},
- {path:'/cad-drafting-assets',title:'CAD Furniture Drawings & PNG Views',socialTitle:'CAD Furniture Drawings & 2D Design Assets',heading:'CAD and drafting assets',description:'Explore furniture packs with DXF CAD views and transparent PNGs for technical drafting, presentation and visualization.',intro:'A CAD drafting asset is a digital drawing you can place in a plan or elevation. These furniture packs include DXF drawings and matching images for presentations. Check the exact views, dimensions and scale on each product page.',filter:p=>p.category==='Furniture'&&/\bDXF\b/i.test(p.desc||'')}
+ {path:'/cad-drafting-assets',title:'Furniture CAD Drawings in DXF',socialTitle:'CAD Furniture Drawings & 2D Design Assets',heading:'CAD and drafting assets',description:'Explore furniture packs with DXF CAD views and transparent PNGs for technical drafting, presentation and visualization.',intro:'A CAD drafting asset is a digital drawing you can place in a plan or elevation. These furniture packs include DXF drawings and matching images for presentations. Check the exact views, dimensions and scale on each product page.',filter:p=>p.category==='Furniture'&&includedFormats(productSpecs(p,'data').groups).includes('DXF')}
 ];
 const comparison=require('./furniture-comparison.cjs');
 const seoGuides=[...seoGroups,comparison,comparison.warehouse,licence];
@@ -2541,7 +2541,18 @@ function productPageTitles(p,warn=console.warn){
 }
 // Resolve the catalogue once so a new overlong name is flagged once per build.
 const productTitles=new Map(publicListings.map(p=>[p.id,productPageTitles(p)]));
-function seoDescription(p,summary){const base=summary.replace(/\s+/g,' ').trim();const suffix=p.category==='Furniture'?' Digital 3D furniture asset. See included model, image and drafting formats.':' Digital design download for scenic and visual design.'; const all=base+suffix;return all.length<=165?all:all.slice(0,162).replace(/\s+\S*$/,'')+'…'}
+function seoDescription(p,{intro,groups}){
+ const formats=includedFormats(groups);
+ const labels=['SKP','BLEND','DWG','DXF','PNG','SVG','FBX','OBJ','STL','3MF'].filter(f=>formats.includes(f))
+  .map(f=>f==='SKP'?'SketchUp (SKP)':f==='BLEND'?'Blender':f);
+ const lead='Download '+p.name+' for '+seoPrice(p)+'.';
+ while(labels.length){
+  const copy=lead+' Includes '+formatList.format(labels)+'.';
+  if(copy.length<=160)return copy;
+  labels.pop();
+ }
+ return intro.length<=160?intro:lead;
+}
 function seoHead(titles,desc,canonical,image='',extra=''){
  const {title,socialTitle}=typeof titles==='string'?{title:titles,socialTitle:titles}:titles;
  const e=seoEscape;
@@ -2736,11 +2747,27 @@ function seoComparisonPage(guide=comparison){
  });
  return seoPage(guide.title,guide.description,guide.path,body,schema,seoImage(chair),comparison.css);
 }
+function designAdvice(route){
+ const tips={
+  '/3d-furniture':['Choosing a model for SketchUp or Blender','Start with the footprint. Compare the full width of a <a href="/sofas">sofa</a> with the wall length, then check the arm height against nearby windows. Look for SKP for SketchUp or BLEND for Blender in the file list.'],
+  '/set-design-assets':['Checking stage sightlines with furniture','Place the <a href="/chairs">chairs</a> in the ground plan twice, tucked in and pulled out. Trace the actor’s cross behind them, then check the view from the extreme audience seats in 3D. A chair back can hide a seated actor even when the plan looks clear.'],
+  '/landscape-design-assets':['Comparing patio layouts','Try a round and a rectangular <a href="/tables">dining table</a> in the same space. Draw the door swing and leave the chairs pulled out to see which arrangement keeps a path to the garden. Compare matching <a href="/outdoor-furniture">outdoor seating and dining sets</a>.'],
+  '/cad-drafting-assets':['Using furniture CAD drawings in plan and elevation','Check the drawing units after importing a DXF. Measure a known dimension such as the width of a <a href="/bookcases">bookcase</a> before copying it into your ground plan. Use the front elevation to check shelf heights and the transparent PNG for presentation artwork.']
+ };
+ const tip=tips[route];
+ return tip?'<aside style="max-width:75ch;margin:1.3rem 0"><h2 style="font-size:1.25rem">'+tip[0]+'</h2><p style="margin-top:.5rem">'+tip[1]+'</p></aside>':'';
+}
+function relatedListings(p,category){
+ const peers=publicListings.filter(category.filter);
+ const index=peers.findIndex(item=>item.id===p.id);
+ if(index<0)return peers.slice(0,6);
+ return peers.slice(index+1).concat(peers.slice(0,index)).slice(0,6);
+}
 function seoCategoryPage(group){
  const items=publicListings.filter(group.filter);
  const breadcrumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:storeDomain+'/'},{'@type':'ListItem',position:2,name:group.heading,item:storeDomain+group.path}]};
  const titles={title:group.title+titleBrand,socialTitle:(group.socialTitle||group.title)+titleBrand};
- return seoPage(titles,group.description,group.path,'<section class="panel"><h1>'+seoEscape(group.heading)+'</h1><p>'+seoEscape(group.intro)+'</p>'+seoCards(items)+'<h2>Browse other design assets</h2>'+seoBrowseLinks()+'</section>',breadcrumbs);
+ return seoPage(titles,group.description,group.path,'<section class="panel"><h1>'+seoEscape(group.heading)+'</h1><p>'+seoEscape(group.intro)+'</p>'+designAdvice(group.path)+seoCards(items)+'<h2>Browse other design assets</h2>'+seoBrowseLinks()+'</section>',breadcrumbs);
 }
 const formatList=new Intl.ListFormat('en-US');
 function productSchema(p,canCheckout,{intro,groups}=productSpecs(p,'data'),image=seoImage(p)){
@@ -2764,10 +2791,10 @@ function seoProductPage(p,canCheckout){
  const category=seoCollections.find(g=>g.filter(p))||seoGroups.find(g=>g.path===(p.room==='Outdoor'?'/landscape-design-assets':p.category==='Furniture'?'/3d-furniture':'/set-design-assets'));
  const specs=productSpecs(p,'data');
  const titles=productTitles.get(p.id),{heading}=titles;
- const image=seoImage(p),route=productPath(p),description=seoDescription(p,specs.intro);
+ const image=seoImage(p),route=productPath(p),description=seoDescription(p,specs);
  const product=productSchema(p,canCheckout,specs,image);
  const breadcrumb={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:storeDomain+'/'},{'@type':'ListItem',position:2,name:category.heading,item:storeDomain+category.path},{'@type':'ListItem',position:3,name:p.name,item:storeDomain+route}]};
- const related=publicListings.filter(x=>x.id!==p.id&&category.filter(x)).slice(0,6);
+ const related=relatedListings(p,category);
  const body='<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="'+category.path+'">'+seoEscape(category.heading)+'</a></nav><section class="panel seo-detail"><div>'+(image?'<img src="'+seoEscape(image)+'" alt="'+seoEscape(p.name+' digital design asset preview')+'">':'')+'<div class="price">'+seoPrice(p)+'</div><a class="btn" href="'+seoEscape(listingPath(p))+'">View listing &amp; add to bag</a>'+fullSetLinks(p)+'<div class="muted">Digital download only. '+(canCheckout?'Secure checkout on the storefront.':'Checkout is temporarily unavailable.')+'</div></div><div><div class="eyebrow">'+seoEscape(p.era+' / '+p.category)+'</div><h1>'+seoEscape(heading)+'</h1>'+productSpecs(p,'page')+(p.id===EUCALYPTUS_SET.id?modelSource(p):'')+'</div></section><section><h2>More '+seoEscape(category.heading.toLowerCase())+'</h2>'+seoCards(related)+seoBrowseLinks()+'</section>';
  return seoPage(titles,description,route,body,[product,breadcrumb],image);
 }
@@ -2946,7 +2973,7 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
   const canonical=storeDomain+'/'+collection;
   const socialTitle=collection==='outdoor-furniture'?'Outdoor Furniture 3D Models for SketchUp & Blender | Digital Design Supply':collection==='light-fixtures'?'3D Light Fixtures for SketchUp & Blender | Digital Design Supply':collection==='decorative-details'?'Decorative Details & Architectural Ornaments | Digital Design Supply':collection==='bookcases'?'3D Bookcase Models for SketchUp & Blender | Digital Design Supply':collection==='tables'?'3D Table Models for SketchUp & Blender | Digital Design Supply':collection==='chairs'?'3D Chair Models for SketchUp & Blender | Digital Design Supply':collection==='sofas'?'3D Sofa Models for SketchUp & Blender | Digital Design Supply':'3D Models, CAD & Set Design Assets | Digital Design Supply';
   const title=collectionTitles[collection]||socialTitle;
-  const description=collection==='outdoor-furniture'?'Browse outdoor chairs, sofas, dining tables and patio sets for SketchUp and Blender. Download matching PNG views and scaled CAD drawings.':collection==='light-fixtures'?'Browse pendant lamps, floor lamps, desk lamps and pendant shades for SketchUp and Blender. Each lighting model includes transparent PNG views and scaled CAD drawings.':collection==='decorative-details'?'Shop decorative architectural details, pilaster capitals, cartouches, millwork and ornaments, with coordinated 3D models, CAD and image assets where included.':collection==='bookcases'?'Explore bookcase and bookshelf models for SketchUp and Blender with matching scaled CAD drawings and transparent PNG views.':collection==='tables'?'Shop dining and outdoor table models for SketchUp and Blender with scaled CAD drawings and transparent PNG views.':collection==='chairs'?'Shop digital dining, office, living room and outdoor chair models, with matching CAD and PNG views where included.':collection==='sofas'?'Shop digital sofa and sectional 3D furniture models for rendering, concept development and drafting.':'Shop coordinated 3D furniture models, scenic and set design assets, CAD drawings, textures and transparent images for theatre, film and landscape visualization.';
+  const description=collection==='outdoor-furniture'?'Browse outdoor chairs, sofas, dining tables and patio sets for SketchUp and Blender. Download matching PNG views and scaled CAD drawings.':collection==='light-fixtures'?'Browse pendant lamps, floor lamps, desk lamps and pendant shades for SketchUp and Blender. Each lighting model includes transparent PNG views and scaled CAD drawings.':collection==='decorative-details'?'Shop decorative architectural details, pilaster capitals, cartouches, millwork and ornaments, with coordinated 3D models, CAD and image assets where included.':collection==='bookcases'?'Explore bookcase and bookshelf models for SketchUp and Blender with matching scaled CAD drawings and transparent PNG views.':collection==='tables'?'Shop dining and outdoor table models for SketchUp and Blender with scaled CAD drawings and transparent PNG views.':collection==='chairs'?'Shop digital dining, office, living room and outdoor chair models, with matching CAD and PNG views where included.':collection==='sofas'?'Shop digital sofa and sectional 3D furniture models for rendering, concept development and drafting.':'Download 3D furniture models for SketchUp and Blender, CAD drawings and transparent PNG views for scenic design, film sets and interiors.';
   let extra=productId?'<meta name="robots" content="noindex, follow">':collection?seoJson(website):homeSchema;
   if(!collection&&!productId){
    extra+=faqStyle;
