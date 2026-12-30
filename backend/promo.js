@@ -7,8 +7,12 @@
   const sound = tools.querySelector('[data-sound]');
   const expand = tools.querySelector('[data-expand]');
   const phone = matchMedia('(max-width: 640px)');
+  const touch = matchMedia('(pointer: coarse)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let wanted = !reduced.matches && !navigator.connection?.saveData;
+  // Keep the poster on phones, including landscape, until Play is tapped.
+  const tapToPlay = () => phone.matches || touch.matches;
+  let wanted = !tapToPlay() && !reduced.matches && !navigator.connection?.saveData;
+  let tallSource = phone.matches;
   let visible = !('IntersectionObserver' in window);
   const label = (button, text) => {
     button.title = text;
@@ -28,6 +32,12 @@
   function sync() {
     const id = ++request;
     if (wanted && visible && !document.hidden) {
+      // load() can fetch an MP4 even with preload="none". Re-select the
+      // source after rotation only when playback is actually requested.
+      if (tallSource !== phone.matches) {
+        tallSource = phone.matches;
+        video.load();
+      }
       // Start with the soundtrack. If the browser requires a gesture for audio,
       // keep the visual playing and offer a single tap to replay with sound.
       video.play().catch(error => {
@@ -56,7 +66,7 @@
   sound.addEventListener('click', () => {
     indicateBlocked(false);
     video.muted = !video.muted;
-    if (!video.muted) {
+    if (!video.muted && (wanted || !tapToPlay())) {
       if (video.readyState) video.currentTime = 0;
       wanted = true;
       sync();
@@ -77,7 +87,14 @@
   for (const event of ['play','pause','volumechange']) video.addEventListener(event, update);
   document.addEventListener('fullscreenchange', update);
   document.addEventListener('visibilitychange', sync);
-  phone.addEventListener('change', () => { poster(); video.load(); sync(); });
+  phone.addEventListener('change', () => {
+    if (phone.matches) {
+      wanted = false;
+      indicateBlocked(false);
+    }
+    poster();
+    sync();
+  });
   reduced.addEventListener('change', () => { if (reduced.matches) { wanted = false; sync(); } });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {

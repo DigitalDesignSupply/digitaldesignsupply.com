@@ -2622,6 +2622,7 @@ function llmsText(){
 ${sections.filter(([,pages])=>pages.length).map(([title,pages])=>'## '+title+'\n\n'+pages.map(link).join('\n')).join('\n\n')}
 `;
 }
+const mobileShopStyle=fs.readFileSync(path.join(__dirname,'mobile-shop.css'),'utf8');
 const layoutCache=new Map();
 const sitemap=require('./sitemap.cjs');
 // Exclude navigation, recommendations, scripts and checkout state. The listing
@@ -2761,6 +2762,7 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
 </style></head>`);
  if(!collection)raw=promo.decorate(raw).replace('Shop curated bundles</a>','Shop curated bundles</a><a class="btn custom-link" href="/custom-request">Request a custom item</a>').replace('</head>','<style>.hero .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hero .actions .custom-link{grid-column:1/-1;background:#d8ed79;color:#17211e;text-align:center;justify-content:center}.hero .actions .custom-link:hover{background:#c5e257}@media(max-width:640px){.hero .actions{grid-template-columns:1fr}}</style></head>');
  if(!canCheckout)raw=raw.replace(/(<div id="demoBanner"[^>]*>)[^<]*/,'$1Checkout is temporarily closed.');
+ if(!collection||collection==='chairs')raw=raw.replace('</head>',()=>'<style>'+mobileShopStyle+'</style></head>');
  // Cache only the shared layout. Apply product-specific metadata below.
  if(useTiles||process.argv.includes('--self-test'))layoutCache.set(layoutKey,raw);
  }
