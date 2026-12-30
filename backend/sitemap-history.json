@@ -1,32 +1,36 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2026-12-30T00:57:47Z",
-      "digest": "69d3026ac4b5adf7165b09827b9ad24cc7c1fdc43f1339c7905c9f757569340a"
+      "lastmod": "2026-12-30T01:07:32Z",
+      "digest": "fc7fa94960bc724679f7b2631d4cc2b0d43e888c9d2cd9ed76d6196c77dcd00f"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
       "digest": "76506ed5c60f9126dee4dd98e5b188565763a3bfba15d41551ea33449cae9fdd"
     },
     "/chairs": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "ddee2a20a4e8490c92c361f15e98176051430b1a65f64cfd6b1fe8fdcb3a1048"
+      "lastmod": "2026-12-30T01:07:32Z",
+      "digest": "b42d061eb4eeef021550c7645c5c96d940fcd1890a9eb29d242356eaca559e1f"
     },
     "/sofas": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "d36688e18c7f1deb75857a691e8bc9eeba4b24d9923f586c51335e2a56ab9b28"
+      "lastmod": "2026-12-30T01:07:32Z",
+      "digest": "3d3b8e985045f1c22b87df4c99ab6f0da07bd67c8cdf0c6c62df0bf1eae6e3ea"
     },
     "/tables": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "760760bb98af8c6696c62145483e0ce0fb5b80094b136868ecf9fc94e2111097"
+      "lastmod": "2026-12-30T01:07:32Z",
+      "digest": "c299abe5fdc27550c4972bbd2c36b2a46d81b6c3902d3862fc79f4cffa12961f"
     },
     "/bookcases": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "ae51949b868bc6fffb7c298c0b7032d03cb369e51d70e98c6163a5deefa2b3ad"
+      "lastmod": "2026-12-30T01:07:32Z",
+      "digest": "6ac5a5876447eb8bda4ad9eb8979ddc64c03b19ea8f13ed297afdb7b28ffd9bd"
+    },
+    "/light-fixtures": {
+      "lastmod": "2026-12-30T01:07:32Z",
+      "digest": "2866aec0dc5b8669cae7116a87381e0725c40f3166d613b5d28abb04d002f6c4"
     },
     "/decorative-details": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "1d3e4ecf50821033e91dcf6997287991621499bbb5939a7fbefc91df2b39d845"
+      "lastmod": "2026-12-30T01:07:32Z",
+      "digest": "e2d0dbcfbbc04162e7b33534e4e0fa7562753a59eae314e55388525c735aa59b"
     },
     "/3d-furniture": {
       "lastmod": "2026-12-29T14:26:02Z",
@@ -57,16 +61,16 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2026-12-30T00:57:47Z",
-      "digest": "1ef539180cb4c62265e432e9785f8c7f7743351b70388be6a5b05e5f77b5e1f1"
+      "lastmod": "2026-12-30T01:07:32Z",
+      "digest": "a4e1996ddf8892a1e10e732a5ff127166c6e8fdffc75db4c05f4687920033f30"
     },
     "/products/forsa-work-lamp": {
-      "lastmod": "2026-12-30T00:57:47Z",
-      "digest": "2e69562e38804379d38e970099cb5a97d6f38c752f86b77233743c58fc446865"
+      "lastmod": "2026-12-30T01:07:32Z",
+      "digest": "2f15529d63eb88f37a74894722a689217f235355a5a68b5f83499dacaf23cc05"
     },
     "/products/gullsudare-pendant-shade": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "4d4b5890e810325536e0755a04744eb7a93f770d71a8f33782f03c6111d9b32c"
+      "lastmod": "2026-12-30T01:07:32Z",
+      "digest": "74069d7ea735d09c579185083bb3c5c638248deb615460ed9efe22890866f070"
     },
     "/products/low-arm-sectional-with-chaise": {
       "lastmod": "2026-12-29T14:26:02Z",
