@@ -1,8 +1,8 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "7f2613aa314a0b58990eaa8e0f505d5b543c3526f62cfead17ad3b6194541400"
+      "lastmod": "2026-12-30T00:57:47Z",
+      "digest": "69d3026ac4b5adf7165b09827b9ad24cc7c1fdc43f1339c7905c9f757569340a"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
@@ -33,8 +33,8 @@
       "digest": "6b0cb4991887ab9d5513da8f92eb1d10538d74b55b24559900f6605744ab8690"
     },
     "/set-design-assets": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "28fa9fb4a74d567e5c11446fd48b07c1ca57d56975bdfe78c6058fe12b9ac0bb"
+      "lastmod": "2026-12-30T00:57:47Z",
+      "digest": "7fe884964d102e812a6027a259c7d4d330c7ba0cf8ad4fd4900c341bc8268cbb"
     },
     "/landscape-design-assets": {
       "lastmod": "2026-12-29T14:26:02Z",
@@ -57,8 +57,12 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "3b526c6be7174e3fc6c7dfd4318e1eeb18b24f333ba7d8e104d60c5414fda063"
+      "lastmod": "2026-12-30T00:57:47Z",
+      "digest": "1ef539180cb4c62265e432e9785f8c7f7743351b70388be6a5b05e5f77b5e1f1"
+    },
+    "/products/forsa-work-lamp": {
+      "lastmod": "2026-12-30T00:57:47Z",
+      "digest": "2e69562e38804379d38e970099cb5a97d6f38c752f86b77233743c58fc446865"
     },
     "/products/gullsudare-pendant-shade": {
       "lastmod": "2026-12-29T14:26:02Z",
