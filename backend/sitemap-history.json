@@ -1,8 +1,8 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2026-12-30T01:46:11Z",
-      "digest": "6d16d457ac1692eb15f23880820c28f57d4ebcad83d56b767fed3aba2bc51900"
+      "lastmod": "2026-12-30T02:12:13Z",
+      "digest": "1aa7d40e1691957cdab36127da805a2f06c5e377c4ad4db2d26fb06df3ed63a6"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
@@ -25,8 +25,8 @@
       "digest": "6ac5a5876447eb8bda4ad9eb8979ddc64c03b19ea8f13ed297afdb7b28ffd9bd"
     },
     "/light-fixtures": {
-      "lastmod": "2026-12-30T01:46:11Z",
-      "digest": "4646172139d75104cd013c6c2c75675ce1dd7cdcec978c37b8ca4d517ba20ca0"
+      "lastmod": "2026-12-30T02:12:13Z",
+      "digest": "c99d98659256dbe131f306cfc10103e30360ca4d794c09d69a6359f4acbe6557"
     },
     "/decorative-details": {
       "lastmod": "2026-12-30T01:07:32Z",
@@ -37,8 +37,8 @@
       "digest": "6b0cb4991887ab9d5513da8f92eb1d10538d74b55b24559900f6605744ab8690"
     },
     "/set-design-assets": {
-      "lastmod": "2026-12-30T01:46:11Z",
-      "digest": "c4feeb6c75dc041a681a9f742ed8546e6687d2806081c8c6fb4535082a4c8a38"
+      "lastmod": "2026-12-30T02:12:13Z",
+      "digest": "c194b8d7a683fc132424a85e224bc0d2759327200aa9b4568a3bb794f0c0e711"
     },
     "/landscape-design-assets": {
       "lastmod": "2026-12-29T14:26:02Z",
@@ -61,8 +61,12 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2026-12-30T01:46:11Z",
-      "digest": "39b53e5a3182bcd678991fcc0084f81e5018d6846b56478ed1937c66f702d4c2"
+      "lastmod": "2026-12-30T02:12:13Z",
+      "digest": "7ccfeaa8225bae81b20393122aa3ba8fdf8af29d0a056f0afe8155f054544979"
+    },
+    "/products/stockholm-2025-pendant-lamp": {
+      "lastmod": "2026-12-30T02:12:13Z",
+      "digest": "e7b120b6b92ee116f183e7aeb3f903d257d345576ce9c023d6cd7833fbec09f1"
     },
     "/products/lauters-floor-lamp": {
       "lastmod": "2026-12-30T01:46:11Z",
