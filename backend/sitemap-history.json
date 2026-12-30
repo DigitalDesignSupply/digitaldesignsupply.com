@@ -1,8 +1,8 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2026-12-30T16:36:17Z",
-      "digest": "f28d12f7027280d8bff46bf02a3b8a0d65fe3b9f2988212dedc2c843bb914745"
+      "lastmod": "2026-12-30T16:37:47Z",
+      "digest": "c3f7af9d57c88d08f8688192861c9598e03d34bb5569ef3f5560db4fd70ec1e7"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
@@ -17,8 +17,8 @@
       "digest": "fe6b708e151e5b0975591f086e67da7d8fa3bea82c7bd450782c3203ef38f06c"
     },
     "/tables": {
-      "lastmod": "2026-12-30T16:13:29Z",
-      "digest": "cc546415b069c65e49967a37be334b9f1a718c4cc543231feade33dbda133e06"
+      "lastmod": "2026-12-30T16:37:47Z",
+      "digest": "41bcc74f77bde9fd657603eeb275986209ecc8eaa109628d7ea8db6cf462bf5e"
     },
     "/bookcases": {
       "lastmod": "2026-12-30T01:07:32Z",
@@ -33,16 +33,16 @@
       "digest": "e2d0dbcfbbc04162e7b33534e4e0fa7562753a59eae314e55388525c735aa59b"
     },
     "/3d-furniture": {
-      "lastmod": "2026-12-30T16:27:49Z",
-      "digest": "95a4d6d969eee4db69ea72d09de369a904bdf85b3254f77faa632ce71ce90b62"
+      "lastmod": "2026-12-30T16:37:47Z",
+      "digest": "5e27213415e7e3bf5a19a57b1fcf4198f2830bd3fe45927e96422cf76bc43f76"
     },
     "/set-design-assets": {
-      "lastmod": "2026-12-30T16:27:49Z",
-      "digest": "17200dd6a685b3ce91b60671410fc58efe51844da6f4f5ffd3eb45ef9eb2584c"
+      "lastmod": "2026-12-30T16:37:47Z",
+      "digest": "18c72b467363fe733a427543967156fb87a886bd89e603d8ec9c27d6acd8f3fa"
     },
     "/landscape-design-assets": {
-      "lastmod": "2026-12-30T16:27:49Z",
-      "digest": "dd40cb82d07960b2e09c3895188de2c3eaf8f0437a6e68ce393e1781fde9c299"
+      "lastmod": "2026-12-30T16:37:47Z",
+      "digest": "27384e85dd2cde0232612ceea7a797344676600d6841d265ca6ab0a0310aefa5"
     },
     "/cad-drafting-assets": {
       "lastmod": "2026-12-30T16:24:45Z",
@@ -61,8 +61,8 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2026-12-30T16:27:49Z",
-      "digest": "2de249f0882c4ba1f77f49adb0d3d5990e0a37630efa814546819863e3c6766b"
+      "lastmod": "2026-12-30T16:37:47Z",
+      "digest": "313fa25fa296ea92a02fd7e78db294df54f3b0ba097aad971bccc56301d6793d"
     },
     "/products/stockholm-2025-pendant-lamp": {
       "lastmod": "2026-12-30T02:12:13Z",
@@ -163,6 +163,10 @@
     "/products/sunmory-tree-bookcase": {
       "lastmod": "2026-12-29T14:26:02Z",
       "digest": "44c878e0b7e3b1b7cfef8f3e7db064f3385022262e50de229ad52c6544b9cca8"
+    },
+    "/products/round-slatted-eucalyptus-outdoor-dining-table": {
+      "lastmod": "2026-12-30T16:37:47Z",
+      "digest": "f0232d8151f5f6ddf5cc658eb8a39cea52472f27b94004d7edfa33e97ccab924"
     },
     "/products/round-pedestal-dining-table-black": {
       "lastmod": "2026-12-30T16:13:29Z",
