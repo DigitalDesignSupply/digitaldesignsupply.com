@@ -2619,7 +2619,7 @@ const catalogueFiles=new Map([
 function storefront(collection='',productId=null,canCheckout=enabled()){
  const items=collection?publicListings.filter(p=>p.kind!=='bundle'&&shopCollection(p)===collection):[];
  const useTiles=tileCollections.has(collection);
- const layoutKey=collection+':'+enabled();
+ const layoutKey=collection+':'+canCheckout;
  let raw=layoutCache.get(layoutKey);
  if(!raw){
  const title=seoCollections.find(g=>g.path==='/'+collection)?.heading||'';
@@ -2675,7 +2675,7 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
  }else{
   raw=raw.replace('<span id="count" aria-live="polite"></span></div><div class="filters"','<span id="count" aria-live="polite"></span></div><p class="collection-intro">'+seoEscape(definitions.collectionIntro(title,items,collectionDefinitions[collection]))+'</p><p class="collection-intro"><strong>'+importPromise+'</strong> We tested FBX and OBJ imports in Blender 4.3. '+licenceLink+'</p><div class="filters"');
  }
- const script='<script>catalog=SEED;bag=bag.filter(id=>catalog.some(p=>p.id===id&&p.active));save("sf-bag",bag);const originalCart=cart;cart=function(){originalCart();const b=$("checkout");if(b){b.textContent="Checkout";const p=b.parentElement.querySelector("p.muted");if(p)p.textContent="USD · digital downloads after verified checkout."}};$("cartBtn").onclick=cart;checkout=async function(){const msg=$("checkoutMessage"),b=$("checkout");b.disabled=true;try{window.ddsCheckout(bag)}catch{}try{const requestId=crypto.randomUUID();const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ids:bag,requestId,metrics:window.ddsAnalyticsAllowed?.()===true})});const d=await r.json();if(!r.ok)throw Error(d.error);location.assign(d.url)}catch(e){msg.textContent=e.message;b.disabled=false}};const owner=$("adminBtn");if(owner)owner.style.display="none";$("demoBanner").textContent='+JSON.stringify(enabled()?'Secure Stripe checkout · instant digital delivery.':'Checkout is temporarily closed.')+';initFilters();render();</script>';
+ const script='<script>catalog=SEED;bag=bag.filter(id=>catalog.some(p=>p.id===id&&p.active));save("sf-bag",bag);const originalCart=cart;cart=function(){originalCart();const b=$("checkout");if(b){b.textContent="Checkout";const p=b.parentElement.querySelector("p.muted");if(p)p.textContent="USD · digital downloads after verified checkout."}};$("cartBtn").onclick=cart;checkout=async function(){const msg=$("checkoutMessage"),b=$("checkout");b.disabled=true;try{window.ddsCheckout(bag)}catch{}try{const requestId=crypto.randomUUID();const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ids:bag,requestId,metrics:window.ddsAnalyticsAllowed?.()===true})});const d=await r.json();if(!r.ok)throw Error(d.error);location.assign(d.url)}catch(e){msg.textContent=e.message;b.disabled=false}};const owner=$("adminBtn");if(owner)owner.style.display="none";initFilters();render();</script>';
  raw=raw.replace(/<footer\b/i,()=>feedbackInvite+'<footer').replace(/function track\(type,id=''\)\{[^\n]+\}/,()=> 'function track(type,id=\'\'){if(window.sfAnalytics)window.sfAnalytics(type,id);else (window.sfPendingAnalytics=window.sfPendingAnalytics||[]).push([type,id])}').replace('</body>',script+'<script>('+productImageViewer.toString()+')();</script>'+analyticsNotice+'<script>'+analyticsScript()+'for(const a of (window.sfPendingAnalytics||[]))window.sfAnalytics(...a);delete window.sfPendingAnalytics;</script><script>('+installWebsiteShare.toString()+')();</script></body>');
  raw=raw.replace('</head>',()=>seoStyles+(collection?'':'<meta name="google-site-verification" content="gWCZIO1Kxx2k1DbDAsIvuOODFqIVJ4X3ebeufmwTCG0">')+'</head>').replace('<section class="section bundle-section" id="bundles">',()=>seoDirectory(collection)+'<section class="section bundle-section" id="bundles">');
  raw=raw.replace('</head>',`<style>
@@ -2687,6 +2687,7 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
 @media(max-width:760px){.collection-page .search-wrap{flex:1 1 100%;max-width:none}#product-suggestions{width:100%}}
 </style></head>`);
  if(!collection)raw=promo.decorate(raw).replace('Shop curated bundles</a>','Shop curated bundles</a><a class="btn custom-link" href="/custom-request">Request a custom item</a>').replace('</head>','<style>.hero .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hero .actions .custom-link{grid-column:1/-1;background:#d8ed79;color:#17211e;text-align:center;justify-content:center}.hero .actions .custom-link:hover{background:#c5e257}@media(max-width:640px){.hero .actions{grid-template-columns:1fr}}</style></head>');
+ if(!canCheckout)raw=raw.replace(/(<div id="demoBanner"[^>]*>)[^<]*/,'$1Checkout is temporarily closed.');
  // Cache only the shared layout. Apply product-specific metadata below.
  if(useTiles||process.argv.includes('--self-test'))layoutCache.set(layoutKey,raw);
  }
@@ -2959,6 +2960,14 @@ new (require('node:vm').Script)(analyticsScript());
 // below still exercise the real storefront handlers independently.
 const testHomeHtml=storefront(),testChairsHtml=storefront('chairs'),testSofasHtml=storefront('sofas'),testTablesHtml=storefront('tables');
 for(const html of [testHomeHtml,testChairsHtml,testSofasHtml,testTablesHtml]){assert(html.includes('id="websiteShare"'));assert(/<div class="nav-actions"><button[^>]*id="websiteShare"[\s\S]*?<button[^>]*id="cartBtn"/.test(html));assert(!html.includes('aria-label="Share website">Share</button>'));assert(html.includes('navigator.share'));assert(html.includes('navigator.clipboard.writeText'))}
+// The first response must show the correct checkout state, even on a cached collection.
+for(const slug of ['', 'chairs']){
+ for(const open of [true,false,true]){
+  const html=storefront(slug,null,open);
+  const status=open?'Secure Stripe checkout · instant digital delivery.':'Checkout is temporarily closed.';
+  assert(html.includes('<div id="demoBanner" class="demo-banner">'+status+'</div>'));
+ }
+}
 // Measure decoded text, including the brand, and reject collisions at release.
 const titleOwners=new Map();
 function checkTitle(html,route){
