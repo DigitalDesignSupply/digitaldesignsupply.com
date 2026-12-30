@@ -581,12 +581,18 @@ const importPromise='If a listed file won’t import cleanly or loses its textur
 const licence={path:'/licence-and-refunds',heading:'Licence and refunds'};
 const licenceLink='<a class="licence-link" href="'+licence.path+'">'+licence.heading+'</a>';
 const changelog={path:'/changelog',heading:'New packs and collections'};
-const footerLinks=`<span class="footer-links">${licenceLink}<a href="${changelog.path}">Changelog</a></span>`;
+const footerLinks=`<span class="footer-links"><span class="studio-credit">Designed and maintained by the Digital Design Supply studio</span>${licenceLink}<a href="${changelog.path}">Changelog</a></span>`;
 const licenceCss=`
 .footer-links{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:0 20px}
 a.licence-link,.footer-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--teal);font-size:14px;line-height:1.35;font-weight:650;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 a.licence-link:hover,a.licence-link:focus-visible,.footer-links a:is(:hover,:focus-visible){text-decoration-thickness:2px}
 footer.footer .footer-links a{color:var(--paper)}
+.footrow .footer-links{flex-basis:25rem}
+@media(max-width:940px){.footrow .footer-links{flex-basis:100%}}
+.footer-links .studio-credit{flex-basis:100%;text-align:center;text-wrap:balance;font-size:13px}
+.about .studio-note{border-top:1px solid var(--line);padding-top:14px}
+.studio-note a{color:var(--teal);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.studio-note a:is(:hover,:focus-visible){text-decoration-thickness:2px}
 .section-head.shop-heading{align-items:center;flex-wrap:wrap;gap:8px 16px}
 .shop-heading p{display:flex;flex:1 1 480px;align-items:center;justify-content:center;gap:0 16px;margin:0;color:var(--ink);font-size:14px;line-height:1.45;text-wrap:balance}
 .shop-heading a.licence-link{flex-shrink:0}
@@ -2125,11 +2131,18 @@ function shopNavigation(link,showCompare){
  return '<nav class="shop-links" aria-label="Shop">'+homeLink+link+(showCompare?compareLink:'')+'</nav>';
 }
 const seoJson=value=>'<script type="application/ld+json">'+JSON.stringify(value).replace(/</g,'\\u003c')+'</script>';
+const studioProfiles={
+ Instagram:'https://www.instagram.com/digitaldesignsupply/',
+ Pinterest:'https://www.pinterest.com/stagefolddigitalassets/',
+ X:'https://x.com/digidessupply'
+};
+const studioLink=label=>`<a href="${seoEscape(studioProfiles[label])}" rel="me">${label}</a>`;
+const studioNote=`<p class="studio-note">In the Digital Design Supply studio, we drew the Chesterfield’s full 40″ width in plan so you can see how close the lamp table can sit to the rolled arm. Find us on ${studioLink('Instagram')}, ${studioLink('Pinterest')} and ${studioLink('X')}.</p>`;
 const organization={
  '@context':'https://schema.org','@type':'Organization','@id':storeDomain+'/#organization',
  name:'Digital Design Supply',url:storeDomain+'/',logo:storeDomain+'/dds-logo.svg',
  description:'Digital Design Supply sells downloadable 3D models, transparent PNG views and scaled CAD drawings for theatre, film, interiors and landscape visualization.',
- sameAs:['https://www.instagram.com/digitaldesignsupply/','https://www.pinterest.com/stagefolddigitalassets/','https://x.com/digidessupply']
+ sameAs:Object.values(studioProfiles)
 };
 // The seven-day limit applies to download links. Publish the storewide guarantee by URL.
 const returnPolicy={
@@ -2728,6 +2741,7 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
    .replace('Patterns, textures, ornament and architecture for scenic, production and visual design.','Our coordinated digital assets support the entire design process, from the first idea to the final documentation.')
    .replace('</div></div></div></section>\n<section class="section" id="shop">','</div></div><!--home-promo--><p class="workflow-note"><span class="workflow-desktop">Our multi-format furniture packs bring these stages together. Included formats vary by product.</span><span class="workflow-mobile">Coordinated furniture packs. Formats vary by product.</span><a href="'+comparison.path+'">Compare DDS with 3dsky and TurboSquid <span aria-hidden="true">→</span></a></p></div></section>\n<section class="section" id="shop">')
    .replace('<h2>Built for the creative process.</h2>','<h2>One asset. Every stage of design.</h2>')
+   .replace(/<div class="shell about">[\s\S]*?(?=<\/div><\/div><\/section>)/,about=>about+studioNote)
    .replace('Digital Design Supply brings together digital design resources for scenic designers, production designers, artists and visual storytellers.','Digital Design Supply was created by designers, for designers. We know that a single project moves between inspiration, 3D modeling, visualization and technical drafting. You shouldn’t have to source the same object again at every stage.')
    .replace('<title>Digital Design Supply | Digital design assets created by designers, for designers.</title>','<title>Digital Design Supply | Design Assets from Concept to Drafting</title>')
    .replace('<meta name="description" content="Digital design assets created by designers, for designers.">','<meta name="description" content="Digital design assets created by designers, for designers. Coordinated 3D models, transparent images and CAD drawings support concept development, modeling, rendering and drafting.">');
@@ -3209,6 +3223,11 @@ const about=testHomeHtml.split('id="about"')[1].split('</section>')[0];
 assert(about.includes('id="reading-room"')&&about.includes('data-open="'+CHESTNUT_ARMCHAIR.id+'"'));
 assert.equal((about.match(/class="study-image"/g)||[]).length,4);
 assert(!testChairsHtml.includes('id="reading-room"'));
+assert(about.endsWith(studioNote+'</div></div>'));
+assert.deepEqual([...studioNote.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m=>[m[2],m[1]]),
+ ['Instagram','Pinterest','X'].map((label,i)=>[label,org.sameAs[i]]));
+assert(!testChairsHtml.includes('class="studio-note"'));
+assert(footerLinks.includes('Designed and maintained by the Digital Design Supply studio'));
 assert(!promo.withDeliveries(testHomeHtml,0).includes('class="study-count"'));
 assert(promo.withDeliveries(testHomeHtml,2435).includes('2,435 assets delivered</strong>'));
 assert(!testHomeHtml.includes('id="period-note"'));
