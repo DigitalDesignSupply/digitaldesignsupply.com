@@ -1,24 +1,24 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2026-12-30T16:50:17Z",
-      "digest": "4755bca5112e84e509840e893b53e82975e68af5dda25257a5f83fb10c2d09d8"
+      "lastmod": "2026-12-30T17:04:56Z",
+      "digest": "6cd0eff61b2ced193eac3b2a46378fd2ec85a37eb6fcdf8b165b00363ae0b716"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
       "digest": "76506ed5c60f9126dee4dd98e5b188565763a3bfba15d41551ea33449cae9fdd"
     },
     "/chairs": {
-      "lastmod": "2026-12-30T16:27:49Z",
-      "digest": "2c9121fd75338182f2b39e48530c25f0ecf7f2e4e037acd9014061f303b0683e"
+      "lastmod": "2026-12-30T17:04:56Z",
+      "digest": "00ea4c6999f7d6abd0541c66b9df69b5d9835544e0109e43b2f5b86c13714a69"
     },
     "/sofas": {
-      "lastmod": "2026-12-30T16:24:45Z",
-      "digest": "fe6b708e151e5b0975591f086e67da7d8fa3bea82c7bd450782c3203ef38f06c"
+      "lastmod": "2026-12-30T17:04:56Z",
+      "digest": "b44903da85452cc57daa65ef0a4c395a2f3ab1df92746b91da4260b607997e29"
     },
     "/tables": {
-      "lastmod": "2026-12-30T16:50:17Z",
-      "digest": "10cbfece04d4283790e854b916db7e8c4236000836fbbf8ac8d116bcad4d861f"
+      "lastmod": "2026-12-30T17:04:56Z",
+      "digest": "fe1e4f17b955a93ebf0df2acdfde8036ac0a908029ee490d5578e611100b2dcc"
     },
     "/bookcases": {
       "lastmod": "2026-12-30T01:07:32Z",
@@ -33,20 +33,20 @@
       "digest": "e2d0dbcfbbc04162e7b33534e4e0fa7562753a59eae314e55388525c735aa59b"
     },
     "/outdoor-furniture": {
-      "lastmod": "2026-12-30T16:52:06Z",
-      "digest": "89252e04b3643c6a2f36d4816b8a76f3b5d9308a2ea7541c70fd2e91a811a8c1"
+      "lastmod": "2026-12-30T17:04:56Z",
+      "digest": "0728378d7c2bf3371c26120a82726244a728952652c58de09819fd81b3275efd"
     },
     "/3d-furniture": {
-      "lastmod": "2026-12-30T16:50:17Z",
-      "digest": "7253f73483111acb2e8309929407be59584097145fb189a8a71d4eb9de833187"
+      "lastmod": "2026-12-30T17:04:56Z",
+      "digest": "7c77a69ec974120cd72a2ace2ee718046caafa9d50d13e3e1cee71c3451eee2d"
     },
     "/set-design-assets": {
-      "lastmod": "2026-12-30T16:50:17Z",
-      "digest": "f5ba5d7bd18886ce5931bccc42be1050e2c6cad6d65fe8a37c2b25aafdd0386d"
+      "lastmod": "2026-12-30T17:04:56Z",
+      "digest": "e15bfaa4190e20b07fe7dcce5cbf7fac1f7bf3cd49bba8156ad03de1e5ed07ed"
     },
     "/landscape-design-assets": {
-      "lastmod": "2026-12-30T16:50:17Z",
-      "digest": "d15be240ae1640decd453a2941ad6dc912ac96024f94ad35ae70abc22e1c6b3c"
+      "lastmod": "2026-12-30T17:04:56Z",
+      "digest": "02566a74ac20b764f42754361888dc86d6a675ad3fedb2e93cb650774cefd120"
     },
     "/cad-drafting-assets": {
       "lastmod": "2026-12-30T16:24:45Z",
@@ -65,8 +65,8 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2026-12-30T16:52:06Z",
-      "digest": "e311dc9aee511d53b02461a7d902d15861596905e424c27765954ce6a60eff2f"
+      "lastmod": "2026-12-30T17:04:56Z",
+      "digest": "eca1331bba6e589defb21835d7c81767e0935ec47db322afef7400ffd030e28f"
     },
     "/products/stockholm-2025-pendant-lamp": {
       "lastmod": "2026-12-30T02:12:13Z",
@@ -111,6 +111,10 @@
     "/products/chestnut-chesterfield-set": {
       "lastmod": "2026-12-29T14:26:02Z",
       "digest": "53e431103d6168658f3e17155c52305feb3991e9a6b1b00e4d6857ff8e2eb9ee"
+    },
+    "/products/eucalyptus-outdoor-dining-seating-set": {
+      "lastmod": "2026-12-30T17:04:56Z",
+      "digest": "402a117a6c484bc2697818dc3bf7a4fe664ce9baef544cb365509bfe95d2e2f4"
     },
     "/products/spool-201-202-outdoor-set": {
       "lastmod": "2026-12-30T16:52:06Z",
@@ -169,12 +173,12 @@
       "digest": "44c878e0b7e3b1b7cfef8f3e7db064f3385022262e50de229ad52c6544b9cca8"
     },
     "/products/rectangular-slatted-eucalyptus-outdoor-dining-table": {
-      "lastmod": "2026-12-30T16:50:17Z",
-      "digest": "34ed6eb9843a6aeecfdf34a28144f2797093f615a8c7679ebf7a2ae8b291d7c4"
+      "lastmod": "2026-12-30T17:04:56Z",
+      "digest": "35d5429dc1388c83f96ffbcfc7b3845b126f21f997179a195b473d1432d491cb"
     },
     "/products/round-slatted-eucalyptus-outdoor-dining-table": {
-      "lastmod": "2026-12-30T16:37:47Z",
-      "digest": "f0232d8151f5f6ddf5cc658eb8a39cea52472f27b94004d7edfa33e97ccab924"
+      "lastmod": "2026-12-30T17:04:56Z",
+      "digest": "49e8e8745735e3200b1000f68bbf3dbb7e7fce8df52e3803b48adfd3a139e333"
     },
     "/products/round-pedestal-dining-table-black": {
       "lastmod": "2026-12-30T16:13:29Z",
@@ -205,8 +209,8 @@
       "digest": "95060773a9ebfa03ab9d24c69679e3d0d413f720ab2eaa8c55ce113ab83e1a62"
     },
     "/products/diamond-back-eucalyptus-outdoor-armchair": {
-      "lastmod": "2026-12-30T16:27:49Z",
-      "digest": "58778059b97c2e4dc8b6c1d39c5c6afe0e486679b1a163c15f6007f824b45bb7"
+      "lastmod": "2026-12-30T17:04:56Z",
+      "digest": "02e48a3a8c66602d01499b2174c955ee159062a9cc6d2422c5d0dba2add09395"
     },
     "/products/spool-201-outdoor-lounge-chair": {
       "lastmod": "2026-12-29T14:26:02Z",
@@ -221,8 +225,8 @@
       "digest": "85c3fdbcb75498790142fa712958a26b50eeba21278842cf0e2d523993e42e17"
     },
     "/products/diamond-back-eucalyptus-outdoor-loveseat": {
-      "lastmod": "2026-12-30T16:24:45Z",
-      "digest": "839faf04c6a8a9e5be5f1a6ea8ed9b7891d1b624c26ef9f17160248d6974eaa1"
+      "lastmod": "2026-12-30T17:04:56Z",
+      "digest": "0e6d2a971f3b65729cc608baf1a2c35e6eecba75ec7ccd0256c7fcd90dc62f10"
     },
     "/products/spool-202-outdoor-sofa": {
       "lastmod": "2026-12-29T14:26:02Z",
