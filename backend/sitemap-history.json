@@ -1,8 +1,8 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2026-12-30T15:56:08Z",
-      "digest": "0aba284104521a519dee0035a28bef40199cbf4869aca1d8c2143365e4cebd9c"
+      "lastmod": "2026-12-30T16:04:00Z",
+      "digest": "78f4f96a2d5f905a2694174bde8d541cbd1ae5eb1007e1c0821d3f30cb012199"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
@@ -17,8 +17,8 @@
       "digest": "3d3b8e985045f1c22b87df4c99ab6f0da07bd67c8cdf0c6c62df0bf1eae6e3ea"
     },
     "/tables": {
-      "lastmod": "2026-12-30T01:07:32Z",
-      "digest": "c299abe5fdc27550c4972bbd2c36b2a46d81b6c3902d3862fc79f4cffa12961f"
+      "lastmod": "2026-12-30T16:04:00Z",
+      "digest": "a6b03ea04f06fe9ccd2a0c2d3c64873a7d9d9500d27451e47288c89d0feb1ab5"
     },
     "/bookcases": {
       "lastmod": "2026-12-30T01:07:32Z",
@@ -33,20 +33,20 @@
       "digest": "e2d0dbcfbbc04162e7b33534e4e0fa7562753a59eae314e55388525c735aa59b"
     },
     "/3d-furniture": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "6b0cb4991887ab9d5513da8f92eb1d10538d74b55b24559900f6605744ab8690"
+      "lastmod": "2026-12-30T16:04:00Z",
+      "digest": "a5ed3f1ba0920d6c6dd4b74990c537d9de0f4246f8d942b2faad4b1db11f2f10"
     },
     "/set-design-assets": {
-      "lastmod": "2026-12-30T02:12:13Z",
-      "digest": "c194b8d7a683fc132424a85e224bc0d2759327200aa9b4568a3bb794f0c0e711"
+      "lastmod": "2026-12-30T16:04:00Z",
+      "digest": "6cbcdc636c6c514c781c853f37f08ba7e7ab3d41979d06f8e789d4ba6d86790d"
     },
     "/landscape-design-assets": {
       "lastmod": "2026-12-29T14:26:02Z",
       "digest": "471d08434c92180dc2652e8715d0bd07567f48a7311d56957631006e7c1c2b5a"
     },
     "/cad-drafting-assets": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "69e8b0d7f4475a6429f8b0e03c0225a79e41633d9df88b1d95bd7c31fb105552"
+      "lastmod": "2026-12-30T16:04:00Z",
+      "digest": "a59295aaad018229a180d30a6284a5f51af203a6d439f5ab90d793c435f24dba"
     },
     "/compare-3d-furniture": {
       "lastmod": "2026-12-29T14:26:02Z",
@@ -61,8 +61,8 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2026-12-30T02:12:13Z",
-      "digest": "7ccfeaa8225bae81b20393122aa3ba8fdf8af29d0a056f0afe8155f054544979"
+      "lastmod": "2026-12-30T16:04:00Z",
+      "digest": "3deaa627f212c9c93e6296cd5a35591cefbbb819a49d153f3663afddbc2284fb"
     },
     "/products/stockholm-2025-pendant-lamp": {
       "lastmod": "2026-12-30T02:12:13Z",
@@ -159,6 +159,10 @@
     "/products/sunmory-tree-bookcase": {
       "lastmod": "2026-12-29T14:26:02Z",
       "digest": "44c878e0b7e3b1b7cfef8f3e7db064f3385022262e50de229ad52c6544b9cca8"
+    },
+    "/products/round-pedestal-dining-table-black": {
+      "lastmod": "2026-12-30T16:04:00Z",
+      "digest": "aec2bb4f2014ec80fb876e5812b63e7df40c0f19be436503e16632b659ed6be8"
     },
     "/products/antinomia-dining-table": {
       "lastmod": "2026-12-29T14:26:02Z",
