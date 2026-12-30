@@ -1,8 +1,8 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2026-12-30T01:07:32Z",
-      "digest": "fc7fa94960bc724679f7b2631d4cc2b0d43e888c9d2cd9ed76d6196c77dcd00f"
+      "lastmod": "2026-12-30T01:46:11Z",
+      "digest": "6d16d457ac1692eb15f23880820c28f57d4ebcad83d56b767fed3aba2bc51900"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
@@ -25,8 +25,8 @@
       "digest": "6ac5a5876447eb8bda4ad9eb8979ddc64c03b19ea8f13ed297afdb7b28ffd9bd"
     },
     "/light-fixtures": {
-      "lastmod": "2026-12-30T01:07:32Z",
-      "digest": "2866aec0dc5b8669cae7116a87381e0725c40f3166d613b5d28abb04d002f6c4"
+      "lastmod": "2026-12-30T01:46:11Z",
+      "digest": "4646172139d75104cd013c6c2c75675ce1dd7cdcec978c37b8ca4d517ba20ca0"
     },
     "/decorative-details": {
       "lastmod": "2026-12-30T01:07:32Z",
@@ -37,8 +37,8 @@
       "digest": "6b0cb4991887ab9d5513da8f92eb1d10538d74b55b24559900f6605744ab8690"
     },
     "/set-design-assets": {
-      "lastmod": "2026-12-30T00:57:47Z",
-      "digest": "7fe884964d102e812a6027a259c7d4d330c7ba0cf8ad4fd4900c341bc8268cbb"
+      "lastmod": "2026-12-30T01:46:11Z",
+      "digest": "c4feeb6c75dc041a681a9f742ed8546e6687d2806081c8c6fb4535082a4c8a38"
     },
     "/landscape-design-assets": {
       "lastmod": "2026-12-29T14:26:02Z",
@@ -61,8 +61,12 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2026-12-30T01:07:32Z",
-      "digest": "a4e1996ddf8892a1e10e732a5ff127166c6e8fdffc75db4c05f4687920033f30"
+      "lastmod": "2026-12-30T01:46:11Z",
+      "digest": "39b53e5a3182bcd678991fcc0084f81e5018d6846b56478ed1937c66f702d4c2"
+    },
+    "/products/lauters-floor-lamp": {
+      "lastmod": "2026-12-30T01:46:11Z",
+      "digest": "4e7d6699e1dcc40dba65188d66e7f0bd900bb6ef4a26eacaa5bfbcd15d869bd5"
     },
     "/products/forsa-work-lamp": {
       "lastmod": "2026-12-30T01:07:32Z",
