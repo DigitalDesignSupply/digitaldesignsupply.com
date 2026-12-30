@@ -1,8 +1,8 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2026-12-30T17:41:08Z",
-      "digest": "02163ea2db033a1e99d9b6930df3100062d960ad5c6f9e147bbef72269abfecb"
+      "lastmod": "2026-12-30T19:07:10Z",
+      "digest": "1b7b48a9923312f382f1616b63f15e3c18560feeb8037f4d56209499dc5585aa"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
@@ -17,16 +17,16 @@
       "digest": "b44903da85452cc57daa65ef0a4c395a2f3ab1df92746b91da4260b607997e29"
     },
     "/tables": {
-      "lastmod": "2026-12-30T17:04:56Z",
-      "digest": "fe1e4f17b955a93ebf0df2acdfde8036ac0a908029ee490d5578e611100b2dcc"
+      "lastmod": "2026-12-30T19:07:10Z",
+      "digest": "fc150f50e9827b9553eac3a48b9fbb6d1d2d413dad6584dd98e60670aae9abc0"
     },
     "/bookcases": {
       "lastmod": "2026-12-30T01:07:32Z",
       "digest": "6ac5a5876447eb8bda4ad9eb8979ddc64c03b19ea8f13ed297afdb7b28ffd9bd"
     },
     "/light-fixtures": {
-      "lastmod": "2026-12-30T02:12:13Z",
-      "digest": "c99d98659256dbe131f306cfc10103e30360ca4d794c09d69a6359f4acbe6557"
+      "lastmod": "2026-12-30T19:07:10Z",
+      "digest": "b02b73ca72af0002d2e1978175f472ad866c580c515028c26120d52bab6516ce"
     },
     "/decorative-details": {
       "lastmod": "2026-12-30T01:07:32Z",
@@ -37,20 +37,20 @@
       "digest": "479443b87f42c586d163bf35d7adf314f7e2311de60014771a7c89aef90a026e"
     },
     "/3d-furniture": {
-      "lastmod": "2026-12-30T17:41:08Z",
-      "digest": "0ddfedeba2872306432f402da76dbe5da47fc0d3ce6267696c5393ad3a7bf91e"
+      "lastmod": "2026-12-30T19:07:10Z",
+      "digest": "42b08778952dcd89d68b7800049fab7be75e314f56c44e30c8932f00d4d0e71c"
     },
     "/set-design-assets": {
-      "lastmod": "2026-12-30T17:41:08Z",
-      "digest": "af97cdcc5b38b385fdd59c9c82a21e9bc8f8bcefe8dbcc92f66991d84623f513"
+      "lastmod": "2026-12-30T19:07:10Z",
+      "digest": "b80e0874209063faf0f0889b66508219b173cf2a12fa38aeab9ebb6a0be3430a"
     },
     "/landscape-design-assets": {
       "lastmod": "2026-12-30T17:41:08Z",
       "digest": "6fbffd516f4365cada4ce50c8cb07fbaa194aeb54b0c10ff2af9dd2e6798cb8d"
     },
     "/cad-drafting-assets": {
-      "lastmod": "2026-12-30T17:41:08Z",
-      "digest": "5649bdb113086b18593d7d3e790c86f669d14d57dccff1b986bcd9e343b62e77"
+      "lastmod": "2026-12-30T19:07:10Z",
+      "digest": "4866b8d47afa82f5dd88cc5565c340cc81030ed5122b80a349a05cec71af6c4a"
     },
     "/compare-3d-furniture": {
       "lastmod": "2026-12-29T14:26:02Z",
@@ -65,8 +65,12 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2026-12-30T17:34:49Z",
-      "digest": "a5968fe40e6fa81e8b43d3257db14337f4b58473306bf2d6b3ef7c99c19832e8"
+      "lastmod": "2026-12-30T19:07:10Z",
+      "digest": "50cea31829c51d301916f30e66c8ac69be9d5b2405b4db28e71794c5275a4de3"
+    },
+    "/products/beige-ash-pendant-lamp": {
+      "lastmod": "2026-12-30T19:07:10Z",
+      "digest": "44b4e54f6eb65b0153fd5c9787103cbaa0f46877b874c551598cc6cec7c3c546"
     },
     "/products/stockholm-2025-pendant-lamp": {
       "lastmod": "2026-12-30T17:41:08Z",
@@ -179,6 +183,10 @@
     "/products/round-slatted-eucalyptus-outdoor-dining-table": {
       "lastmod": "2026-12-30T17:41:08Z",
       "digest": "05b4fdc0a80cc9af576ff1e9f51bb41d25bf1569d51781bfae8d1ffe01455877"
+    },
+    "/products/ash-tapered-dining-table": {
+      "lastmod": "2026-12-30T19:07:10Z",
+      "digest": "5ae038f7afc6bcb02192fb2f797bda1ac7bcd457dcce8ba64f94f2cb2bc78a80"
     },
     "/products/round-pedestal-dining-table-black": {
       "lastmod": "2026-12-30T17:41:08Z",
