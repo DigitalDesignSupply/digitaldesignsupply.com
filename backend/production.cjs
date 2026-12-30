@@ -2478,6 +2478,27 @@ const seoCollections=collectionSlugs.map(slug=>({
  filter:p=>shopCollection(p)===slug
 }));
 const storefrontPaths=new Set(['/',...seoCollections.flatMap(g=>[g.path,g.path+'/'])]);
+// Keep navigation in the first HTML response, independent of the product grid and its filters.
+const categoryIcons={
+ '/chairs':'M9 16V7Q9 4 12 4H20Q23 4 23 7V16M9 10H23M13 10V16M19 10V16M7 17H25V21H7ZM10 21L8 28M22 21L24 28',
+ '/sofas':'M5 15V11Q5 7 9 7H23Q27 7 27 11V15M16 7V18M8 19V17A3 3 0 0 0 2 17V22Q2 24 4 24H28Q30 24 30 22V17A3 3 0 0 0 24 17V19ZM6 24V27M26 24V27',
+ '/tables':'M2 9H30V13H2ZM7 13L5 26H8L10 13M22 13L24 26H27L25 13M10 16H22',
+ '/bookcases':'M6 28V4H26V28M6 14H26M6 24H26M10 8V14M13 7V14M17 8L19 14M11 20H17M11 22H17M21 17V24',
+ '/light-fixtures':'M16 3V7M12 10V7H20V10M4 21C4 15 9 10 16 10S28 15 28 21ZM12 21A4 4 0 0 0 20 21M16 27V29M7 25L5 27M25 25L27 27',
+ '/decorative-details':'M3 5H29V8H3ZM6 14A2 2 0 0 0 10 14A3 3 0 0 0 4 14A4 4 0 0 0 12 14Q12 10 8 8M26 14A2 2 0 0 1 22 14A3 3 0 0 1 28 14A4 4 0 0 1 20 14Q20 10 24 8M12 13H20M9 18H23V21H9ZM11 21V28M16 21V28M21 21V28'
+};
+function homeCategories(){
+ const links=seoCollections.map(({path,heading})=>{
+  const icon=categoryIcons[path]||'M5 16H27M19 8L27 16L19 24';
+  return `<a href="${seoEscape(path)}"><svg aria-hidden="true" viewBox="0 0 32 32" width="26" height="26"><path d="${icon}"/></svg>${seoEscape(heading)}</a>`;
+ });
+ return `<div class="hero-shop">
+  <div class="hero-shop-head"><h2 id="category-title">Shop by category</h2><a href="#shop" aria-label="View all collections">View all <span aria-hidden="true">↓</span></a></div>
+  <nav class="hero-categories" aria-labelledby="category-title">${links.join('')}</nav>
+  <div class="hero-more"><a href="#bundles">Shop curated bundles <span aria-hidden="true">→</span></a>
+   <a href="/custom-request">Request a custom item <span aria-hidden="true">→</span></a></div>
+ </div>`;
+}
 function seoBrowseLinks(){return '<nav class="seo-browse" aria-label="Browse collections and design applications">'+[...seoCollections,...seoGuides].map(g=>'<a href="'+g.path+'">'+seoEscape(g.heading)+'</a>').join('')+'</nav>'}
 // The patio set is a combined scene sold as one download, so it has no bundle members.
 function fullSetLinks(item){
@@ -2805,7 +2826,7 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
 #product-suggestions [role=option]:hover,#product-suggestions [aria-selected=true]{background:var(--ink);color:var(--white)}
 @media(max-width:760px){.collection-page .search-wrap{flex:1 1 100%;max-width:none}#product-suggestions{width:100%}}
 </style></head>`);
- if(!collection)raw=promo.decorate(raw).replace('Shop curated bundles</a>','Shop curated bundles</a><a class="btn custom-link" href="/custom-request">Request a custom item</a>').replace('</head>','<style>.hero .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hero .actions .custom-link{grid-column:1/-1;background:#d8ed79;color:#17211e;text-align:center;justify-content:center}.hero .actions .custom-link:hover{background:#c5e257}@media(max-width:640px){.hero .actions{grid-template-columns:1fr}}</style></head>');
+ if(!collection)raw=promo.decorate(raw.replace(/<div class="actions"><a href="#shop"[\s\S]*?<\/div>/,homeCategories));
  if(!canCheckout)raw=raw.replace(/(<div id="demoBanner"[^>]*>)[^<]*/,'$1Checkout is temporarily closed.');
  if(!collection||collection==='chairs')raw=raw.replace('</head>',()=>'<style>'+mobileShopStyle+'</style></head>');
  // Cache only the shared layout. Apply product-specific metadata below.
@@ -3172,7 +3193,15 @@ for(const html of [testHomeHtml,...seoCollections.map(c=>storefront(c.path.slice
  assert(hasCompareNav(html));
  if(html.includes('id="modal"'))assert(html.includes(homeLink+'<div id="modalContent">'));
 }
-assert(testHomeHtml.match(/<section class="hero">[\s\S]*?<\/section>/)[0].includes('href="'+comparison.path+'"'));
+const homeHero=testHomeHtml.match(/<section class="hero">[\s\S]*?<\/section>/)[0];
+assert(homeHero.includes('href="'+comparison.path+'"'));
+const categoryNav=homeHero.match(/<nav class="hero-categories"[^>]*>([\s\S]*?)<\/nav>/)[1];
+assert.deepEqual([...categoryNav.matchAll(/<a href="([^"]+)">/g)].map(m=>m[1]),seoCollections.map(c=>c.path));
+for(const {path,heading} of seoCollections){
+ assert(categoryNav.includes(seoEscape(heading)+'</a>'));
+ assert(!storefront(path.slice(1)).includes('class="hero-categories"'));
+}
+for(const href of ['#shop','#bundles','/custom-request'])assert(homeHero.includes('href="'+href+'"'));
 for(const guide of [comparison,comparison.warehouse]){
  assert(seoDirectory('').includes('href="'+guide.path+'"'));
  assert(seoSitemap().includes('<loc>'+storeDomain+guide.path+'</loc>'));
