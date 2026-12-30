@@ -35,6 +35,7 @@ const CARAMEL_CAD=Object.freeze({"file":"id:PVbe0j3d8MEAAAAAAAA9qw","size":29883
 const CARAMEL_LISTING=Object.freeze({"id":"caramel-tufted-mid-century-armchair","name":"Caramel Tufted Mid-Century Armchair","era":"Mid-Century Modern","category":"Furniture","room":"Living Room","material":"Caramel faux leather and walnut-stained wood","price":2.99,"image":"/preview/caramel-tufted-mid-century-armchair-reference.jpg","desc":"Caramel faux leather wraps the tufted seat and gently reclined back. The walnut-stained frame has tapered legs, slim armrests and a curved rail under the seat. Digital download only. Includes SketchUp, Blender, FBX, textured OBJ, a four-view DXF, five transparent PNGs, STL and 3MF. Overall size 24″ W × 27″ D × 29.1″ H.","kind":"collection","members":[],"active":true});
 const CHESTNUT_ARMCHAIR=Object.freeze({"id":"chestnut-chesterfield-armchair","name":"Chestnut Chesterfield Armchair","era":"Traditional","category":"Furniture","room":"Living Room","material":"Chestnut faux leather, wood and brass","price":2.99,"image":"/preview/chestnut-chesterfield-armchair-reference.jpg","desc":"A single box cushion sits between rolled arms with brass nailhead trim. Deep button tufting wraps from the back onto the inside of each arm. Digital download only. 40″ W × 32″ D × 27″ H","kind":"collection","members":[],"active":true});
 const CHESTNUT_LOVESEAT=Object.freeze({"id":"chestnut-chesterfield-loveseat","name":"Chestnut Chesterfield Loveseat","era":"Traditional","category":"Furniture","room":"Living Room","material":"Chestnut faux leather, wood and brass","price":2.99,"image":"/preview/chestnut-chesterfield-loveseat-reference.jpg","desc":"Two separate seat cushions and turned feet give this compact loveseat the proportions of the matching sofa. Digital download only. 62″ W × 32″ D × 27″ H","kind":"collection","members":[],"active":true});
+const ASH_PENDANT=Object.freeze({"id":"beige-ash-pendant-lamp","name":"Beige & Ash Pendant Lamp","era":"Contemporary","category":"Lighting","room":"Pendant Lamps","material":"Beige powder-coated steel, solid ash and nickel-plated hardware","price":2.99,"image":"/preview/beige-ash-pendant-lamp-reference.jpg","desc":"A flared beige steel pendant with an ash cord adjuster. Includes two hanging heights, matching CAD drawings and 14 transparent PNG views. Digital download only. Ø 380 mm × 210 mm head · 700 mm and 1,800 mm drops","tags":"IKEA SJÖMAKT SJOMAKT SJOEMAKT 105.956.89 10595689 hanging ceiling pendant lights lighting fixture beige cream enamel metal steel cord loop wood ash adjustable cobbler lamp kitchen island dining room retro","kind":"collection","members":[],"active":true});
 const STOCKHOLM=Object.freeze({"id":"stockholm-2025-pendant-lamp","name":"STOCKHOLM 2025 Glass & Brass Pendant Lamp","era":"Contemporary","category":"Lighting","room":"Pendant Lamps","material":"Clear glass and brass-plated steel","price":2.99,"image":"/preview/stockholm-2025-pendant-lamp-reference.jpg","desc":"A two-tier pendant lamp with 54 clear glass tubes hanging from brass-plated hooks. Choose a 50 cm or 80 cm drop. Digital download only. Ø 540 mm × 500 or 800 mm drop","tags":"IKEA STOCKHOLM 2025 205.859.58 20585958 pendant lamps chandelier ceiling lighting brass plated metal circular frame clear glass tubes hanging fixture dining room two tiers","kind":"collection","members":[],"active":true});
 const LAUTERS=Object.freeze({"id":"lauters-floor-lamp","name":"LAUTERS Ash & White Floor Lamp","era":"Contemporary","category":"Lighting","room":"Floor Lamps","material":"Ash and white textile","price":2.99,"image":"/preview/lauters-floor-lamp-reference.jpg","desc":"An ash tripod floor lamp with a white drum shade and a braided cord wrapped around a wooden spool. Choose the 119 cm or 151 cm height. Digital download only. 546.93 mm W × 494.84 mm D × 1190 or 1510 mm H","tags":"IKEA LAUTERS 004.050.48 00405048 adjustable tripod floor lamp standing light natural ash wood white fabric drum shade reading lamps cord winder","kind":"collection","members":[],"active":true});
 const FORSA=Object.freeze({"id":"forsa-work-lamp","name":"FORSÅ Nickel-Plated Work Lamp","era":"Contemporary","category":"Lighting","room":"Desk Lamps","material":"Nickel-plated steel","price":2.99,"image":"/preview/forsa-work-lamp-reference.jpg","desc":"A nickel-plated desk lamp with a domed shade and two spring-balanced arms. Choose the 14″ pose for a wider reach or the 19.15″ pose for a taller profile. Digital download only. 18.85″ W × 6″ D × 14″ H or 15.97″ W × 6″ D × 19.15″ H","tags":"IKEA FORSA FORSÅ 601.467.64 adjustable work light desk lamp reading task lamps spring balanced swing arm silver metal office drafting table","kind":"collection","members":[],"active":true});
@@ -78,6 +79,9 @@ const CARVER_NERO=Object.freeze({"id":"carver-round-nero-dining-table","name":"R
 const PATIO_TABLE=Object.freeze({"id":"antique-bronze-patio-table","name":"Antique Bronze Patio Table","era":"Traditional","category":"Furniture","room":"Outdoor","material":"Cast aluminum in antique bronze","price":2.99,"image":"/preview/antique-bronze-patio-table-reference.jpg","desc":"An openwork tabletop sits on four curved legs joined by a decorative stretcher. The center opening accommodates a patio umbrella. Includes one table. Digital download only. 48.23″ diameter × 28.35″ H · 2.17″ center opening · SketchUp, Blender, FBX, OBJ, GLB, DXF, PNG, STL and 3MF.","kind":"collection","members":[],"active":true});
 const PATIO_LISTING=Object.freeze({"id":"antique-bronze-patio-dining-set","name":"Antique Bronze Patio Dining Set","era":"Traditional","category":"Furniture","room":"Outdoor","material":"Cast aluminum in antique bronze","price":4.99,"image":"/preview/antique-bronze-patio-dining-set-reference.jpg","desc":"A round cast-aluminum table and four matching armchairs in antique bronze. Place the full set or move each piece independently. Digital download only. Includes SketchUp, Blender, FBX, OBJ, GLB, DXF, transparent PNGs, STL and 3MF.","kind":"collection","members":[],"active":true});
 const SOFA_ART=Object.freeze({
+ "/preview/beige-ash-pendant-lamp-reference.jpg":{"filename":"Beige_Ash_Pendant_Lamp_Reference.jpg","file":"id:PVbe0j3d8MEAAAAAAAA_Rw","size":258153},
+ "/preview/beige-ash-pendant-lamp-views.jpg":{"filename":"Beige_Ash_Pendant_Lamp_Views.jpg","file":"id:PVbe0j3d8MEAAAAAAAA_TA","size":254568},
+ "/preview/beige-ash-pendant-lamp-cad.jpg":{"filename":"Beige_Ash_Pendant_Lamp_CAD.jpg","file":"id:PVbe0j3d8MEAAAAAAAA_SA","size":271341},
  "/preview/ash-tapered-dining-table-reference.jpg":{"file":"id:PVbe0j3d8MEAAAAAAAA_Eg","filename":"Ash_Tapered_Dining_Table_Reference.jpg","size":214611},
  "/preview/ash-tapered-dining-table-views.jpg":{"file":"id:PVbe0j3d8MEAAAAAAAA_Ew","filename":"Ash_Tapered_Dining_Table_Views.jpg","size":69785},
  "/preview/ash-tapered-dining-table-cad.jpg":{"file":"id:PVbe0j3d8MEAAAAAAAA_EQ","filename":"Ash_Tapered_Dining_Table_CAD.jpg","size":100549},
@@ -116,6 +120,7 @@ const BENTWOOD_CAD_PREVIEW=Object.freeze({"file":"id:PVbe0j3d8MEAAAAAAAA9hA","fi
 const BENTWOOD_LISTING=Object.freeze({"id":"dark-mahogany-bentwood-chair","name":"Dark Mahogany Bentwood Chair","era":"Traditional","category":"Furniture","room":"Dining","material":"Dark mahogany-stained wood","price":2.99,"image":"/preview/dark-mahogany-bentwood-chair-v2.jpg","desc":"A classic bentwood chair with a double-loop backrest, recessed round wooden seat, rich woodgrain and a continuous curved under-seat support. The 31.7 MB ZIP includes SketchUp, Blender, FBX, OBJ with MTL and texture, a four-view scaled DXF, five transparent PNGs, STL and 3MF models, and setup notes. Overall size 16.5″ W × 20″ D × 35″ H.","kind":"collection","members":[],"active":true});
 const BENTWOOD_LEGACY_URL='/preview/dark-mahogany-bentwood-chair.jpg',BENTWOOD_REAR_URL='/preview/dark-mahogany-bentwood-chair-rear.jpg',BENTWOOD_CAD_URL='/preview/dark-mahogany-bentwood-chair-cad.png';
 const PRODUCTS=Object.freeze({
+  "beige-ash-pendant-lamp":{"id":"beige-ash-pendant-lamp","name":"Beige & Ash Pendant Lamp","price":"price_1UsS7BCHLflCsYNHhxqJrhsD","amount":299,"currency":"usd","files":[{"filename":"Beige_Ash_Pendant_Lamp_DDS.zip","file":"id:PVbe0j3d8MEAAAAAAAA_Tg","size":32387556}]},
   "ash-tapered-dining-table":{"id":"ash-tapered-dining-table","name":"Ash Tapered Dining Table","price":"price_1UsRARCHLflCsYNH1pWHl9y4","amount":299,"currency":"usd","files":[{"file":"id:PVbe0j3d8MEAAAAAAAA_Rg","filename":"Ash_Tapered_Dining_Table_Customer.zip","size":15069440}]},
   "slatted-acacia-outdoor-reclining-chair":{"id":"slatted-acacia-outdoor-reclining-chair","name":"Slatted Acacia Outdoor Reclining Chair","price":"price_1UsQjnCHLflCsYNHXPWJoPQZ","amount":299,"currency":"usd","files":[{"filename":"Slatted_Acacia_Outdoor_Reclining_Chair_DDS.zip","file":"id:PVbe0j3d8MEAAAAAAAA_RQ","size":29503582}]},
   "eucalyptus-outdoor-dining-seating-set":{"id":"eucalyptus-outdoor-dining-seating-set","name":"Eucalyptus Outdoor Dining & Seating Set","price":"price_1UsQGLCHLflCsYNHKluVCeim","amount":1000,"currency":"usd","files":[{"file":"id:PVbe0j3d8MEAAAAAAAA_NQ","filename":"Diamond_Back_Eucalyptus_Armchair_DDS.zip","size":25985395},{"file":"id:PVbe0j3d8MEAAAAAAAA_MQ","filename":"Diamond_Back_Eucalyptus_Loveseat_DDS.zip","size":25266712},{"file":"id:PVbe0j3d8MEAAAAAAAA_OQ","filename":"Round_Slatted_Eucalyptus_Outdoor_Dining_Table_DDS.zip","size":33106706},{"file":"id:PVbe0j3d8MEAAAAAAAA_PQ","filename":"Rectangular_Slatted_Eucalyptus_Outdoor_Dining_Table_DDS.zip","size":26707134}]},
@@ -1220,7 +1225,7 @@ function makeTileCovers(crops){
  }
  return covers;
 }
-const lightFixtureCovers=makeTileCovers([[STOCKHOLM.id,[1064,269,494,479]],[LAUTERS.id,[110,281,460,990]],[FORSA.id,[155,278,827,978]],[GULLSUDARE.id,[61,285,1065,1025]]]);
+const lightFixtureCovers=makeTileCovers([[ASH_PENDANT.id,[100,278,568,950]],[STOCKHOLM.id,[1064,269,494,479]],[LAUTERS.id,[110,281,460,990]],[FORSA.id,[155,278,827,978]],[GULLSUDARE.id,[61,285,1065,1025]]]);
 const outdoorCovers=makeTileCovers([
  [BONDHOLMEN_ARMCHAIR.id,[90,274,800,1034]],
  [EUCALYPTUS_TABLE.id,TABLE_COLLECTION_CROPS[EUCALYPTUS_TABLE.id].crop],
@@ -1368,6 +1373,7 @@ function productSpecs(p,mode='html') {
   const cad = ['DXF','Front, right, rear and top views'];
   const docs = [['JPG','Collection image'],['TXT','Guide and license']];
   const specs = {
+    "beige-ash-pendant-lamp":{"intro":lead("A braided cord loops through a round ash adjuster above the flared steel shade.", "a 3D model of a beige steel pendant with a braided cord and a round ash adjuster.", " Both the 700 mm and 1,800 mm drops are included. The opal bulb is a separate component."),"sizeLabel":"Model sizes","size":"Ø 380 mm × 210 mm head · 700 mm and 1,800 mm drops","download":"32.4 MB ZIP","reference":"https://www.ikea.com/us/en/p/sjoemakt-pendant-lamp-beige-ash-10595689/","referenceType":"SJÖMAKT pendant lamp","referenceStore":"IKEA","groups":[["3D models for each drop",[["SKP","SketchUp 2017 · 27 editable parts, six assemblies and ten scenes"],["BLEND","Blender 4.3 with packed ash and cord textures"],["FBX","Binary FBX with embedded textures"],["OBJ + MTL","Mesh with material definitions and two texture maps"],["GLB","Binary glTF 2.0 with embedded textures"],["DAE","COLLADA 1.4.1 with external textures"]]],["Drawings and images for each drop",[["DWG","Six orthographic views at 1:1 in inches"],["DXF","Six orthographic views at 1:1 in inches"],["PNG","Six transparent orthographic views and one perspective at 300 ppi"]]]],"previews":[["Model views","/preview/beige-ash-pendant-lamp-views.jpg"],["CAD drawings","/preview/beige-ash-pendant-lamp-cad.jpg"]],"note":"The drop runs from the ceiling to the shade rim. The 700 mm model approximates the position shown in the reference photo. The 1,800 mm model uses the listed length. Both insert at the center of the ceiling cup."},
     "slatted-acacia-outdoor-reclining-chair":{"intro":lead("Ten back slats and seven seat slats span a light brown acacia frame with rounded arms and exposed metal pivots.", "a 3D model of a light brown patio chair with a tall slatted back, rounded arms and folding legs.", " The chair is shown open and upright, without a cushion. The back and folding frame are fixed in this position."),"size":"23.62″ W × 27.95″ D × 41.34″ H · 16.54″ seat height","download":"29.5 MB ZIP","reference":"https://www.ikea.com/us/en/p/naemmaroe-reclining-chair-outdoor-foldable-light-brown-stained-50510301/","referenceType":"reclining chair","referenceStore":"IKEA","groups":[["3D models",[["SKP","SketchUp 2017 · 111 editable parts in six assemblies and eight scenes"],["BLEND","Blender 4.3 · packed wood texture"],["FBX","Binary FBX with embedded texture"],["OBJ + MTL","Mesh, material definitions and JPG wood grain"],["GLB","Binary glTF 2.0"],["DAE","COLLADA 1.4.1"]]],["Drafting and images",[["DWG","AutoCAD 2000 · six orthographic views at 1:1 in inches"],["DXF","Six orthographic views at 1:1 in inches"],["PNG","Six orthographic views and one perspective, all transparent at 2160 × 2160 px"]]]],"previews":[["Model views","/preview/slatted-acacia-outdoor-reclining-chair-views.jpg"],["CAD drawings","/preview/slatted-acacia-outdoor-reclining-chair-cad.jpg"]],"note":"The model uses the metric dimensions of 600 × 710 × 1,050 mm. The seat is 500 mm wide, 460 mm deep and 420 mm high at the front. The width converts to 23.62″, while the US reference lists 23⅜″. Frame profiles, grain and hardware are based on photos and assembly drawings."},
     "eucalyptus-outdoor-dining-seating-set":{"intro":lead("This set pairs a diamond-back armchair and two-seat bench with two dining tables. The round table seats four and the rectangular table seats six.", "a four-piece digital furniture bundle with a diamond-back armchair, a two-seat bench and two slatted dining tables, one round and one rectangular.", " The four packs cost $11.96 separately. Save $1.96 with the set."),"download":"4 ZIPs · 111.1 MB total","groups":[["3D models",[["SKP","Four editable SketchUp 2017 models"],["BLEND","Blender 4.3"],["FBX","Binary FBX with embedded textures"],["OBJ + MTL","Meshes, material definitions and JPG wood grain"],["GLB","Binary glTF 2.0"],["DAE","COLLADA 1.4.1"]]],["Drafting and images",[["DWG","AutoCAD 2000 · six orthographic views per piece at 1:1 in inches"],["DXF","Six orthographic views per piece at 1:1 in inches"],["PNG","28 transparent images at 2160 × 2160 px, with six orthographic views and one perspective per piece"]]]],"previews":[["Model views","/preview/eucalyptus-outdoor-dining-seating-set-views.jpg"],["CAD drawings","/preview/eucalyptus-outdoor-dining-seating-set-cad.jpg"]],"note":"The two-seat bench is the Diamond-Back Eucalyptus Outdoor Loveseat. Both seats are modeled without cushions. Digital files only."},
     "rectangular-slatted-eucalyptus-outdoor-dining-table":{"intro":lead("Four rows of 16 individual slats flank a center rail. Two diagonal braces support the split top, which has an opening for a patio umbrella.", "a 3D model of a six-seat patio table with a slatted eucalyptus top, a center umbrella hole and diagonal braces.", " The model shows the table open, with 25⅝″ of clearance beneath the apron."),"size":"92½″ L × 35⅜″ W × 29⅛″ H · 78″ × 28⅛″ between legs","download":"26.7 MB ZIP","reference":"https://www.ikea.com/us/en/p/bondholmen-table-outdoor-brown-00558197/","referenceType":"table","referenceStore":"IKEA","groups":[["3D models",[["SKP","SketchUp 2017 · 64 individual slats, six editable assemblies and seven scenes"],["BLEND","Blender 4.3 · packed wood texture"],["FBX","Binary FBX with embedded texture"],["OBJ + MTL","Mesh, material definitions and JPG wood grain"],["GLB","Binary glTF 2.0"],["DAE","COLLADA 1.4.1"]]],["Drafting and images",[["DWG","AutoCAD 2000 · six orthographic views at 1:1 in inches"],["DXF","Six orthographic views at 1:1 in inches"],["PNG","Six orthographic views and one perspective, all transparent at 2160 × 2160 px"]]]],"previews":[["Model views","/preview/rectangular-slatted-eucalyptus-outdoor-dining-table-views.jpg"],["CAD drawings","/preview/rectangular-slatted-eucalyptus-outdoor-dining-table-cad.jpg"]],"note":"The model measures 2,350 × 900 × 740 mm, with 1,980 × 715 mm between the legs and 650 mm below the apron. The legs are fixed in the open position. The board profiles, 55 mm umbrella opening and hardware were estimated from reference photos."},
@@ -1882,6 +1888,7 @@ function groupShopItems(matching,catalog,collection){
 function previewAlt(p,tile=false){
  const name=p.name+', ';
  switch(p.id){
+  case 'beige-ash-pendant-lamp': return name+(tile?'beige steel shade on a looped cord':'two hanging heights with close-ups of the ceiling cup and ash adjuster');
   case 'stockholm-2025-pendant-lamp': return name+(tile?'with two tiers of clear glass tubes':'with clear glass tubes and a brass frame at 50 cm and 80 cm drops');
   case 'lauters-floor-lamp': return name+(tile?'extended to 151 cm':'lowered and extended heights with a white drum shade and ash tripod');
   case 'forsa-work-lamp': return name+(tile?'raised pose':'raised and standard poses with a close-up of the spring and pivot');
@@ -2025,7 +2032,7 @@ const collectionStyle=`<style>
  .outdoor-collection .table-tile{aspect-ratio:auto}
  .outdoor-collection .cardbody{min-height:150px}
 }
-.light-fixtures-collection .table-tile:first-child:nth-last-child(3){grid-row:span 2}
+.light-fixtures-collection .table-tile:first-child:is(:nth-last-child(3),:nth-last-child(5)){grid-row:span 2}
 .tables-collection .table-tile img{display:block;position:static;width:100%;height:100%;object-fit:contain;transform:none!important}
 @media(max-width:760px){.tables-collection .tables-collection-art{padding:6px;gap:4px}}
 .sofas-collection .sofas-collection-art{display:grid;grid-template-columns:repeat(var(--sofa-columns),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:5px;padding:10px;background:#f3eee7}
@@ -2104,6 +2111,7 @@ const seedStart=template.indexOf('const SEED=')+'const SEED='.length;
 const seedEnd=template.indexOf('; const live=',seedStart);
 const hiddenIds=new Set(['marble','frame','crest','floral','wallpaper-bundle','textures','deco-wallpaper','deco-bundle','lamps','victorian-bundle','deco','georgian','ornament','victorian']);
 const storefrontCatalog=[
+ ASH_PENDANT,
  STOCKHOLM,
  LAUTERS,
  FORSA,
@@ -2367,6 +2375,7 @@ const downloadDetails = (() => {
   'chestnut-chesterfield-sofa':model(2025,elevations),
   'chestnut-chesterfield-set':model(2025,[['DXF + PNG',six+' for each piece'],['PNG only','Three-quarter view per piece']]),
   'blue-velvet-chaise':model(2025,elevations),
+  'beige-ash-pendant-lamp':model(2017,[['DWG + DXF + PNG',six+' for both drops'],['PNG only','Three-quarter view of each drop']],'JPG and PNG'),
   'stockholm-2025-pendant-lamp':model(2017,[['DXF + PNG',six+' for both drops'],['PNG only','Three-quarter view of each drop']]),
   'lauters-floor-lamp':model(2017,[['DXF + PNG',six+' for both heights'],['PNG only','Three-quarter view of each height']],'JPG and PNG'),
   'forsa-work-lamp':model(2017,[['DXF + PNG',six+' for both poses'],['PNG only','Three-quarter view of each pose']]),
@@ -3556,7 +3565,7 @@ for(const current of [storeDomain,previousStore]){
  }
 }
 assert.equal(customerFilename({filename:'Moody Deep Teal Marbled Texture.png'}),'Digital_Design_Supply_Moody_Deep_Teal_Marbled_Texture.png');assert(previewSvg('data:image/png;base64,AAAA',BRANDED_PREVIEW.london).includes('DIGITAL DESIGN SUPPLY | HISTORIC LONDON STOREFRONTS'));const browser='a'.repeat(64),id='cs_live_mock123',items=itemsFor(['floral','metal-bundle']),amount=total(items),s={id,created:Math.floor(Date.now()/1000),livemode:true,mode:'payment',metadata:{store:'stagefold-production-v2',browser:hash(browser),items:items.map(p=>p.id).join(',')},status:'complete',payment_status:'paid',amount_total:amount,currency:'usd',payment_intent:{status:'succeeded',amount_received:amount,currency:'usd',latest_charge:{paid:true,refunded:false,amount_refunded:0,disputed:false}}},lines={has_more:false,data:items.map(p=>({price:{id:p.price},quantity:1,amount_total:p.amount}))};
-const exp=Math.floor(Date.now()/1000)+3600,token=signRecovery(id,exp);assert.equal(recoveryId(token),id);assert.equal(recoveryId(token.slice(0,-1)+(token.endsWith('a')?'b':'a')),null);assert.equal(recoveryId(signRecovery(id,exp-7200)),null);const raw=Buffer.from('{"test":true}'),ts=Math.floor(Date.now()/1000),sig=crypto.createHmac('sha256','test-secret').update(ts+'.').update(raw).digest('hex');assert(webhookValid(raw,'t='+ts+',v1='+sig,'test-secret'));assert(!webhookValid(Buffer.from('changed'),'t='+ts+',v1='+sig,'test-secret'));assert.equal(Object.keys(PRODUCTS).length,74);assert.equal(uniqueFiles(Object.values(PRODUCTS)).length,79);assert.equal(PRODUCTS['floral-archive'].files.length,12);assert.equal(PRODUCTS['floral-archive'].amount,900);assert.equal(FLORAL_ARCHIVE_LISTING.price*100,900);assert(testHomeHtml.includes('The Floral Archive'));assert(!testHomeHtml.includes('id="heroArt"'));assert(!testHomeHtml.includes("$('heroArt')"));assert(testHomeHtml.includes('id="products"'));assert(testHomeHtml.includes('Click to enlarge preview'));assert(testHomeHtml.includes('sf-viewer'));assert(testHomeHtml.includes('${productSpecs(p)}'));assert(testHomeHtml.includes('class="file-specs"'));assert.equal(uniqueFiles(items).length,6);assert(paid(s,lines,browser));assert(!paid(s,lines,'b'.repeat(64)));assert(!paid({...s,payment_status:'unpaid'},lines,browser));assert(!paid({...s,livemode:false},lines,browser));assert(!paid({...s,amount_total:1},lines,browser));assert(!paid({...s,created:s.created-maxAge-1},lines,browser));assert(!paid({...s,payment_intent:{...s.payment_intent,latest_charge:{...s.payment_intent.latest_charge,refunded:true}}},lines,browser));assert(!paid(s,{...lines,data:[{...lines.data[0],price:{id:'wrong'}},lines.data[1]]},browser));
+const exp=Math.floor(Date.now()/1000)+3600,token=signRecovery(id,exp);assert.equal(recoveryId(token),id);assert.equal(recoveryId(token.slice(0,-1)+(token.endsWith('a')?'b':'a')),null);assert.equal(recoveryId(signRecovery(id,exp-7200)),null);const raw=Buffer.from('{"test":true}'),ts=Math.floor(Date.now()/1000),sig=crypto.createHmac('sha256','test-secret').update(ts+'.').update(raw).digest('hex');assert(webhookValid(raw,'t='+ts+',v1='+sig,'test-secret'));assert(!webhookValid(Buffer.from('changed'),'t='+ts+',v1='+sig,'test-secret'));assert.equal(Object.keys(PRODUCTS).length,75);assert.equal(uniqueFiles(Object.values(PRODUCTS)).length,80);assert.equal(PRODUCTS['floral-archive'].files.length,12);assert.equal(PRODUCTS['floral-archive'].amount,900);assert.equal(FLORAL_ARCHIVE_LISTING.price*100,900);assert(testHomeHtml.includes('The Floral Archive'));assert(!testHomeHtml.includes('id="heroArt"'));assert(!testHomeHtml.includes("$('heroArt')"));assert(testHomeHtml.includes('id="products"'));assert(testHomeHtml.includes('Click to enlarge preview'));assert(testHomeHtml.includes('sf-viewer'));assert(testHomeHtml.includes('${productSpecs(p)}'));assert(testHomeHtml.includes('class="file-specs"'));assert.equal(uniqueFiles(items).length,6);assert(paid(s,lines,browser));assert(!paid(s,lines,'b'.repeat(64)));assert(!paid({...s,payment_status:'unpaid'},lines,browser));assert(!paid({...s,livemode:false},lines,browser));assert(!paid({...s,amount_total:1},lines,browser));assert(!paid({...s,created:s.created-maxAge-1},lines,browser));assert(!paid({...s,payment_intent:{...s.payment_intent,latest_charge:{...s.payment_intent.latest_charge,refunded:true}}},lines,browser));assert(!paid(s,{...lines,data:[{...lines.data[0],price:{id:'wrong'}},lines.data[1]]},browser));
 assert(validCart({ids:[CHAIR_LISTING.id],requestId:crypto.randomUUID()}));
 assert.equal(total(itemsFor([CHAIR_LISTING.id])),Math.round(CHAIR_LISTING.price*100));
 assert(validCart({ids:[WINGBACK_LISTING.id],requestId:crypto.randomUUID()}));
@@ -3572,7 +3581,7 @@ for(const html of [template,testHomeHtml,...seoCollections.map(c=>storefront(c.p
  assert.doesNotMatch(html,retiredOffer);
 }
 assert(testHomeHtml.includes('Our furniture packs include 3D models and transparent PNG views.'));
-assert.equal(localCards.size,111);
+assert.equal(localCards.size,117);
 assert.equal(shopCollection(BONDHOLMEN_LOVESEAT),'sofas');
 assert.equal(productRoom(BONDHOLMEN_LOVESEAT),'Outdoor');
 assert(!testHomeHtml.includes(PRODUCTS[BONDHOLMEN_LOVESEAT.id].files[0].file));
@@ -3660,6 +3669,18 @@ for(const key of ['reference','views','cad'])assert(localCards.has('/preview/'+A
 assert.equal(tileVariants.get(ACACIA_RECLINER.id).length,4);
 const acaciaChairSession={...s,amount_total:299,metadata:{...s.metadata,items:ACACIA_RECLINER.id},payment_intent:{...s.payment_intent,amount_received:299}};
 assert(paid(acaciaChairSession,{has_more:false,data:[{price:{id:PRODUCTS[ACACIA_RECLINER.id].price},quantity:1,amount_total:299}]},browser));
+assert.equal(shopCollection(ASH_PENDANT),'light-fixtures');
+assert.equal(productRoom(ASH_PENDANT),'Pendant Lamps');
+assert.equal(total(itemsFor([ASH_PENDANT.id])),299);
+assert.equal(checkoutForm(browser,itemsFor([ASH_PENDANT.id])).get('line_items[0][price]'),PRODUCTS[ASH_PENDANT.id].price);
+assert(!testHomeHtml.includes(PRODUCTS[ASH_PENDANT.id].files[0].file));
+assert(productSpecs(ASH_PENDANT).includes('10595689'));
+assert.deepEqual(includedFormats(productSpecs(ASH_PENDANT,'data').groups),['SKP','BLEND','FBX','OBJ','MTL','GLB','DAE','DWG','DXF','PNG']);
+assert.equal(seoImage(ASH_PENDANT),'/social/'+ASH_PENDANT.id+'.jpg');
+for(const key of ['reference','views','cad'])assert(localCards.has('/preview/'+ASH_PENDANT.id+'-'+key+'.jpg'));
+assert.equal(tileVariants.get(ASH_PENDANT.id).length,4);
+const ashLampSession={...s,amount_total:299,metadata:{...s.metadata,items:ASH_PENDANT.id},payment_intent:{...s.payment_intent,amount_received:299}};
+assert(paid(ashLampSession,{has_more:false,data:[{price:{id:PRODUCTS[ASH_PENDANT.id].price},quantity:1,amount_total:299}]},browser));
 assert.equal(shopCollection(STOCKHOLM),'light-fixtures');
 assert.equal(productRoom(STOCKHOLM),'Pendant Lamps');
 assert(testHomeHtml.includes(STOCKHOLM.name));
@@ -3757,6 +3778,7 @@ assert.equal(resolveCard({id:EUCALYPTUS_TABLE.id}),EUCALYPTUS_TABLE.image);
 assert.equal(resolveCard({id:RECTANGULAR_EUCALYPTUS.id}),RECTANGULAR_EUCALYPTUS.image);
 assert.equal(resolveCard({id:EUCALYPTUS_SET.id}),EUCALYPTUS_SET.image);
 assert.equal(resolveCard({id:ACACIA_RECLINER.id}),ACACIA_RECLINER.image);
+assert.equal(resolveCard({id:ASH_PENDANT.id}),ASH_PENDANT.image);
 assert(localCards.has(DOCKSTA.image));
 assert.equal(resolveCard({id:ASH_TABLE.id}),ASH_TABLE.image);
 assert.equal(shopCollection(ASH_TABLE),'tables');
@@ -3793,7 +3815,7 @@ assert(productSpecs(SPOOL201).includes('For sourcing only.'));
 const tables=[RECTANGULAR_EUCALYPTUS,EUCALYPTUS_TABLE,ASH_TABLE,DOCKSTA,ANTINOMIA,LYNCOHOME,CORVUS,PATIO_TABLE,CARVER_NERO,CARVER_TEAK];
 const bookcases=[CHERRY_SLAT,STAGGERED_GRID,EIGHT_BAY,HALF_MOON,SUNMORY];
 const decorativeDetails=[DOUBLE_SCROLL,OVAL_SCROLL,SCROLL_CAPITAL,CORINTHIAN_LEAF,NEWEL,OAK_NEWEL,FLAT_NEWEL,BARLEY_NEWEL];
-const fixtures=[STOCKHOLM,LAUTERS,FORSA,GULLSUDARE];
+const fixtures=[ASH_PENDANT,STOCKHOLM,LAUTERS,FORSA,GULLSUDARE];
 const catalogFixture=[...chairs,...sofas,...tables,...bookcases,...fixtures,...decorativeDetails,FLORAL_ARCHIVE_LISTING];
 const groupsHome=groupShopItems(catalogFixture,catalogFixture,'');
 const outdoorPieces=catalogFixture.filter(p=>p.category==='Furniture'&&p.room==='Outdoor');
@@ -3825,6 +3847,7 @@ assert(seoSitemap().includes(storeDomain+'/outdoor-furniture</loc>'));
 const fixturesPage=storefront('light-fixtures');
 assert(fixturesPage.includes('aria-label="Light Fixtures by type"'));
 assert(fixturesPage.includes('<summary>Pendant Lamps <span class="room-count">') && fixturesPage.includes('data-open="'+STOCKHOLM.id+'"'));
+assert(fixturesPage.includes('data-open="'+ASH_PENDANT.id+'"'));
 assert(fixturesPage.includes('Browse individual light fixtures'));
 assert(testHomeHtml.includes('data-cat="Lighting" aria-pressed="false">Light Fixtures</button>'));
 const fixtureCard=require('node:vm').runInNewContext(lightFixturesCollectionCard.toString()+'\n('+collectionCards.toString()+')([group])',{
@@ -3832,7 +3855,7 @@ const fixtureCard=require('node:vm').runInNewContext(lightFixturesCollectionCard
  lightFixtureCovers,previewAlt,esc:seoEscape,image:p=>p.image
 });
 assert(fixtureCard.includes('href="/light-fixtures"')&&fixtureCard.includes('<h3>Light Fixtures</h3>')&&!fixtureCard.includes('data-add'));
-assert(fixtureCard.includes('--table-columns:2') && fixtureCard.includes('4 designs'));
+assert(fixtureCard.includes('--table-columns:'+Math.ceil(Math.sqrt(fixtures.length))) && fixtureCard.includes(fixtures.length+' designs'));
 for(const p of fixtures)assert(fixtureCard.includes('/preview/tiles/'+p.id+'-cover.svg'));
 assert(seoSitemap().includes(storeDomain+'/light-fixtures</loc>'));
  assert.equal(shopCollection({category:'Ornament',name:'Gold Ornament'}),'decorative-details');
@@ -3943,6 +3966,8 @@ for(const [page,name] of [[testChairsHtml,'Chairs'],[testSofasHtml,'Sofas'],[tes
  assert.deepEqual(ids('00558197'),[RECTANGULAR_EUCALYPTUS.id]);
  assert(ids('nammaro').includes(ACACIA_RECLINER.id));
  assert.deepEqual(ids('50510301'),[ACACIA_RECLINER.id]);
+ assert(ids('sjomakt').includes(ASH_PENDANT.id));
+ assert.deepEqual(ids('10595689'),[ASH_PENDANT.id]);
  assert.deepEqual(ids('lauters'),[LAUTERS.id]);
  assert.deepEqual(ids('stockholm'),[STOCKHOLM.id]);
  assert.deepEqual(ids('light fixtures').sort(),lightingIds);
@@ -4367,7 +4392,7 @@ for(const asset of ['dds-promo-wide','dds-promo-tall','dds-reel']){
 }
 assert.equal((await fetch(base+'/promo/production.cjs')).status,404);
 const headPreview=await fetch(base+SOFA_LISTING.image,{method:'HEAD'});assert.equal(headPreview.status,200);assert.equal(headPreview.headers.get('content-length'),String(firstBytes.length));
-for(const item of [DOCKSTA,STOCKHOLM,LAUTERS,ROUND_ARM_SOFA,BONDHOLMEN_LOVESEAT,BONDHOLMEN_ARMCHAIR,EUCALYPTUS_TABLE,RECTANGULAR_EUCALYPTUS,ACACIA_RECLINER,CARAMEL_LISTING,CHAIR_LISTING,SOFA_LISTING]){
+for(const item of [DOCKSTA,ASH_PENDANT,STOCKHOLM,LAUTERS,ROUND_ARM_SOFA,BONDHOLMEN_LOVESEAT,BONDHOLMEN_ARMCHAIR,EUCALYPTUS_TABLE,RECTANGULAR_EUCALYPTUS,ACACIA_RECLINER,CARAMEL_LISTING,CHAIR_LISTING,SOFA_LISTING]){
  const url='/'+shopCollection(item)+'?product='+item.id;
  const page=await (await fetch(base+url+'&utm_source=facebook')).text();
  assert(page.includes('<meta property="og:url" content="'+storeDomain+url+'">'));
