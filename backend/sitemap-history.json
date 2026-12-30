@@ -1,8 +1,8 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2026-12-30T17:34:49Z",
-      "digest": "888e5bb0e78414294699efab0d3d4abc47829023a764f9718b6b749871319db2"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "02163ea2db033a1e99d9b6930df3100062d960ad5c6f9e147bbef72269abfecb"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
@@ -37,20 +37,20 @@
       "digest": "479443b87f42c586d163bf35d7adf314f7e2311de60014771a7c89aef90a026e"
     },
     "/3d-furniture": {
-      "lastmod": "2026-12-30T17:34:49Z",
-      "digest": "b24ed02263e1025f34d7a02eed52910ceab115189f1124cc4b0a692262d46136"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "0ddfedeba2872306432f402da76dbe5da47fc0d3ce6267696c5393ad3a7bf91e"
     },
     "/set-design-assets": {
-      "lastmod": "2026-12-30T17:34:49Z",
-      "digest": "2182a40713582c5c6929ec24a083891aa35cf80d316b7af565fd7d8bdfebbdf0"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "af97cdcc5b38b385fdd59c9c82a21e9bc8f8bcefe8dbcc92f66991d84623f513"
     },
     "/landscape-design-assets": {
-      "lastmod": "2026-12-30T17:34:49Z",
-      "digest": "3ef45c2ef04bfc8357deed51f169e7b38fb952826d4043ef484ba6863f32d87c"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "6fbffd516f4365cada4ce50c8cb07fbaa194aeb54b0c10ff2af9dd2e6798cb8d"
     },
     "/cad-drafting-assets": {
-      "lastmod": "2026-12-30T16:24:45Z",
-      "digest": "b562769b91d837a66685b73fcf7cb925f70149c6f47fe483481d3e83b0ece9c2"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "5649bdb113086b18593d7d3e790c86f669d14d57dccff1b986bcd9e343b62e77"
     },
     "/compare-3d-furniture": {
       "lastmod": "2026-12-29T14:26:02Z",
@@ -69,224 +69,224 @@
       "digest": "a5968fe40e6fa81e8b43d3257db14337f4b58473306bf2d6b3ef7c99c19832e8"
     },
     "/products/stockholm-2025-pendant-lamp": {
-      "lastmod": "2026-12-30T02:12:13Z",
-      "digest": "e7b120b6b92ee116f183e7aeb3f903d257d345576ce9c023d6cd7833fbec09f1"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "7ab97f4a370539ec9bb202ab53f670f76bd37146c0a9db2fbac03b156d12d02c"
     },
     "/products/lauters-floor-lamp": {
-      "lastmod": "2026-12-30T01:46:11Z",
-      "digest": "4e7d6699e1dcc40dba65188d66e7f0bd900bb6ef4a26eacaa5bfbcd15d869bd5"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "c1721a78df374c481897695da43a68a7aac4454d1a824d900e4ccf4d52e6fd96"
     },
     "/products/forsa-work-lamp": {
-      "lastmod": "2026-12-30T01:07:32Z",
-      "digest": "2f15529d63eb88f37a74894722a689217f235355a5a68b5f83499dacaf23cc05"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "0a6d41256df5d76268f8d273a1ae50cc76df352de0aa20c8e69ab8d1649d5fae"
     },
     "/products/gullsudare-pendant-shade": {
-      "lastmod": "2026-12-30T01:07:32Z",
-      "digest": "74069d7ea735d09c579185083bb3c5c638248deb615460ed9efe22890866f070"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "2536261da3ce0191cc252cc5844aa8d824e1374f907099654ddc1cefdae0fc7a"
     },
     "/products/gray-beige-round-arm-sofa": {
-      "lastmod": "2026-12-30T16:20:40Z",
-      "digest": "fc797bf56397aa0aedfd58f7109556c06120c8871e34db0868319010e5bc8230"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "74982fcd636068c2a2aaf172199d60c9d5fe959ebe24f2e95c3ab4c8d152c7c6"
     },
     "/products/low-arm-sectional-with-chaise": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "b518d0d6255f04cd1db297b8af7aa7063c4def298910817c82c9abb70fd7a30e"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "26cef1033b8c052d7e66ffb49d078af58435309436060c36f99c137e0bd5a547"
     },
     "/products/blue-velvet-chaise": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "ca5475df56a7c06cf1e49766010f8cec825bb826e5e15eebc389d2bb9073ac5a"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "5ebb5aebe63122b9acb9e2a573756d1a2380bdfa9998ca52cd1d2a8680252d26"
     },
     "/products/chestnut-chesterfield-armchair": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "b455a8dcfcaf2fcb006570b9bf0c9289c94a3fd8696d2d75e93813ddcd99463b"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "754c3224dd05232d09c8a9abdc8868cc8bda03c1ef96c8c37eed2cb3c9ce62f2"
     },
     "/products/chestnut-chesterfield-loveseat": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "a2ec5347f9c966009b96307a4d1a025456c6f03c34d394f70e8b91dfd3a3136d"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "d183249b166ed1c0c590e5129e6ee7fc0a4fdfd2cf7f4d22d41e858b109052e9"
     },
     "/products/chestnut-chesterfield-sofa": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "c5cb729c6b2756a20c9699e3430c3d59b548db72045288ecfd848d711c1f0af7"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "dc9a96693f14b175a4b6b046bb30f5c64fb7bb784068d027c37654b0f08693e0"
     },
     "/products/chestnut-chesterfield-set": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "53e431103d6168658f3e17155c52305feb3991e9a6b1b00e4d6857ff8e2eb9ee"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "86c488365019502cfeb29abb5ad8e7b83fd17ebe2decd83f85bc92d9f138b009"
     },
     "/products/eucalyptus-outdoor-dining-seating-set": {
-      "lastmod": "2026-12-30T17:04:56Z",
-      "digest": "402a117a6c484bc2697818dc3bf7a4fe664ce9baef544cb365509bfe95d2e2f4"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "1b0635213f01b098cac238426ffa3e38f108a8365c1ed3801a6a014c265d9989"
     },
     "/products/spool-201-202-outdoor-set": {
-      "lastmod": "2026-12-30T16:52:06Z",
-      "digest": "50079499ec74d0d729f545918588b10656e94693628d650cb8cc54bf0da81489"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "90104c97a2a019051bd7b75fe12b05d9a327f2ac4bfe6b67cab279b9e404af51"
     },
     "/products/double-scroll-corbel": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "4a8c7dd1b6e9152f402826f59c0fd2329dd47751d2d92c47327bb6f2cf89ae10"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "4fd13402d0e111869fab68bf2388b3c82291277af80f56a9809eda6341b73aa0"
     },
     "/products/oval-scroll-cartouche": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "efe64ba309d02d08d921ca2b7609e3a3975bea6c87a43273307e8c233abe11d4"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "322e18aabe2694fd3b2ba94f42a9d4ebe7510b5c6e40ef275671c18413f1f3ac"
     },
     "/products/carved-scroll-pilaster-capital": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "ec021daf9e978263a8f122b64809c94047935f8b33ceb34028625756b0f18617"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "bc8d24aa126b52e81624dd7e650339d846d3238e2133d500738550ce615d9b61"
     },
     "/products/corinthian-leaf-capital": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "7ea18d953605db5fb2bf52f2ae31585bd2ff2f6696d37a9815598b3b55da6141"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "9216ceeeffe06df4693fa55940deb6bc765aa9ff15481964bed1627357704e4d"
     },
     "/products/ball-top-newel-post": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "254e9d35a6f8f0f65ad8141418db5ce39414495425699de45dc7b39275011b6b"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "5817a8b9ce41b06f3f2af04929bfaa06066f370ed536e881ec8e5a43f7165158"
     },
     "/products/red-oak-box-newel-post": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "1baffc73ac318f5df7f431a3b476e001a99e7ed3f8d651556090d74f911f5532"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "33f6464c5a9a212b2ce710f19d43e6b3a42196f50edbf46e036b4d8b6a360f33"
     },
     "/products/flat-cap-oak-newel-post": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "4ea742fc7c4d84867187311e11a0918d9b7fb962b292ab9a397636da56ecfdf3"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "96d9eb72e0183021bef2b6314e2becf26d85c09b76b7a2e664cb281b01447386"
     },
     "/products/barley-twist-oak-newel-post": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "c2546ef5f288b9034476ae1a7b0850d70e31f134f79b3bf258ff9c6c7f019ad0"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "36aa43d936695bd6cf1ce8f67f21749cb218b9a97da03e61410454697070fb45"
     },
     "/products/cherry-slat-bookcase": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "689a46ee074381343960e238b294b571a2bae77e887d32d7e28e993a4b3e6e84"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "cd01dc61b01b349e2ff264dd7d2dfe72c8140507c6d25f9027a43f24c7d2b0b4"
     },
     "/products/staggered-grid-bookcase": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "a76c8b0900b4c672421b8d5cb6b91517904c771cb9160e7b0e2282684a96f0ba"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "a2b48a40a201c33078b09097ba97e1860df89ea81f9f4cf2830ec6514f8c565c"
     },
     "/products/eight-bay-walnut-bookcase": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "16ca199ccc13c7812a1fb339fe410f0360f0753bae5501c7c892194952feb1a0"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "ab922c04a4f97f687e281ee8d6da440c63981cca09ad0660dc7d7621cf13cc94"
     },
     "/products/geometric-half-moon-bookcase-set": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "840db2b95a8a267924355d8b63911932e718a75d75a259bba4a424adabecd98a"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "d5c54733041764fb8ddd2bf3f0300aca0f13d81f04a4e5937c23a07d9d3c4d7f"
     },
     "/products/sunmory-tree-bookcase": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "44c878e0b7e3b1b7cfef8f3e7db064f3385022262e50de229ad52c6544b9cca8"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "e10d1ad859fb2ad08392e666d2e7863ac3d678bf9f60f8a2393ed4f68adf2afa"
     },
     "/products/rectangular-slatted-eucalyptus-outdoor-dining-table": {
-      "lastmod": "2026-12-30T17:04:56Z",
-      "digest": "35d5429dc1388c83f96ffbcfc7b3845b126f21f997179a195b473d1432d491cb"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "ed35be486ac5b80fc9d3294370b2914ac675ec43104d00854eb07907abe4a142"
     },
     "/products/round-slatted-eucalyptus-outdoor-dining-table": {
-      "lastmod": "2026-12-30T17:04:56Z",
-      "digest": "49e8e8745735e3200b1000f68bbf3dbb7e7fce8df52e3803b48adfd3a139e333"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "05b4fdc0a80cc9af576ff1e9f51bb41d25bf1569d51781bfae8d1ffe01455877"
     },
     "/products/round-pedestal-dining-table-black": {
-      "lastmod": "2026-12-30T16:13:29Z",
-      "digest": "ffe0c503e1dc78f8424fe90176737dfe632c5e0b6e510af1e62a3c70c6f0306c"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "efd2710bb14816eb073c0c383eb5481212948e72f08001e4ec4269c080074f34"
     },
     "/products/antinomia-dining-table": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "fc223187a056e56f064e4f04cb9a728a2f34bf8f83dad0c41f06699fca001ac6"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "74c1674890291d93edc8430dbf30b1541f8d8e43bac0aea3ddcd816878390cd3"
     },
     "/products/lyncohome-walnut-lift-top-coffee-table": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "8b0dca82d841646844401f38fb4cdbc5096520532c396719ccd851fb2162049c"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "4a338bf4cff392940dda57df82de85fc53aeef614e686f3502b359be0c120962"
     },
     "/products/corvus-oval-dining-table": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "8925234ec87ea80f3e4978e00c68eb49f994514a1ae08032d3c5a81905f5ac6a"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "4d3ccd954412ef95b909343379b04112be087a1da639efe0681c921502f276be"
     },
     "/products/antique-bronze-patio-table": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "4a0520eb943022dfa5f688cdf6e3b2d4f2e3df8eda1d96f38a5f555281e52712"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "15ae070ead0e3a6ea738cf1ed5c8fd54ba441f612e933a4e870eaae3749caf0a"
     },
     "/products/carver-round-nero-dining-table": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "aa87650527f18f58b81308aad038571e5b912140439185cd400109a25adbe403"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "f5bcf41b98e67f43c284b2032dd0cfacb2f09095519efd9ee1c247d8752d0c56"
     },
     "/products/carver-round-teak-dining-table": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "95060773a9ebfa03ab9d24c69679e3d0d413f720ab2eaa8c55ce113ab83e1a62"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "3b1f3a3dfce1611b87c58ad2b43d76fa5269778c6306829542d155e0870fa452"
     },
     "/products/diamond-back-eucalyptus-outdoor-armchair": {
-      "lastmod": "2026-12-30T17:04:56Z",
-      "digest": "02e48a3a8c66602d01499b2174c955ee159062a9cc6d2422c5d0dba2add09395"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "91cf992c26db4fa9cd4c296d6703f1950fbc64f9505b4c6457924d29da21438a"
     },
     "/products/slatted-acacia-outdoor-reclining-chair": {
-      "lastmod": "2026-12-30T17:34:49Z",
-      "digest": "d0244a6c537fee2b2a3c55d5fa85342fe12f08aa457e39cb79af581258604c9a"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "0c19389b81bf2854ccc252a95e0d2586c3bc4d283f1c61182aaa00e7a2854c87"
     },
     "/products/spool-201-outdoor-lounge-chair": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "18ff4630a6e0e0691f65209ccd68ae4559098adebdcf1826287d80dda2738edc"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "7ad93c630ea6866d77fc5346839b6b555ccd756d7921769af7b61a58fee564d9"
     },
     "/products/antique-bronze-patio-chair": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "09dcc8599bca003fdf3ff5318fda038bb107b46b35158b35c979cde61ebf8f72"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "66cfc48d0f521ccba885d58a8000a1d5d909fa074a87f414125e99235c5180c6"
     },
     "/products/antique-bronze-patio-dining-set": {
-      "lastmod": "2026-12-30T16:52:06Z",
-      "digest": "85c3fdbcb75498790142fa712958a26b50eeba21278842cf0e2d523993e42e17"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "1d9f5483c91807708439f566bce5826ca7a1945e6bb5b6a005bcdbfdb1943bdf"
     },
     "/products/diamond-back-eucalyptus-outdoor-loveseat": {
-      "lastmod": "2026-12-30T17:04:56Z",
-      "digest": "0e6d2a971f3b65729cc608baf1a2c35e6eecba75ec7ccd0256c7fcd90dc62f10"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "fc28b771121ad0b1171da3390620a5a784b4bccd7c0da46e9b9225749ec18a2f"
     },
     "/products/spool-202-outdoor-sofa": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "759d513a46034176ed15614c9619b928703dc5a187436d15884e69b0010ab5f2"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "489ecf1487c7b3a35a0eadf7a57ac8028c50933bb43ba373c8199c5cf2042581"
     },
     "/products/flows-3-seater-outdoor-sofa": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "fdeb2564be11add8eff59901c3dc9150aa46b21d952f3b2f348db380c331ebfb"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "f3199ac614093316a29e7b0a6642ccba41b65c707c150c4a6709bb9d32e0efb9"
     },
     "/products/stone-gray-cloud-sectional-with-ottoman": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "8e26f5c4e80e2cf7f5f02e8d1dc5efe75384fa8e60f612ae08e3514bf8a02777"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "776a8e293f3920a6eb786974e936d77ed21ad083174b012194da2e08109b59f7"
     },
     "/products/cognac-tufted-mid-century-sofa": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "c42520004de1b1287472ff72e708e87ee724fc23610122e79ea845d1ab090af8"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "3aa9182d83a7eab61f4cdabc2ee3b99b77692a7ea3d86bf0c8cb9877fac82d41"
     },
     "/products/cognac-leather-rolled-arm-sofa": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "e465215d812300d0ffd9c8626f3ad88bc498756ce6bef3b84d2b455c9f3112bb"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "64f8a1763d61af0b66461a3211e099b9e006d4c1f1680cdf4edf662a07d145a8"
     },
     "/products/caramel-tufted-mid-century-armchair": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "8608270733faad40a54acd84c6937e3260b3bd606d0a3720fb980b1ed3d1540a"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "3c009535c3ec7224372097113502b359afcf5201249bf643dfff87cd4a3254d5"
     },
     "/products/black-quilted-executive-chair": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "0644382a1cafb05cdf51934ee2c6de5586d4f543e665179e7bb154e64826d957"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "5e3e68b37b906df33bb7e8b4396db38e3704d374a6b63505fc2d9fc9f007eed4"
     },
     "/products/dark-mahogany-bentwood-chair": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "db597c28084063dfa809ec5018f23929193d293a730720876c4268d8983cfc6d"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "77e595b98aa653a67f68b25853f339db569dfc40850d01bb67a7852d6781c029"
     },
     "/products/cognac-leather-rolled-arm-club-chair": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "b7ec75ba6f9bf1c5e18059a1d18ffbce2b5c94f63bc6aa638f05172340574f13"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "befdcf38bbff40742ca61f2aca6d461bf326bc7c07d2040911c3f2be2288f815"
     },
     "/products/victorian-cane-back-armchair": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "2b4f82186ff4408a1481f777e8b11c523c79af73ac632647b0d2e033f0b935b9"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "fa2997438e8ca9d5f5b297319bbbd3f4bfbe9272c2c9e1b81b4ef21520a7e8a5"
     },
     "/products/burgundy-wingback-chair": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "dd76e30cc7535964b4fa118a7fab4dd96b17849cea3722ddcf44df02465d3d30"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "ab60421b58591ab12ae93f4f00f46ff6840bebd2c9bba48057b2ac4c2d79b23e"
     },
     "/products/amish-shaker-chair": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "09bdacbf9d94e68f0c02e05c7d6d3fef35f519f53fd3e7210b9c1aedb2e14d46"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "d4ee0355b43f363f1ee02068aa1357c9ad46ae557b4ac70a73689b477773393c"
     },
     "/products/floral-archive": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "0915898d19ca7bdb4ef4cc866c25a0a7fe488ff4ccfb9cd593abf66884ef13c7"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "5e221d6d19006ed8626f22e5a99d77e138c0dae8e9a24e464fdf3bc4ee26e547"
     },
     "/products/gold": {
-      "lastmod": "2026-12-29T14:26:02Z",
-      "digest": "1e4031d8a630ac9e839feae035b7784ce3aeba2e5c73c60b340edf7436a020b9"
+      "lastmod": "2026-12-30T17:41:08Z",
+      "digest": "edd51452842d6c044dc18a1591cadac106518055d1352ca3dc0fb0df6366e30b"
     }
   },
   "pending": []
