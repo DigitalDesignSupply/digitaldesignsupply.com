@@ -4279,7 +4279,7 @@ for(const suffix of ['','/']){
   const text=await response.text();
   const links=xml?/<loc>([^<]+)<\/loc>/g:/^- \[.*\]\(([^)]+)\)$/gm;
   const urls=[...text.matchAll(links)].map(m=>m[1]);
-  const other=xml?['/','/custom-request',...infoPages.map(g=>g.path)]:['/#shop',changelog.path,comparison.path,comparison.warehouse.path,licence.path];
+  const other=xml?['/','/custom-request',...infoPages.map(g=>g.path)]:['/#shop',changelog.path,comparison.path,comparison.warehouse.path,licence.path,...resources.pages.map(g=>g.path)];
   assert.deepEqual(urls.sort(),[...expected,...other].map(route=>storeDomain+route).sort(),path);
   assert.equal(new Set(urls).size,urls.length,path);
   if(xml){
