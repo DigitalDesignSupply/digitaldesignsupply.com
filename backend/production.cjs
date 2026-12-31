@@ -2901,7 +2901,7 @@ function seoSitemap(){
  });
  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+entries.join('')+'</urlset>';
 }
-function seoRobots(){return 'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /checkout/\nDisallow: /download\nDisallow: /recover\nDisallow: /webhooks/\nSitemap: '+storeDomain+'/sitemap.xml\n'}
+function seoRobots(){return 'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /checkout/\nAllow: /download$\nDisallow: /download\nDisallow: /recover\nDisallow: /webhooks/\nSitemap: '+storeDomain+'/sitemap.xml\n'}
 
 // The public catalogue is fixed for a given build. Revalidate on every request
 // so a newly published URL is available immediately after a deploy.
@@ -3027,6 +3027,7 @@ if(isConfigured())deliveries.current();
 const server=http.createServer(async(req,res)=>{
 res.setHeader('Strict-Transport-Security','max-age=31536000; includeSubDomains');
 let stage='request';try{const u=new URL(req.url,'http://localhost'),browser=cookie(req);
+if(u.pathname==='/download')res.setHeader('X-Robots-Tag','noindex, nofollow');
 const nextStore=storefrontRedirect(req,u);
 const shortLink=(req.method==='GET'||req.method==='HEAD')&&heycatch.redirect(u.pathname);
 if(shortLink){res.writeHead(302,{...headers,Location:shortLink});return res.end()}
@@ -4369,6 +4370,8 @@ for(const suffix of ['','/']){
  assert.equal(head.status,200);
  assert.equal(await head.text(),'');
 }
+assert(seoRobots().includes('Allow: /download$\nDisallow: /download\n'));
+const bareDownload=await fetch(base+'/download');assert.equal(bareDownload.status,403);assert.equal(bareDownload.headers.get('x-robots-tag'),'noindex, nofollow');
 const robotsResponse=await fetch(base+'/robots.txt');assert.equal(robotsResponse.status,200);assert((await robotsResponse.text()).includes('Sitemap: '+storeDomain+'/sitemap.xml'));
 for(const route of ['/products/antinomia-dining-table','/products/corvus-oval-dining-table','/3d-furniture','/set-design-assets','/landscape-design-assets','/cad-drafting-assets','/products/antique-bronze-patio-chair']){
  const r=await fetch(base+route);assert.equal(r.status,200);const html=await r.text();assert(html.includes('href="'+storeDomain+route+'"'));assert(html.includes('<h1>'));assert(html.includes('application/ld+json'));
