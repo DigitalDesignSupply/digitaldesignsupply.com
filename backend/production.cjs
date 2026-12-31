@@ -1027,6 +1027,29 @@ function analyticsBrowser(campaigns,normalize,referrerCategory,products,guidePat
  }
  window.sfAnalytics=send;
  window.ddsAnalyticsAllowed=()=>!testing&&!disabled();
+ // Count each step once. A jump straight past Shop, or scrolling back up
+ // until the heading leaves the bottom of the viewport, isn't a pass.
+ const shopHeading=location.pathname==='/'&&document.querySelector('#shop .shop-heading');
+ if(shopHeading&&!disabled()&&!document.querySelector('meta[name="dds-internal"]')&&'IntersectionObserver' in window){
+  let seen=false;
+  const observer=new IntersectionObserver(entries=>{
+   if(document.hidden)return;
+   for(const entry of entries){
+    if(!seen&&entry.isIntersecting&&entry.intersectionRatio>=0.25){
+     seen=true;
+     emit('shop_header_view');
+    }else if(seen&&!entry.isIntersecting&&entry.boundingClientRect.bottom<=0){
+     observer.disconnect();
+     document.removeEventListener('visibilitychange',observeShop);
+     emit('shop_header_pass');
+     break;
+    }
+   }
+  },{threshold:[0,0.25]});
+  function observeShop(){if(document.hidden)observer.disconnect();else observer.observe(shopHeading)}
+  document.addEventListener('visibilitychange',observeShop);
+  observeShop();
+ }
  // One exposure per page. GA4 can group faq_view and purchase by session.
  const faq=location.pathname==='/'&&document.getElementById('faq');
  if(faq&&!disabled()&&!document.querySelector('meta[name="dds-internal"]')&&'IntersectionObserver' in window){
@@ -2633,6 +2656,38 @@ const seoCollections=collectionSlugs.map(slug=>({
  path:'/'+slug,heading:slug.replaceAll('-', ' ').replace(/\b[a-z]/g,c=>c.toUpperCase()),
  filter:p=>inCollection(p,slug)
 }));
+// Use the same membership as the unfiltered shop, including outdoor sets.
+// Standalone packs are products, and outdoor pieces also belong to their own
+// furniture collections, so don't sum these counts into a store-wide total.
+const homeGroups=groupShopItems(publicListings.filter(p=>p.kind!=='bundle'),publicListings,'').groups;
+function shopCounts(groups){
+ const covers={
+  chairs:[CHESTNUT_ARMCHAIR, CHESTNUT_ARMCHAIR.image, [45,375,1160,850]],
+  sofas:[ROUND_ARM_SOFA, '/preview/sofa-collection/'+ROUND_ARM_SOFA.id+'.svg?v=1'],
+  tables:[DOCKSTA, '/preview/table-collection/'+DOCKSTA.id+'.svg?v=2'],
+  bookcases:[CHERRY_SLAT, '/preview/bookcase-collection/'+CHERRY_SLAT.id+'.svg?v=1'],
+  'light-fixtures':[LAUTERS, lightFixtureCovers[LAUTERS.id]],
+  'decorative-details':[ACANTHUS_CORBEL, ACANTHUS_CORBEL.image, [50,290,705,930]],
+  'outdoor-furniture':[BONDHOLMEN_ARMCHAIR, outdoorCovers[BONDHOLMEN_ARMCHAIR.id]]
+ };
+ const links=groups.map(({id,items})=>{
+  const [sample,src,crop]=covers[id]||[];
+  const showSample=src&&items.some(p=>p.id===sample.id);
+  // For full reference sheets, frame the three-quarter view from the same
+  // URL the grid loads. Retiring a sample falls back to another active tile.
+  let thumbnail;
+  if(showSample&&crop){
+   const [x,y,width,height]=crop;
+   thumbnail=`<svg aria-hidden="true" viewBox="0 0 ${width} ${height}"><svg width="${width}" height="${height}" overflow="hidden"><image x="-${x}" y="-${y}" width="1800" height="1500" href="${esc(src)}"/></svg></svg>`;
+  }else{
+   thumbnail=`<img alt="" width="76" height="54" loading="lazy" decoding="async" src="${esc(showSample?src:seoImage(items[0]))}">`;
+  }
+  const noun=id==='outdoor-furniture'?'outdoor designs':id.replaceAll('-',' ');
+  const label=items.length===1?noun.slice(0,-1):noun;
+  return `<a href="/${esc(id)}">${thumbnail}<span><strong>${items.length}</strong> ${esc(label)}</span></a>`;
+ });
+ return `<div id="shop-counts"><nav aria-label="Browse collections by item count">${links.join('')}</nav><!--delivery-total--></div>`;
+}
 const storefrontPaths=new Set(['/',...seoCollections.flatMap(g=>[g.path,g.path+'/'])]);
 // Keep navigation in the first HTML response, independent of the product grid and its filters.
 const categoryIcons={
@@ -2957,7 +3012,7 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
  .replace('function initFilters(){',()=>[createProductSearch,isChair,isSofa,decorativeDetailType,shopCollection,productRoom,inCollection,outdoorType,groupShopItems,previewAlt,collectionCards,outdoorCollectionCard,chairCollectionCard,sofaCollectionCard,tableCollectionCard,bookcaseCollectionCard,lightFixturesCollectionCard,decorativeDetailsCollectionCard].map(f=>f.toString()).join('\n')+'\nconst lightFixtureCovers='+JSON.stringify(lightFixtureCovers)+';\nconst outdoorCovers='+JSON.stringify(outdoorCovers)+';\nconst bookcaseCropIds='+JSON.stringify(Object.keys(BOOKCASE_COLLECTION_CROPS))+';\nconst tableCropIds='+JSON.stringify(Object.keys(TABLE_COLLECTION_CROPS))+';\nconst collectionSlugs='+JSON.stringify(collectionSlugs)+';\nconst collectionPage='+JSON.stringify(collection)+';\nconst searchProducts=createProductSearch();\nfunction initFilters(){')
  .replaceAll("catalog.filter(p=>p.active&&p.kind!=='bundle'", "catalog.filter(p=>p.active&&(collectionPage?inCollection(p,collectionPage):p.kind!=='bundle')")
  .replace("&&(!q||[p.name,p.era,p.category,p.material,p.desc].join(' ').toLowerCase().includes(q)));$('count').textContent=list.length+' '+(list.length===1?'collection':'collections');",
-  " );const filtered=!!(era||mat||cat!=='All');const grouped=searchProducts(list,q,filtered);list=grouped.products;const displayCount=grouped.groups.length||grouped.count;const noun=q||filtered||collectionPage==='outdoor-furniture'?'products':collectionPage.replaceAll('-', ' ')||'collections';$('count').textContent=displayCount+' '+(displayCount===1?noun.slice(0,-1):noun);")
+  " );const filtered=!!(era||mat||cat!=='All');const grouped=searchProducts(list,q,filtered);list=grouped.products;const displayCount=grouped.groups.length||grouped.count;const noun=q||filtered||collectionPage==='outdoor-furniture'?'products':collectionPage.replaceAll('-', ' ')||'collections';$('count').textContent=displayCount+' '+(displayCount===1?noun.slice(0,-1):noun);if(!collectionPage)$('shop-counts').hidden=!grouped.groups.length;")
  .replace("$('products').innerHTML=list.length?list.map(p=>","$('products').innerHTML=displayCount?collectionCards(grouped.groups)+list.map(p=>")
  .replace('No collections match these filters.','No items match these filters.').replace('function detail(id){',()=>productSpecs.toString()+'\nfunction detail(id){').replace('<p>${esc(p.desc)}</p>${members.length?',()=>'${productSpecs(p)}${members.length?').replace('const image=p=>',"const image=p=>"+storefrontCatalog.filter(p=>p.active&&(p.id===ASH_TABLE.id||p.id===DOCKSTA.id||p.category==='Lighting'||p.id===ROUND_ARM_SOFA.id||p.id===BONDHOLMEN_LOVESEAT.id||p.id===BONDHOLMEN_ARMCHAIR.id||p.id===EUCALYPTUS_SET.id||p.id===RECTANGULAR_EUCALYPTUS.id||p.id===EUCALYPTUS_TABLE.id||p.id===ACACIA_RECLINER.id||p.id===LOW_ARM_SECTIONAL.id||p.id===BLUE_CHAISE.id||p.room==='Millwork'||p.id.startsWith('chestnut-chesterfield-'))&&Object.hasOwn(SOFA_ART,p.image)).map(p=>"p?.id==="+JSON.stringify(p.id)+"?"+JSON.stringify(previewUrl(p.id,p.image))+":").join('')+"p?.id==='lyncohome-walnut-lift-top-coffee-table'?'/preview/lyncohome-walnut-lift-top-coffee-table-reference.jpg':p?.id==='cherry-slat-bookcase'?'/preview/cherry-slat-bookcase-reference.jpg':p?.id==='staggered-grid-bookcase'?'/preview/staggered-grid-bookcase-reference.jpg':p?.id==='eight-bay-walnut-bookcase'?'/preview/eight-bay-walnut-bookcase-reference.jpg':p?.id==='geometric-half-moon-bookcase-set'?'/preview/geometric-half-moon-bookcase-set-reference.jpg':p?.id==='sunmory-tree-bookcase'?"+JSON.stringify(SUNMORY.image)+":p?.id==='spool-201-202-outdoor-set'?'/preview/spool-201-202-outdoor-set.jpg':p?.id==='spool-202-outdoor-sofa'?'/preview/spool-202-outdoor-sofa-reference.jpg':p?.id==='"+FLOWS.id+"'?"+JSON.stringify(FLOWS.image)+":p?.id==='carver-round-nero-dining-table'?'/preview/carver-round-nero-dining-table-reference.jpg':p?.id==='carver-round-teak-dining-table'?'/preview/carver-round-teak-dining-table-reference.jpg':p?.id==='"+ANTINOMIA.id+"'?"+JSON.stringify(ANTINOMIA.image)+":p?.id==='"+CORVUS.id+"'?"+JSON.stringify(CORVUS.image)+":p?.id==='"+PATIO_TABLE.id+"'?"+JSON.stringify(PATIO_TABLE.image)+":p?.id==='"+SPOOL201.id+"'?"+JSON.stringify(SPOOL201.image)+":p?.id==='"+PATIO_CHAIR.id+"'?"+JSON.stringify(PATIO_CHAIR.image)+":p?.id==='"+PATIO_LISTING.id+"'?"+JSON.stringify(PATIO_LISTING.image)+":p?.id==='"+CARAMEL_LISTING.id+"'?"+JSON.stringify(CARAMEL_LISTING.image)+":p?.id==='"+EXECUTIVE_LISTING.id+"'?"+JSON.stringify(EXECUTIVE_LISTING.image)+":p?.id==='"+SECTIONAL_LISTING.id+"'?"+JSON.stringify(SECTIONAL_LISTING.image)+":p?.id==='"+TUFTED_LISTING.id+"'?"+JSON.stringify(TUFTED_LISTING.image)+":p?.id==='"+SOFA_LISTING.id+"'?"+JSON.stringify(SOFA_LISTING.image)+":"+JSON.stringify(Object.keys(BRANDED_PREVIEW))+".includes(p?.id)?'/preview/branded/'+p.id+'.svg?v=dds1':['gold','marble'].includes(p?.id)?'/preview/catalog/'+p.id+'.webp':").replace("${live?'Continue to checkout':'Checkout coming soon'} ↗",'Checkout').replace("${live?'Taxes may apply at checkout.':'Preview only. No payments or downloads are available yet.'}",'USD · digital downloads after verified checkout.');
  if(useTiles){
@@ -2979,8 +3034,8 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
  }
  if(!collection){
   raw=raw.replace('<h1>Build worlds. <em>Down to the detail.</em></h1>','<h1>From first concept <em>to final drawing.</em></h1>')
-   .replace('<div class="section-head"><h2>Shop collections</h2>',
-    '<div class="section-head shop-heading"><h2>Shop collections</h2><p><strong>'+importPromise+'</strong> '+licenceLink+'</p>')
+   .replace('<div class="section-head"><h2>Shop collections</h2><span id="count" aria-live="polite"></span></div>',
+    ()=>'<div class="section-head shop-heading"><h2>Shop collections</h2><p><strong>'+importPromise+'</strong> '+licenceLink+'</p><span id="count" aria-live="polite">'+homeGroups.length+' '+(homeGroups.length===1?'collection':'collections')+'</span></div>'+shopCounts(homeGroups))
    .replace('<p class="tagline">Digital design assets created by designers, for designers.</p>','<p class="tagline">Digital Design Supply is a library of 3D models, transparent images and CAD drawings created by designers, for designers.</p>')
    .replace('Patterns, textures, ornament and architecture for scenic, production and visual design.','Our coordinated digital assets support the entire design process, from the first idea to the final documentation.')
    .replace('</div></div></div></section>\n<section class="section" id="shop">','</div></div><!--home-promo--><p class="workflow-note"><span class="workflow-desktop">Our multi-format furniture packs bring these stages together. Included formats vary by product.</span><span class="workflow-mobile">Coordinated furniture packs. Formats vary by product.</span><a href="'+comparison.path+'">Compare DDS with 3dsky and TurboSquid <span aria-hidden="true">→</span></a></p></div></section>\n<section class="section" id="shop">')
@@ -3132,7 +3187,7 @@ if(req.method==='GET'&&u.pathname==='/dds-measure'){
  if(e.source!==parent||e.origin!==location.origin||(!diagnostic&&localStorage.getItem('sf-analytics-off')==='1'))return;
  const {name,data}=e.data||{};
  if(diagnostic&&(!data?.debug_mode||name==='purchase'))return;
- if(['dds_tag_test','page_view','faq_view','view_item','add_to_cart','begin_checkout','purchase','file_download'].includes(name))tag('event',name,data);
+ if(['dds_tag_test','page_view','faq_view','shop_header_view','shop_header_pass','view_item','add_to_cart','begin_checkout','purchase','file_download'].includes(name))tag('event',name,data);
  });
  const script=document.createElement('script');script.src='https://www.googletagmanager.com/gtag/js?id='+id;if(diagnostic)script.onload=()=>parent.postMessage('dds-loaded',location.origin);document.head.append(script);
  parent.postMessage('dds-ready',location.origin);
@@ -3350,7 +3405,16 @@ assert(seoSitemap().includes(storeDomain+'/custom-request</loc>'));
 assert(seoSitemap().includes(storeDomain+licence.path+'</loc>'));
 assert(seoSitemap().includes(storeDomain+changelog.path+'</loc>'));
 assert(analyticsScript().includes(JSON.stringify(changelog.path)));
-assert(testHomeHtml.includes('<h2>Shop collections</h2><p><strong>'+importPromise+'</strong> '+licenceLink+'</p><span id="count" aria-live="polite"></span>'));
+assert(testHomeHtml.includes('<h2>Shop collections</h2><p><strong>'+importPromise+'</strong> '+licenceLink+'</p><span id="count" aria-live="polite">'+homeGroups.length+' collections</span></div><div id="shop-counts">'));
+const counts=testHomeHtml.split('id="shop-counts">')[1].split('<div class="filters"')[0];
+assert(counts.includes('<!--delivery-total-->'));
+assert(!testChairsHtml.includes('id="shop-counts"'));
+assert.equal((counts.match(/<a href=/g)||[]).length,homeGroups.length);
+for(const {id,items} of homeGroups){
+ const link=counts.split('<a href="/'+id+'">')[1].split('</a>')[0];
+ assert(link.includes('<strong>'+items.length+'</strong>')&&/<img |<image /.test(link));
+ assert.equal(items.length,publicListings.filter(p=>inCollection(p,id)).length);
+}
 const hasShopFooter=html=>html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0].includes(footerLinks);
 for(const html of [licencePage(),seoComparisonPage(),...seoGroups.map(seoCategoryPage)])assert(hasShopFooter(html));
 for(const group of seoCollections)assert(seoDirectory('').includes('href="'+group.path+'"'));
@@ -3505,8 +3569,10 @@ assert.deepEqual([...studioNote.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)
  ['Instagram','Pinterest','X'].map((label,i)=>[label,org.sameAs[i]]));
 assert(!testChairsHtml.includes('class="studio-note"'));
 assert(footerLinks.includes('Designed and maintained by the Digital Design Supply studio'));
-assert(!promo.withDeliveries(testHomeHtml,0).includes('class="study-count"'));
-assert(promo.withDeliveries(testHomeHtml,2435).includes('2,435 assets delivered</strong>'));
+for(const invalid of [0,-1,NaN,1.5,'5',null])assert(!promo.withDeliveries(testHomeHtml,invalid).includes('class="shop-deliveries"'));
+assert(promo.withDeliveries(counts,2435).includes('2,435 downloads delivered</strong>'));
+assert(promo.withDeliveries(counts,1).includes('1 download delivered</strong>'));
+assert(!about.includes('<!--delivery-total-->'));
 assert(!testHomeHtml.includes('id="period-note"'));
 const homeCards=JSON.parse(testHomeHtml.match(/const fileCards=(.*);/)[1]);
 assert(homeCards[CERAMIC_PENDANT.id].includes('1,600 mm drop') && homeCards[CERAMIC_PENDANT.id].includes('90596784'));
@@ -4534,8 +4600,9 @@ const wbCall=async(m,p,form)=>{
  if(p.includes('/line_items'))return wbLines;
  if(m==='POST'){
   assert.equal(p,'checkout/sessions/'+id);
-  assert.deepEqual([...form],[['metadata[dds_delivered_0]','yes']]);
-  wbSession.metadata.dds_delivered_0='yes';
+  const day=form.get('metadata[dds_delivered_0]');
+  assert.match(day,/^\d{4}-\d{2}-\d{2}$/);
+  wbSession.metadata.dds_delivered_0=day;
   deliveryWrites++;
  }
  return wbSession;
@@ -4545,7 +4612,7 @@ const again=await fetch(url,{headers:{cookie:'sf_prod='+browser}});
 await again.arrayBuffer();
 assert.equal(deliveryWrites,1);
 const home=await (await fetch(new URL('/',url))).text();
-assert(home.includes('1 asset delivered</strong>'));
+assert(!home.includes('class="shop-deliveries"')); // published only after the week closes
 assert(!home.includes('buyer@example.test')&&!home.includes('dds_delivered_0'));
 }finally{await new Promise(r=>wbServer.close(r))}console.log('Wingback mocked paid download and anonymous denial verified');const originalFetch=globalThis.fetch;try{let attempts=0;globalThis.fetch=async()=>{attempts++;return new Response('',{status:attempts===1?503:200})};assert.equal((await upstream('test','https://example.invalid',{})).status,200);assert.equal(attempts,2);attempts=0;globalThis.fetch=async()=>{attempts++;return new Response('',{status:403})};assert.equal((await upstream('test','https://example.invalid',{})).status,403);assert.equal(attempts,1)}finally{globalThis.fetch=originalFetch}console.log('Transient upstream retry and authorization denial tests passed');console.log('Mock authorized download byte-for-byte verified; unauthorized request denied before storage access');console.log('Production checkout mocked security tests passed: '+Object.keys(PRODUCTS).length+' prices, '+uniqueFiles(Object.values(PRODUCTS)).length+' files, bundles, free order, paid/unpaid, wrong browser, expired order and invalid file index (no real payments or downloads).')}
 // Verify the published formats against the ZIP directory without extracting customer files.

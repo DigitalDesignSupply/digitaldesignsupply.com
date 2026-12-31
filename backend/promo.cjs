@@ -89,7 +89,6 @@ const study = `
       <h2 id="study-title">The reading room</h2>
       <p>We designed this corner around the Chestnut Chesterfield Armchair. The PNG, Blender model and CAD drawing all come from the same pack.</p>
     </div>
-    <!--delivery-total-->
   </div>
   <div class="study-grid">
     ${stages.map(({id,title,alt,caption},i) => `<figure>
@@ -108,10 +107,10 @@ const study = `
 
 function withDeliveries(html, count) {
   if (!Number.isSafeInteger(count) || count < 1) return html;
-  return html.replace('<!--delivery-total-->', `<aside class="study-count">
-    <strong>${count.toLocaleString('en-US')} asset${count === 1 ? '' : 's'} delivered</strong>
-    Across the store, each downloaded file counts once per paid order.
-  </aside>`);
+  return html.replace('<!--delivery-total-->', `<p class="shop-deliveries">
+    <strong>${count.toLocaleString('en-US')} download${count === 1 ? '' : 's'} delivered</strong>
+    <span>Each file counts once per paid order. Updated weekly.</span>
+  </p>`);
 }
 
 function decorate(html) {

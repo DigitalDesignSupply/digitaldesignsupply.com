@@ -123,8 +123,36 @@
 .study-credit {color:var(--teal);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .study h2 {margin:6px 0 10px}
 .study p {margin:0;max-width:71ch;color:#425149;font-size:16px;text-wrap:pretty}
-.study-count {font-size:13px;color:#425149;max-width:34ch;border-left:3px solid #789332;padding-left:14px}
-.study-count strong {display:block;color:var(--teal);font-size:19px;letter-spacing:-.02em}
+.shop-heading #count {background:var(--surface);color:var(--teal);border-radius:7px;padding:5px 10px}
+#shop-counts {margin-bottom:16px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius)}
+#shop-counts nav {display:flex;flex-wrap:wrap;padding:6px}
+#shop-counts a {
+  display:flex;align-items:center;justify-content:flex-start;flex-direction:column;
+  flex:1 1 12%;min-width:0;padding:10px 4px;border-radius:7px;text-align:center;
+  color:var(--teal);font-size:14px;font-weight:600;line-height:1.25;text-wrap:balance
+}
+#shop-counts a:is(:hover,:focus-visible) {background:var(--surface)}
+#shop-counts a:is(:hover,:focus-visible) span {text-decoration:underline;text-underline-offset:3px}
+#shop-counts img,#shop-counts a>svg {width:100%;height:54px;object-fit:contain;mix-blend-mode:multiply}
+#shop-counts a span {margin-top:8px}
+#shop-counts strong {font-size:18px;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.shop-deliveries {
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  margin:0;padding:10px 14px;background:var(--teal);color:var(--paper);
+  border-radius:0 0 var(--radius) var(--radius);font-size:13px;text-align:center
+}
+.shop-deliveries strong {color:var(--gold);margin:0 7px}
+.shop-deliveries span {margin:0 7px}
+@media(max-width:960px) {
+  #shop-counts a {flex-basis:25%;flex-direction:row;justify-content:center;text-align:left}
+  #shop-counts a span {margin:0 0 0 8px}
+  #shop-counts img,#shop-counts a>svg {width:46px;height:42px;flex:none}
+}
+@media(max-width:740px) {
+  #shop-counts a {flex-basis:50%;justify-content:flex-start;padding:6px 8px;font-size:13px}
+  #shop-counts a:last-child:nth-child(odd) {justify-content:center}
+  #shop-counts img,#shop-counts a>svg {width:12vw;max-width:52px;height:38px}
+}
 .study-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.6vw,24px);margin:24px 0}
 .study figure {margin:0}
 .study-image {display:block;position:relative;cursor:zoom-in;border-radius:var(--radius);background:var(--surface)}
