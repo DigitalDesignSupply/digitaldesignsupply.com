@@ -1,8 +1,8 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2026-12-30T19:08:24Z",
-      "digest": "ad84a62a8a66f4fb0af67e8a82b07ff57a778d6f79d2a8f5edf17aef3fc0b0ae"
+      "lastmod": "2026-12-31T03:35:26Z",
+      "digest": "b284a44a17d3628e282da810e6c3dd2c92c2fc3abaee958b0bf5848a5734aa6d"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
@@ -59,6 +59,18 @@
     "/3d-warehouse-vs-coordinated-furniture-packs": {
       "lastmod": "2026-12-29T14:26:02Z",
       "digest": "a787c92e362c1b36d600cdd1e76d894d2aeade9b0540a556a2069254665eea78"
+    },
+    "/resources": {
+      "lastmod": "2026-12-31T03:35:26Z",
+      "digest": "9df8d8c72cc0f76e3b0dfc7826d3822dc88d0b8909295e0224117e5a95db86b7"
+    },
+    "/resources/sketchup-furniture-for-scenic-design": {
+      "lastmod": "2026-12-31T03:35:26Z",
+      "digest": "aef638c154ee080728b10a571496f2717e1979c2eddbfbeb2daca0509e3e47e9"
+    },
+    "/resources/how-to-draw-a-scenic-design-ground-plan": {
+      "lastmod": "2026-12-31T03:35:26Z",
+      "digest": "c660eff63a22869fbc7034636cded31565383661cdc3c68287c3af171bf887b6"
     },
     "/licence-and-refunds": {
       "lastmod": "2026-12-29T14:08:28Z",
