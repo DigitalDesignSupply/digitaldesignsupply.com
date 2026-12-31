@@ -1,16 +1,16 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2026-12-31T23:30:33Z",
-      "digest": "6f6af42ad68180dff77e855638f874c3877fdc58d477901a1a33038c758061d8"
+      "lastmod": "2026-12-31T23:31:30Z",
+      "digest": "4c2ac7a43a7a979bcfc5cf8bb936fb201c377255c9332ae147a7a77bd5abdaa2"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
       "digest": "76506ed5c60f9126dee4dd98e5b188565763a3bfba15d41551ea33449cae9fdd"
     },
     "/chairs": {
-      "lastmod": "2026-12-31T23:30:33Z",
-      "digest": "5f7522807933718a9f3c54b636fab84354d7dfc8686f9d61d4738983bb60c3fc"
+      "lastmod": "2026-12-31T23:31:30Z",
+      "digest": "48d394e6f919156ef9b094bf910c6f55704a70c86ec121bf66a6c0ab74879b29"
     },
     "/sofas": {
       "lastmod": "2026-12-30T17:04:56Z",
@@ -37,20 +37,20 @@
       "digest": "479443b87f42c586d163bf35d7adf314f7e2311de60014771a7c89aef90a026e"
     },
     "/3d-furniture": {
-      "lastmod": "2026-12-31T23:30:33Z",
-      "digest": "6fec031a44e716f4aa0d3c206592d45213198d2b224ce3bc65353400f2a0709e"
+      "lastmod": "2026-12-31T23:31:30Z",
+      "digest": "edd07ef59eaaf8167e8b0b805f94a5d1dc474fd3b140283601f6da7f6924471e"
     },
     "/set-design-assets": {
-      "lastmod": "2026-12-31T23:30:33Z",
-      "digest": "b54758049551df2524089c30185261505556d6a4c6f6da1c4a3fb6aacc91640a"
+      "lastmod": "2026-12-31T23:31:30Z",
+      "digest": "f1d3e3395843d60987da249996dbd7ca1f45b3561be0012c8f6070c09e2cd81f"
     },
     "/landscape-design-assets": {
       "lastmod": "2026-12-30T17:41:08Z",
       "digest": "6fbffd516f4365cada4ce50c8cb07fbaa194aeb54b0c10ff2af9dd2e6798cb8d"
     },
     "/cad-drafting-assets": {
-      "lastmod": "2026-12-31T23:30:33Z",
-      "digest": "d2855d40407843ea352fbe0e09ab8f71b6c8240da4103b186ab1252e9babc3cd"
+      "lastmod": "2026-12-31T23:31:30Z",
+      "digest": "5a1da301124050c64c2d217cdc0d359c74c3d9fac78c2ec14548b70f2865ba48"
     },
     "/compare-3d-furniture": {
       "lastmod": "2026-12-29T14:26:02Z",
@@ -77,8 +77,8 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2026-12-31T23:30:33Z",
-      "digest": "3499d0c7b35e0f53cc58ec85d5691da2cb2cf9721e1a515af16872b75753b9c9"
+      "lastmod": "2026-12-31T23:31:30Z",
+      "digest": "8786837382ccc3e35bb0590875c34ebf2c20877bf9fac79d2ad3bf46aadb9709"
     },
     "/products/fluted-off-white-ceramic-pendant-lamp": {
       "lastmod": "2026-12-30T19:08:24Z",
@@ -247,6 +247,10 @@
     "/products/upholstered-ash-dining-chair": {
       "lastmod": "2026-12-31T23:30:33Z",
       "digest": "e32ce88a38171b6462745868271b0f209d82dae293d9b9aef80012e1b9322596"
+    },
+    "/products/curved-back-ash-dining-chair": {
+      "lastmod": "2026-12-31T23:31:30Z",
+      "digest": "44aac6726168ebbbe59e1e1e8f12bd1aef885d3bcf5e10580c42936514020543"
     },
     "/products/slatted-acacia-outdoor-reclining-chair": {
       "lastmod": "2026-12-30T17:41:08Z",
