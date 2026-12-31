@@ -1,8 +1,8 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2026-12-31T03:35:26Z",
-      "digest": "b284a44a17d3628e282da810e6c3dd2c92c2fc3abaee958b0bf5848a5734aa6d"
+      "lastmod": "2026-12-31T06:15:59Z",
+      "digest": "3b636ac00a11fa18a1d9215be0c0cb98b8b1a7163acc00581ff1d46d7867c357"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
@@ -29,8 +29,8 @@
       "digest": "cdda53dcb037732a0691d4d5fc15438db640e70932edcb422dfdb99ba2f9aa7c"
     },
     "/decorative-details": {
-      "lastmod": "2026-12-30T01:07:32Z",
-      "digest": "e2d0dbcfbbc04162e7b33534e4e0fa7562753a59eae314e55388525c735aa59b"
+      "lastmod": "2026-12-31T06:15:59Z",
+      "digest": "7729cef724d88802f65f96983364871317361b0a0f371a3ecedb203d742859e9"
     },
     "/outdoor-furniture": {
       "lastmod": "2026-12-30T17:34:49Z",
@@ -41,8 +41,8 @@
       "digest": "42b08778952dcd89d68b7800049fab7be75e314f56c44e30c8932f00d4d0e71c"
     },
     "/set-design-assets": {
-      "lastmod": "2026-12-30T19:08:24Z",
-      "digest": "97f74a2584ce02102ebab9ed080898e0be7c18e5da9dd35f10c75eae938979f8"
+      "lastmod": "2026-12-31T06:15:59Z",
+      "digest": "3621ea750f29ea31c8417ccc46f5e60119701a19a023b37da49214cf2372eeb1"
     },
     "/landscape-design-assets": {
       "lastmod": "2026-12-30T17:41:08Z",
@@ -77,8 +77,8 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2026-12-30T19:08:24Z",
-      "digest": "5ad72b67d65831a5eeee57fc41c6feb263aa4e574a7f1ef0ba23c0ce72a52c4b"
+      "lastmod": "2026-12-31T06:15:59Z",
+      "digest": "2196cda0fa76566c021f037b34dd165c6f3a3b0363d6510fcf1dd4fecbca8f37"
     },
     "/products/fluted-off-white-ceramic-pendant-lamp": {
       "lastmod": "2026-12-30T19:08:24Z",
@@ -139,6 +139,10 @@
     "/products/spool-201-202-outdoor-set": {
       "lastmod": "2026-12-30T17:41:08Z",
       "digest": "90104c97a2a019051bd7b75fe12b05d9a327f2ac4bfe6b67cab279b9e404af51"
+    },
+    "/products/acanthus-leaf-corbel": {
+      "lastmod": "2026-12-31T06:15:59Z",
+      "digest": "b1eb288b00f244508df15d2f58ba2a98c1fda7243a11eaab65607ba063482c57"
     },
     "/products/double-scroll-corbel": {
       "lastmod": "2026-12-30T17:41:08Z",
