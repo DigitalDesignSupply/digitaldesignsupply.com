@@ -2231,8 +2231,10 @@ const seoGroups=[
  {path:'/cad-drafting-assets',title:'Furniture CAD Drawings in DXF',socialTitle:'CAD Furniture Drawings & 2D Design Assets',heading:'CAD and drafting assets',description:'Explore furniture packs with DXF CAD views and transparent PNGs for technical drafting, presentation and visualization.',intro:'A CAD drafting asset is a digital drawing you can place in a plan or elevation. These furniture packs include DXF drawings and matching images for presentations. Check the exact views, dimensions and scale on each product page.',filter:p=>p.category==='Furniture'&&includedFormats(productSpecs(p,'data').groups).includes('DXF')}
 ];
 const comparison=require('./furniture-comparison.cjs');
+const resources=require('./design-resources.cjs');
+const resourceLink='<a class="nav dr-link" href="/resources">Design Resources</a>';
 const seoGuides=[...seoGroups,comparison,comparison.warehouse,licence];
-const infoPages=[...seoGuides,changelog];
+const infoPages=[...seoGuides,changelog,...resources.pages];
 const compareLink=`<a class="compare-link" href="${comparison.path}" aria-label="${seoEscape(comparison.heading)}">
  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12l-3-3m3 9H2l3 3"/></svg>Compare</a>`;
 const homeLink=`<a class="home-link" href="/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 2l9 8v11h-6v-7H9v7H3Z"/></svg>Home</a>`;
@@ -2241,6 +2243,7 @@ header a.home-link[href],.modal>a.home-link{display:inline-flex;align-items:cent
 header a.home-link[href]:is(:hover,:focus-visible),.modal>a.home-link:is(:hover,:focus-visible){background:var(--ink)}
 .modal>a.home-link{position:absolute;top:4px;left:12px;z-index:2}
 header .links{flex-wrap:wrap}
+@media(max-width:760px){body:not(.seo-page) .nav .links{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center}}
 @media(min-width:761px) and (max-width:1020px){
  header .shell.nav{grid-template-columns:minmax(0,1fr) auto auto}
 }
@@ -2282,7 +2285,7 @@ header a.compare-link:hover,header a.compare-link:focus-visible{background:#c5e2
 </style>`;
 function shopNavigation(link,showCompare){
  if(!link&&!showCompare)return homeLink;
- return '<nav class="shop-links" aria-label="Shop">'+homeLink+link+(showCompare?compareLink:'')+'</nav>';
+ return '<nav class="shop-links" aria-label="Shop">'+homeLink+link+resourceLink+(showCompare?compareLink:'')+'</nav>';
 }
 const seoJson=value=>'<script type="application/ld+json">'+JSON.stringify(value).replace(/</g,'\\u003c')+'</script>';
 const studioProfiles={
@@ -2837,6 +2840,7 @@ function llmsText(){
  const link=page=>`- [${label(page.heading)}](${storeDomain}${page.path})`;
  const sections=[
   ['Catalogue',[{heading:'Shop all collections',path:'/#shop'},changelog,...seoCollections]],
+  ['Design Resources',resources.pages],
   ['Comparisons and licence',[comparison,comparison.warehouse,licence]],
   ['Bundles',listingPages.filter(p=>p.kind==='bundle')],
   ['Packs',listingPages.filter(p=>p.kind!=='bundle')]
@@ -2882,6 +2886,7 @@ function sitemapVersions(){
  for(const g of seoCollections)add(g.path,storefront(g.path.slice(1),null,true),shopCards(g),definitions.collectionSubject(g.heading));
  for(const g of seoGroups)add(g.path,seoCategoryPage(g));
  for(const g of [comparison,comparison.warehouse])add(g.path,seoComparisonPage(g));
+ for(const g of resources.pages)add(g.path,resources.render(g,storeDomain,seoPage));
  add(licence.path,licencePage());
  add(changelog.path,changelogPage());
  for(const p of publicListings)add(productPath(p),seoProductPage(p,true),null,definitions.productSubject(p));
@@ -2924,7 +2929,7 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
  const title=seoCollections.find(g=>g.path==='/'+collection)?.heading||'';
  const singular=collection==='outdoor-furniture'?'outdoor furniture':title.toLowerCase().slice(0,-1);
  raw=(useTiles?furnitureTemplate:publicTemplate)
- .replace('<nav class="links" aria-label="Primary">',nav=>nav+homeLink)
+ .replace('<nav class="links" aria-label="Primary">',nav=>nav+homeLink+resourceLink.replace('nav dr-link','dr-link'))
  .replace('<div id="modalContent">',content=>homeLink+content)
  .replace('<a href="#about">About</a>',about=>about+compareLink)
  .replace('<div class="card-actions">',actions=>'${fileCards[p.id]||""}'+actions)
@@ -2979,7 +2984,7 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
  }
  const script='<script>catalog=SEED;bag=bag.filter(id=>catalog.some(p=>p.id===id&&p.active));save("sf-bag",bag);const originalCart=cart;cart=function(){originalCart();const b=$("checkout");if(b){b.textContent="Checkout";const p=b.parentElement.querySelector("p.muted");if(p)p.textContent="USD · digital downloads after verified checkout."}};$("cartBtn").onclick=cart;checkout=async function(){const msg=$("checkoutMessage"),b=$("checkout");b.disabled=true;try{window.ddsCheckout(bag)}catch{}try{const requestId=crypto.randomUUID();const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ids:bag,requestId,metrics:window.ddsAnalyticsAllowed?.()===true})});const d=await r.json();if(!r.ok)throw Error(d.error);location.assign(d.url)}catch(e){msg.textContent=e.message;b.disabled=false}};const owner=$("adminBtn");if(owner)owner.style.display="none";initFilters();render();</script>';
  raw=raw.replace(/<footer\b/i,()=>feedbackInvite+'<footer').replace(/function track\(type,id=''\)\{[^\n]+\}/,()=> 'function track(type,id=\'\'){if(window.sfAnalytics)window.sfAnalytics(type,id);else (window.sfPendingAnalytics=window.sfPendingAnalytics||[]).push([type,id])}').replace('</body>',script+'<script>('+productImageViewer.toString()+')();</script>'+analyticsNotice+'<script>'+analyticsScript()+'for(const a of (window.sfPendingAnalytics||[]))window.sfAnalytics(...a);delete window.sfPendingAnalytics;</script><script>('+installWebsiteShare.toString()+')();</script></body>');
- raw=raw.replace('</head>',()=>seoStyles+(collection?'':'<meta name="google-site-verification" content="gWCZIO1Kxx2k1DbDAsIvuOODFqIVJ4X3ebeufmwTCG0">')+'</head>').replace('<section class="section bundle-section" id="bundles">',()=>seoDirectory(collection)+'<section class="section bundle-section" id="bundles">');
+ raw=raw.replace('</head>',()=>seoStyles+(collection?'':'<style>'+resources.css+'</style>')+(collection?'':'<meta name="google-site-verification" content="gWCZIO1Kxx2k1DbDAsIvuOODFqIVJ4X3ebeufmwTCG0">')+'</head>').replace('<section class="section bundle-section" id="bundles">',()=>(collection?'':resources.home())+seoDirectory(collection)+'<section class="section bundle-section" id="bundles">');
  raw=raw.replace('</head>',`<style>
 .search-wrap{position:relative;min-width:130px;grid-column:1/-1;grid-row:1}
 .collection-page .search-wrap{flex:1;max-width:540px}
@@ -3065,6 +3070,7 @@ if(['GET','HEAD'].includes(req.method)){
   res.writeHead(200,h);
   if(req.method==='HEAD')return res.end();
   const html=group===changelog?changelogPage():
+    resources.pages.includes(group)?resources.render(group,storeDomain,seoPage):
     group===licence?licencePage():
     (group===comparison||group===comparison.warehouse)?seoComparisonPage(group):
     group?seoCategoryPage(group):seoProductPage(product,isEnabled());
@@ -3316,6 +3322,13 @@ function checkTitle(html,route){
 checkTitle(testHomeHtml,'/');
 for(const group of seoCollections)checkTitle(storefront(group.path.slice(1)),group.path);
 for(const group of seoGroups)checkTitle(seoCategoryPage(group),group.path);
+for(const g of resources.pages){
+ const html=resources.render(g,storeDomain,seoPage);
+ checkTitle(html,g.path);
+ assert(testHomeHtml.includes('href="'+g.path+'"'));
+ assert(seoSitemap().includes(storeDomain+g.path+'</loc>'));
+ assertOpeningDefinition(g.path,html);
+}
 for(const guide of [comparison,comparison.warehouse])checkTitle(seoComparisonPage(guide),guide.path);
 checkTitle(licencePage(),licence.path);
 checkTitle(changelogPage(),changelog.path);
