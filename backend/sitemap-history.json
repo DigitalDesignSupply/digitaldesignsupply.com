@@ -1,8 +1,8 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2026-12-31T19:27:46Z",
-      "digest": "0ed9e417d9bd133677de6fe926a0f6f6a37c266a7d39a8e329f3d48cfb27b8e1"
+      "lastmod": "2026-12-31T23:29:34Z",
+      "digest": "155e5c3494c17054d53fb6bb73650aba248fc3f58e1b5f2f12ae89139cebb1b4"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
@@ -17,8 +17,8 @@
       "digest": "b44903da85452cc57daa65ef0a4c395a2f3ab1df92746b91da4260b607997e29"
     },
     "/tables": {
-      "lastmod": "2026-12-30T19:07:10Z",
-      "digest": "fc150f50e9827b9553eac3a48b9fbb6d1d2d413dad6584dd98e60670aae9abc0"
+      "lastmod": "2026-12-31T23:29:34Z",
+      "digest": "86309a849b6ce87217b5bc2fc05b50988490e6e2ee4bd476917d026d0e32df32"
     },
     "/bookcases": {
       "lastmod": "2026-12-30T01:07:32Z",
@@ -37,20 +37,20 @@
       "digest": "479443b87f42c586d163bf35d7adf314f7e2311de60014771a7c89aef90a026e"
     },
     "/3d-furniture": {
-      "lastmod": "2026-12-30T19:07:10Z",
-      "digest": "42b08778952dcd89d68b7800049fab7be75e314f56c44e30c8932f00d4d0e71c"
+      "lastmod": "2026-12-31T23:29:34Z",
+      "digest": "44a8fd13c188715f690cb6a22dfd83dbee9545a4c3cd04cfba87fa9c411c9dee"
     },
     "/set-design-assets": {
-      "lastmod": "2026-12-31T06:15:59Z",
-      "digest": "3621ea750f29ea31c8417ccc46f5e60119701a19a023b37da49214cf2372eeb1"
+      "lastmod": "2026-12-31T23:29:34Z",
+      "digest": "7a3190cc6dbb08032b7069e3994f7d99c9a6ea018fe2b9981f536db382caf467"
     },
     "/landscape-design-assets": {
       "lastmod": "2026-12-30T17:41:08Z",
       "digest": "6fbffd516f4365cada4ce50c8cb07fbaa194aeb54b0c10ff2af9dd2e6798cb8d"
     },
     "/cad-drafting-assets": {
-      "lastmod": "2026-12-30T19:07:10Z",
-      "digest": "4866b8d47afa82f5dd88cc5565c340cc81030ed5122b80a349a05cec71af6c4a"
+      "lastmod": "2026-12-31T23:29:34Z",
+      "digest": "920f5e56ba058216a683bd98e27b9e830d9720e5c725dec39832286105aed162"
     },
     "/compare-3d-furniture": {
       "lastmod": "2026-12-29T14:26:02Z",
@@ -77,8 +77,8 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2026-12-31T06:15:59Z",
-      "digest": "2196cda0fa76566c021f037b34dd165c6f3a3b0363d6510fcf1dd4fecbca8f37"
+      "lastmod": "2026-12-31T23:29:34Z",
+      "digest": "9d1bee83747a335c8e468a8e02e828cee9d4420f9e5c3195bd5217cdde0825e5"
     },
     "/products/fluted-off-white-ceramic-pendant-lamp": {
       "lastmod": "2026-12-30T19:08:24Z",
@@ -203,6 +203,10 @@
     "/products/round-slatted-eucalyptus-outdoor-dining-table": {
       "lastmod": "2026-12-30T17:41:08Z",
       "digest": "05b4fdc0a80cc9af576ff1e9f51bb41d25bf1569d51781bfae8d1ffe01455877"
+    },
+    "/products/ash-tapered-dining-table-200cm": {
+      "lastmod": "2026-12-31T23:29:34Z",
+      "digest": "14b08729b384c3e4d11a3a92a1595a8d0312d823ee615b4fcd11984e78031910"
     },
     "/products/ash-tapered-dining-table": {
       "lastmod": "2026-12-30T19:07:10Z",
