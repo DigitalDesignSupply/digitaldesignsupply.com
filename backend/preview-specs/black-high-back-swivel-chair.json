@@ -1,0 +1,33 @@
+{
+  "id": "black-high-back-swivel-chair",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "cfd75828f84fcb2581f634b8c6d13dddd25b45223b388b1397cf4040d224bff4"
+    },
+    {
+      "label": "Detail",
+      "sha256": "14ae3b6b75301edaa237be69b9138c230d5c0d37860d308ecd9d04818d750846"
+    },
+    {
+      "label": "Front",
+      "sha256": "23669d33bdf9ec9dca52278ca2db83fe6579e12971ddc7274d00e69b6aa80789"
+    },
+    {
+      "label": "Right side",
+      "sha256": "1995d6435e2273f02f960e7818cd23a4ce2b75bf99e02d257fb89a94d3135a21"
+    },
+    {
+      "label": "Rear",
+      "sha256": "0d1d25c7b51cf25167d8141683b81fef31e39f9834b2e3b9c0e37cff230798f1"
+    }
+  ],
+  "files": {
+    "backend/cards/black-high-back-swivel-chair-reference.jpg": "3475b3ba95f41a1fb3040663118c6bfb5cefcc95d30ddb7641292b5d439d318c",
+    "social/black-high-back-swivel-chair.jpg": "bb861113ed734df1ffbed48ab4791a2dc872ed1acb8165920ec4b4eab5bb6229",
+    "backend/tiles/black-high-back-swivel-chair-192x160.webp": "a538e0ca8829f2510c023ef8a364f5c45ff210504240528da22497c8a6685dfb",
+    "backend/tiles/black-high-back-swivel-chair-336x280.webp": "e2eaf9ea7d89d8b1bc30f3a5defc15b8edd324e29cb8aca89c537305961b4047",
+    "backend/tiles/black-high-back-swivel-chair-512x427.webp": "bc451517659758f937600c47a0c7a56c0147a90c8a61fbd9a4255c4728fc55f2",
+    "backend/tiles/black-high-back-swivel-chair-672x560.webp": "f1df8f2af97b6f12b1ac8987f1dc773195b6e79b0952fa994c57c33ad29fed8a"
+  }
+}
