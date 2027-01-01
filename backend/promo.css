@@ -21,13 +21,15 @@
 .hero-shop-head a:hover,.hero-more a:hover {text-decoration:underline;text-underline-offset:4px}
 .hero-shop a {scroll-margin-top:110px}
 .hero-shop a:focus-visible {outline:3px solid var(--gold);outline-offset:2px}
-.hero-categories {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.hero-categories {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .hero-categories a {
   display:flex;align-items:center;gap:9px;min-height:50px;padding:7px 12px;
   color:var(--teal);background:var(--paper);border-radius:7px;
   font-size:15px;font-weight:700;line-height:1.15;letter-spacing:-.015em;overflow-wrap:anywhere
 }
-.hero-categories a[href="/outdoor-furniture"]:last-child {grid-column:1/-1;justify-content:center}
+@media(min-width:761px) and (max-width:1023px) {
+  .hero-categories {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 .hero-categories svg {flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hero-categories a:is(:hover,:focus-visible,:active) {background:var(--gold)}
 @media(max-width:1200px) {
@@ -40,7 +42,7 @@
   .hero-more {justify-content:space-between}
 }
 @media(max-width:640px) {
-  .hero-categories {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .hero-categories {gap:8px}
   .hero-more a {font-size:13px;gap:4px}
   .hero-more {column-gap:8px}
   .hero-shop {margin-top:-6px}
