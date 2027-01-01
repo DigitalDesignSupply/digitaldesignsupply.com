@@ -2201,10 +2201,14 @@ function collectionCards(groups){
  return groups.map(({id,items},index)=>{
   const [title,category,noun,subject]=covers[id];
   const count=items.length+' '+noun+(items.length===1?'':'s');
-  return `<a class="product format-card ${id}-collection" href="/${id}" aria-label="Browse ${title} collection, ${count}">
-   <div class="format-art"><img width="960" height="366" loading="${index<3?'eager':'lazy'}" decoding="async" src="/preview/tiles/workflow-${id}.webp" alt="${subject} as a CAD drawing, PNG elevation and angled 3D model">
-   <div class="format-key" aria-hidden="true"><span>Drafting</span><span>PNG</span><span>3D model</span></div></div>
-   <div class="cardbody"><div class="tag">${category}</div><div class="prodmeta"><h3>${title}</h3></div><div class="sub">${count}</div><div class="card-actions"><span class="mini primary">View collection <span aria-hidden="true">→</span></span></div></div></a>`;
+  return `<article class="product format-card ${id}-collection">
+   <a class="format-link" href="/${id}" aria-label="Browse ${title} collection, ${count}">
+    <img class="format-cover" width="960" height="640" loading="${index<3?'eager':'lazy'}" decoding="async" src="/preview/tiles/workflow-split-${id}.webp" alt="${subject} illustrated in lime wireframe and a full-color render">
+    <div class="format-title"><div><h3>${title}</h3><span>${count}</span></div><b aria-hidden="true">→</b></div>
+   </a>
+   <details class="format-views"><summary aria-label="Compare file views for ${subject}">Drafting <span>→</span> PNG <span>→</span> 3D model</summary>
+    <img width="960" height="366" loading="lazy" decoding="async" src="/preview/tiles/workflow-${id}.webp" alt="${subject} as a CAD drawing, PNG elevation and angled 3D model">
+   </details></article>`;
  }).join('');
 }
 const collectionStyle=`<style>
@@ -2214,19 +2218,29 @@ const collectionStyle=`<style>
 .website-share .share-confirmation,.website-share[data-copied="true"] .share-symbol{display:none}
 .website-share[data-copied="true"] .share-confirmation{display:block}
 @media(max-width:760px){.nav-actions{grid-column:2;grid-row:1;gap:6px}.website-share{width:42px;height:42px}}
-.format-art{min-width:0;padding:7% 3% 5%;background:white;border-bottom:1px solid var(--line);align-self:stretch}
-.format-art img{display:block;width:100%;height:auto}
-.format-key{display:grid;grid-template-columns:29% 29% 42%;text-align:center;font-size:12px;font-weight:600;color:var(--teal);margin-top:10px}
-.format-key span{position:relative}
-.format-key span+span:before{content:'→';position:absolute;left:0;transform:translateX(-50%);color:#788980}
-.format-card .mini.primary{display:block;width:100%;text-align:center}
-#products .format-card.outdoor-furniture-collection{grid-column:1/-1;display:grid;grid-template-columns:3fr 2fr;align-items:center}
-.outdoor-furniture-collection .format-art{padding:3% 5%;border:0;border-right:1px solid var(--line)}
-@media(max-width:760px){
- #products .format-card{grid-column:1/-1}
- #products .format-card.outdoor-furniture-collection{display:flex}
- .outdoor-furniture-collection .format-art{padding:7% 3% 5%;border:0;border-bottom:1px solid var(--line)}
+#products .format-card{background:#06392f;color:#fff9ed;border:0;border-radius:12px;align-self:start}
+.format-card img{display:block;width:100%;height:auto}
+.format-link{display:block;color:inherit;text-decoration:none}
+.format-title{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 20px 16px}
+#products .format-title h3{font-size:clamp(22px,2.15vw,33px);font-weight:750;letter-spacing:-.045em;line-height:1.06;margin:0 0 6px;color:#fff9ed}
+.format-title span{font-size:14px;color:#d7e6dd}
+.format-title b{background:#ddf659;color:#06392f;border-radius:50%;width:42px;height:42px;flex:none;display:grid;place-items:center;font:26px/1 Arial,sans-serif}
+.format-link:hover b,.format-link:focus-visible b{background:#fff9ed}
+.format-views summary{cursor:pointer;display:flex;align-items:center;gap:9px;min-height:46px;border-top:1px solid #ffffff38;padding:8px 20px;list-style:none;font-size:13px;font-weight:600}
+.format-views summary::-webkit-details-marker{display:none}
+.format-views summary span,.format-views summary:after{color:#ddf659}
+.format-views summary:after{content:'+';font-size:20px;margin-left:auto}
+.format-views[open] summary:after{content:'−'}
+.format-views summary:hover{background:#114a40}
+.format-views img{background:white;padding:10px}
+.format-card :is(summary,a):focus-visible{outline:3px solid #ddf659;outline-offset:-4px}
+#products .format-card.outdoor-furniture-collection{grid-column:1/-1}
+@media(min-width:761px){
+ .outdoor-furniture-collection .format-link{display:grid;grid-template-columns:48% 1fr;align-items:center}
+ .outdoor-furniture-collection .format-title{padding:0 9%}
+ .outdoor-furniture-collection .format-views img{max-height:255px;object-fit:contain}
 }
+@media(max-width:760px){#products .format-card{grid-column:1/-1}}
 .collection-page #bundles,.collection-page #about,.collection-page .categories{display:none}
 .collection-page #shop{padding-top:28px;min-height:62vh}
 .collection-page .collection-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;color:var(--teal);margin:0 0 18px}
@@ -4481,7 +4495,7 @@ const card=renderCover([{id:'chairs',items:chairs}]);
 assert(card.includes('href="/chairs"')&&card.includes(chairs.length+' individual chairs'));
 const largerCard=renderCover([{id:'chairs',items:[...chairs,{id:'new-chair'}]}]);
 assert(largerCard.includes((chairs.length+1)+' individual chairs'));
-assert.equal((largerCard.match(/<img /g)||[]).length,1);
+assert.equal((largerCard.match(/<img /g)||[]).length,2);
 assert(testHomeHtml.includes('const collectionPage="";'));
 assert(!testHomeHtml.includes('<nav class="collection-nav"'));
 assert.equal(productRoom({name:'Patio Dining Chair'}),'Outdoor');
@@ -4609,7 +4623,9 @@ for(const html of [card,sofaCard,tableCard,bookcaseCard,fixtureCard,decorativeCa
  const slug=html.match(/href="\/([a-z-]+)"/)[1];
  const url='/preview/tiles/workflow-'+slug+'.webp';
  assert(html.includes('src="'+url+'"')&&tileAssets.has(url));
- assert.equal((html.match(/<img /g)||[]).length,1);
+ const cover='/preview/tiles/workflow-split-'+slug+'.webp';
+ assert(html.includes(cover)&&tileAssets.has(cover));
+ assert.equal((html.match(/<img /g)||[]).length,2);
  assert(html.includes('CAD drawing, PNG elevation and angled 3D model'));
  assert(!html.includes('data-add'));
 }
