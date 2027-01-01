@@ -1,0 +1,33 @@
+{
+  "id": "cement-track-arm-loveseat-62",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "e366f71a87b1dd660a722a849b1d47876d8e86f1449f087ebf2af5e36f5b50b5"
+    },
+    {
+      "label": "Detail",
+      "sha256": "cd7896f9ed23067c452e0a7a47c5de4cec81c39495edefe41d844e3a53a67253"
+    },
+    {
+      "label": "Front",
+      "sha256": "3d0f7c8a981d820b7b906d053fa3be658bef38b87f8595b59ab571a0ce8edd51"
+    },
+    {
+      "label": "Right side",
+      "sha256": "a8277c38a04c15b96db8d749bc63525a6dc4307607d2fad9477cbbabe7e24321"
+    },
+    {
+      "label": "Plan",
+      "sha256": "fc944c6f4bd7274baef79a2ba06794a6b253d65ebbe2cc157d52444a5683c3b0"
+    }
+  ],
+  "files": {
+    "backend/cards/cement-track-arm-loveseat-62-reference.jpg": "ed307fb7456b51879fbb703441a30a0cad89513e7b973ec5228a1f8881eabcbf",
+    "social/cement-track-arm-loveseat-62.jpg": "74e42464763e29c839f3ef104abfbe18e7ce6af9f5c3a808eb1361cc4d0b09a5",
+    "backend/tiles/cement-track-arm-loveseat-62-192x160.webp": "265e2d96df891ec9b1e992d4638497bc2bcd90c2c8b5629bcb9b1a5b337fedea",
+    "backend/tiles/cement-track-arm-loveseat-62-336x280.webp": "95f5eb342fc909d9067058efdf2d67ae11d0163678fa0da7c1364b09a4462717",
+    "backend/tiles/cement-track-arm-loveseat-62-512x427.webp": "a674d1b7c728240b27dfc7ff60d8a8573d5192f6495303f08e25acad8d63e680",
+    "backend/tiles/cement-track-arm-loveseat-62-672x560.webp": "3e2d314b7345ac431ef6161988ba0715025ecfca84a615772c49efc97e8e65f1"
+  }
+}

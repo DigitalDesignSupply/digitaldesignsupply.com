@@ -1,0 +1,33 @@
+{
+  "id": "cement-track-arm-sofa-bundle",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "ee0304e2cab8ebd3b331a1bf1d57024ef02437edf05c6dfee5f4662213f41001"
+    },
+    {
+      "label": "Detail",
+      "sha256": "2cf759496c482d1c63621fce54ff97e1875542e6e095e482c7585c89a159db57"
+    },
+    {
+      "label": "83″ Sofa · Front",
+      "sha256": "de0aa4e47acf4e36c8932a1f395a84d3102f465feb052be49a827195248ad64b"
+    },
+    {
+      "label": "93″ Sofa · Angle",
+      "sha256": "4822e1fbee5e92a0ec2e213558f9b671f9b61c32ecd3098649b0bf41e0fd9543"
+    },
+    {
+      "label": "105″ Grande Sofa · Front",
+      "sha256": "a04e88de45bcb5fc6b5db03cda9f319cf92368317386f09e93e3a36ac4b3c9d8"
+    }
+  ],
+  "files": {
+    "backend/cards/cement-track-arm-sofa-bundle-reference.jpg": "fe92158fbfc3d87f1d62dee524dfaa3b252c12189df72b30d3d8aed2a9ef9cbc",
+    "social/cement-track-arm-sofa-bundle.jpg": "91645c4b98060a78353d30bfe26eff9e4f996ee7085630242d4f52d6f4fc10f6",
+    "backend/tiles/cement-track-arm-sofa-bundle-192x160.webp": "44e7a2600c6aedfafeb0da0f2f61c98ef7a0977c285dc5f964a935cc2e21f7d1",
+    "backend/tiles/cement-track-arm-sofa-bundle-336x280.webp": "fc3509566270e3c77616c3aac7a797b6942a8ce291026cf2c9d04ab29f8e7912",
+    "backend/tiles/cement-track-arm-sofa-bundle-512x427.webp": "55455335c1943cb7f0fd7e02a6a6d62d8e189cb7b363eba3d82b1db3c359cff3",
+    "backend/tiles/cement-track-arm-sofa-bundle-672x560.webp": "5338b057fdaad5ec5728daeb206571185da2b21c1cf6c2a04c22074d41588c56"
+  }
+}

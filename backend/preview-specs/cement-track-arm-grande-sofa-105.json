@@ -1,0 +1,33 @@
+{
+  "id": "cement-track-arm-grande-sofa-105",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "355fed415b076eeb641aa4a53f6b73fa77e22c58ffff3e83ad5f2dea696ed2c6"
+    },
+    {
+      "label": "Detail",
+      "sha256": "458b1875c2a4748d4fe257088a50c859f9e22a2807d2ff49aa304abd2a490595"
+    },
+    {
+      "label": "Front",
+      "sha256": "a04e88de45bcb5fc6b5db03cda9f319cf92368317386f09e93e3a36ac4b3c9d8"
+    },
+    {
+      "label": "Right side",
+      "sha256": "372b02f1b8b8aa20c9ddd7c7967453e080baa10c7e54e73563e52dade858c119"
+    },
+    {
+      "label": "Plan",
+      "sha256": "923acd66ed518202a4782deabc2f4a524527bf1f6d6c959627d8de9853255e55"
+    }
+  ],
+  "files": {
+    "backend/cards/cement-track-arm-grande-sofa-105-reference.jpg": "e602fc35326ccbf5d5c518a06cc01657447aabc4ddc2ea2965145e22ea777ef0",
+    "social/cement-track-arm-grande-sofa-105.jpg": "1085427be221a7f0973a7058e4777e1647630360d3fbb3698eb34387f2d4ca84",
+    "backend/tiles/cement-track-arm-grande-sofa-105-192x160.webp": "098b8f0727a5879b7fd920e5005c0646619e2e6a048be21209541a14abf3455e",
+    "backend/tiles/cement-track-arm-grande-sofa-105-336x280.webp": "71a8bf44f8bb90c9da64738da9b41b0d8b5327464b1ecdd66ba86f1fcd71b432",
+    "backend/tiles/cement-track-arm-grande-sofa-105-512x427.webp": "ff40d5b7f6df68ace82fcb59c096482f29e4d9b79aadad1ff13124cd5ec23487",
+    "backend/tiles/cement-track-arm-grande-sofa-105-672x560.webp": "8a6de4b8aa3b7fdd64ae9ecac94b380c4dc6594b6b45a98931b9e5e6f8fb97cf"
+  }
+}

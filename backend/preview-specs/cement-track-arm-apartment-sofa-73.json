@@ -1,0 +1,33 @@
+{
+  "id": "cement-track-arm-apartment-sofa-73",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "830588e385d0a7540fdf6fbb09acdd191a6201df97a8f7ff2cb72469407f28bf"
+    },
+    {
+      "label": "Detail",
+      "sha256": "e34f7d60292ab95ab343bec0e150dacc563caed1aba6da745351b942db94aeab"
+    },
+    {
+      "label": "Front",
+      "sha256": "73f7c0fb0382c5b2d96eb43285d77ff3c9db0d9763b3635765f0255cdbc0c1df"
+    },
+    {
+      "label": "Right side",
+      "sha256": "c9b7b1cf6df7d289281d2679f01246d0371d7e99c10701f010eff35b5fd30663"
+    },
+    {
+      "label": "Plan",
+      "sha256": "30e863b539aa8fb62b00a9b40b6717b180ce25afb94780b11d5e31abc9c8a66d"
+    }
+  ],
+  "files": {
+    "backend/cards/cement-track-arm-apartment-sofa-73-reference.jpg": "9c445502b4abc7814882f4899e29dbb746bdc6afc497e77626b1a2970228effc",
+    "social/cement-track-arm-apartment-sofa-73.jpg": "fac80792a55078b0b42e131f95a174e79117b726bb0c1f8763dd53ce8f44479c",
+    "backend/tiles/cement-track-arm-apartment-sofa-73-192x160.webp": "7587fc671a5e2d60846de78698e0833b69a5aadee55716515b8c438ea68986d4",
+    "backend/tiles/cement-track-arm-apartment-sofa-73-336x280.webp": "a6244c53747f35debf7e97011a32c25e724a19054d91bba9cb3d074e2e4496ca",
+    "backend/tiles/cement-track-arm-apartment-sofa-73-512x427.webp": "93e4e6c8e9363f59eab1eae99258d5f6e7201f28c3f9b0566a6db38953d2841d",
+    "backend/tiles/cement-track-arm-apartment-sofa-73-672x560.webp": "fd27cf413ebd5835406941586a2666fc6e5ae745a0b038a3c26f2f9355809e23"
+  }
+}
