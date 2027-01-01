@@ -2974,7 +2974,7 @@ function homeHero(){
  return `<section class="hero"><div class="shell hero-inner">
   <div class="hero-copy">
    <h1>From first concept <em>to final drawing.</em></h1>
-   <p class="tagline">Digital Design Supply is a shop built by a scenic designer. Our furniture packs include a 3D model, transparent PNGs for your mood board and scaled CAD drawings for your ground plan. No cutting out backgrounds or tracing furniture.</p>
+   <p class="tagline">Digital Design Supply is a shop built by a scenic designer. Some sites charge extra for different file formats. Here, one low price gets you every format listed for the item.</p>
    <p class="hero-price">Individual furniture packs from <strong>$${start.toFixed(2)}</strong></p>
   </div>
   <!--home-promo-->
