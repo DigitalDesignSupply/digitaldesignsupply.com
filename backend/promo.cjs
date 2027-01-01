@@ -71,18 +71,9 @@ async function serve(req, res, pathname, headers) {
 
 const read = name => fs.readFileSync(path.join(__dirname, name), 'utf8');
 const markup = read('promo.html'), css = read('promo.css'), script = read('promo.js');
-const teaser = `
-<div class="workflow" aria-label="The complete design workflow">
-  <a href="#reading-room" class="study-link">
-    <span><strong>See the reading room <span aria-hidden="true">↓</span></strong>
-      <span class="study-summary">Follow one Chesterfield armchair from mood board to scaled drawing.</span>
-    </span>
-    ${stages.map(({id,title}) => `<span class="study-step"><img src="/promo/reading-room-${id}-small.webp"
-      alt="" width="256" height="192">${title}</span>`).join('')}
-  </a>
-</div>`;
+const homeStyle = read('home.css'), navigation = read('home.js');
 const study = `
-<article class="shell study" id="reading-room" aria-labelledby="study-title" tabindex="-1">
+<article class="section shell study" id="reading-room" aria-labelledby="study-title" tabindex="-1">
   <div class="study-head">
     <div>
       <span class="study-credit">Designed in-house at Digital Design Supply</span>
@@ -113,11 +104,29 @@ function withDeliveries(html, count) {
   </p>`);
 }
 
-function decorate(html) {
+// Keep the full product descriptions and preview sheets in the detail windows.
+function compactBundleCards(html) {
+  const summaries = {
+    'chestnut-chesterfield-set': 'A tufted armchair, loveseat and three-seat sofa in chestnut.',
+    'cement-track-arm-sofa-bundle': 'Five widths from a 62″ loveseat to a 105″ sofa.',
+    'ash-dining-set': 'Two tables and two chairs. The 140 cm table uses DAE and DXF, without native SKP or DWG.',
+    'eucalyptus-outdoor-dining-seating-set': 'A diamond-back armchair, bench and two dining tables.',
+    'spool-201-202-outdoor-set': 'A woven lounge chair and matching two-seat sofa.'
+  };
   return html
-    .replace('</head>', () => '<style>' + css + '</style></head>')
-    .replace('<!--home-promo-->', () => markup + teaser)
-    .replace('<div class="shell about">', () => study + '<div class="shell about">')
-    .replace('</body>', () => '<script>' + script + '</script></body>');
+    .replace('<div class="bundle-art">', () =>
+      '<button type="button" class="bundle-art" data-bundle="${esc(p.id)}" data-open="${esc(p.id)}" aria-label="View ${esc(p.name)} details">')
+    .replace('</div><div class="bundle-copy">', '</button><div class="bundle-copy">')
+    .replace('<p>${esc(p.desc)}</p>${fileCards[p.id]||""}<span class="price">', () =>
+      '<p>${esc(('+JSON.stringify(summaries)+')[p.id]||p.desc)}</p>'+
+      '<details class="bundle-files"><summary>Included files and views</summary>${fileCards[p.id]||""}</details><span class="price">');
+}
+
+function decorate(html) {
+  return compactBundleCards(html)
+    .replace('</head>', () => '<style>' + css + homeStyle + '</style></head>')
+    .replace('<!--home-promo-->', () => markup)
+    .replace('<!--reading-room-->', () => study)
+    .replace('</body>', () => '<script>' + script + '</script><script>' + navigation + '</script></body>');
 }
 module.exports = {serve, decorate, withDeliveries};
