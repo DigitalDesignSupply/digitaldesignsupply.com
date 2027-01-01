@@ -1,8 +1,8 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2027-01-01T21:27:02Z",
-      "digest": "e0158af7749f7e61c1fe9e40b02bc06289969f33362f08447095068ab28f50e7"
+      "lastmod": "2027-01-01T21:52:09Z",
+      "digest": "b4ceaa70155b38a5c80f009c3e676df47502d5b358b43f71030fa2d3d6a7fd9b"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
@@ -25,8 +25,8 @@
       "digest": "b79b13e21c23325c2a025e1189d56bcd09016ac202d82576bba22ae008911a52"
     },
     "/cabinets-and-storage": {
-      "lastmod": "2027-01-01T02:35:22Z",
-      "digest": "08e2fa5f7911662366f84955e521d3552d4b1132ec5bb6b6f62b9a58ee8406ed"
+      "lastmod": "2027-01-01T21:52:09Z",
+      "digest": "e5b73339ab4f89371157eb2a071136b106007107bf0d058b9193eb71f16c8a51"
     },
     "/light-fixtures": {
       "lastmod": "2027-01-01T02:20:30Z",
@@ -41,20 +41,20 @@
       "digest": "0e62f9955f2a1a1234951c8f77e7e16a32480bdfc609ab252fc41c935bfbcb32"
     },
     "/3d-furniture": {
-      "lastmod": "2027-01-01T21:27:02Z",
-      "digest": "ba33ead69f341d4e8b8605c80cd2acbf444e3df663a5a820face610b9c63744b"
+      "lastmod": "2027-01-01T21:52:09Z",
+      "digest": "9127835db53f591459ac5470a7f37d776a028607470cd5f7751adef4926600d2"
     },
     "/set-design-assets": {
-      "lastmod": "2027-01-01T21:27:02Z",
-      "digest": "dcb8e27ad6c93120f13ec850eb706b23fce7a557d3f4a0debdf0582b023cbea5"
+      "lastmod": "2027-01-01T21:52:09Z",
+      "digest": "111a6ef29939fa2926c068abdf939fbbe4d05629b7642c0df221244ca15dbc0f"
     },
     "/landscape-design-assets": {
       "lastmod": "2027-01-01T00:51:23Z",
       "digest": "b6a1c0cc126b5a563dd8f694526425eceb7e9ebf0e6e42415ddc0a8f39841d29"
     },
     "/cad-drafting-assets": {
-      "lastmod": "2027-01-01T21:27:02Z",
-      "digest": "ccb94260cb2d2e1656f96d4030fc3b105234ef3efaa3c792aa9d2f70953f8bf8"
+      "lastmod": "2027-01-01T21:52:09Z",
+      "digest": "c5cb99dd715ca6e1c13e64da06fe28b885fa0481e4bf6f3ff3647a681a2fc862"
     },
     "/compare-3d-furniture": {
       "lastmod": "2026-12-29T14:26:02Z",
@@ -81,8 +81,8 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2027-01-01T21:27:02Z",
-      "digest": "483ceb23971e064c5a1cfef2e88dfd4fa1d5d8642e7489dde7f68e9f8a8583e6"
+      "lastmod": "2027-01-01T21:52:09Z",
+      "digest": "c36e859c86c45d0c3a71ab90212fe9b8bc3fd5b9b673a6489b550a1f87a4dc60"
     },
     "/products/textured-black-gooseneck-wall-sconce": {
       "lastmod": "2027-01-01T00:51:23Z",
@@ -271,6 +271,10 @@
     "/products/carved-mango-wood-media-console-82": {
       "lastmod": "2027-01-01T02:35:22Z",
       "digest": "b245d19556b9f9f58a1719d4df4af6c7f2c322475f9c3e2fb516f464a13e0bba"
+    },
+    "/products/black-steel-and-pine-media-console": {
+      "lastmod": "2027-01-01T21:52:09Z",
+      "digest": "42e61709dfb841cc7849e0892103ebd47a939ba70f890b71cbe8e927b560fe3d"
     },
     "/products/ash-tapered-dining-table-200cm": {
       "lastmod": "2027-01-01T00:29:08Z",
