@@ -163,10 +163,17 @@
   .dds-home .hero .hero-shop {padding-top:2px}
   .dds-home .hero .hero-inner {padding-bottom:0}
 }
+/* Keep all collection cards two-up on phones, including narrow screens. */
 @media(max-width:580px) {
-  .dds-home #products:has(.format-card) {grid-template-columns:1fr}
-  .dds-home #products .format-title {min-height:auto}
-  .dds-home #products .format-title h3 {font-size:24px}
+  .dds-home #products:has(.format-card) {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .dds-home #products .format-card {grid-column:auto;min-width:0}
+  .dds-home #products .format-title {min-height:84px;padding:10px 9px;gap:4px}
+  .dds-home #products .format-title > div {min-width:0}
+  .dds-home #products .format-title h3 {font-size:clamp(16px,4.3vw,20px);line-height:1.12;overflow-wrap:anywhere}
+  .dds-home #products .format-title span {font-size:12px;line-height:1.25;display:block}
+  .dds-home #products .format-title b {width:25px;height:25px;font-size:17px}
+  .dds-home #products .format-views summary {position:relative;display:block;min-height:44px;padding:8px 24px 8px 9px;font-size:12px;line-height:1.35}
+  .dds-home #products .format-views summary::after {position:absolute;right:8px;top:50%;transform:translateY(-50%);line-height:1}
 }
 @media(max-width:360px) {
   .hero-categories a {font-size:13px;padding:5px 6px}
