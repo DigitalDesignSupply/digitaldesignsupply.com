@@ -1,0 +1,33 @@
+{
+  "id": "black-steel-and-pine-tv-console-with-shelving",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "ab17b837245579d4435efef93913c36fe57aa36b7c76d155e08857cc92fce57e"
+    },
+    {
+      "label": "Detail",
+      "sha256": "3ca193f3b784ffda0d19fdf4431a1282930189a76517770f41435b3bb59266b0"
+    },
+    {
+      "label": "Front",
+      "sha256": "745ef892983c71d77561fe5ada2595ebc43515411d6aa8e74638fdc7b836336d"
+    },
+    {
+      "label": "Left side",
+      "sha256": "44e167a690d3a5eef371932cb1e166587a4d3a77fb7c5dcd1094c3c9f21ca493"
+    },
+    {
+      "label": "Interior",
+      "sha256": "f869e8330a9fb1ddb770bc6c1fd19c8c50a66110221f5ba94650d4ed8ba056ff"
+    }
+  ],
+  "files": {
+    "backend/cards/black-steel-and-pine-tv-console-with-shelving-reference.jpg": "2268b80b17d2be29c127f4e9f5bfdafeba4f6044dd7ace78b155f5947a2b821c",
+    "social/black-steel-and-pine-tv-console-with-shelving.jpg": "e92c307117f18428003882adee2916647acbc16f02c0f8a7dae8729133af9e8a",
+    "backend/tiles/black-steel-and-pine-tv-console-with-shelving-192x160.webp": "a371003d93c66116315a1cfc25f25c78e69068479c8d1de5fc9e173cc54362bd",
+    "backend/tiles/black-steel-and-pine-tv-console-with-shelving-336x280.webp": "df84b2deb49c4cc172075c7694a080d2453696e6c5c1c7fcd0bb8f067ae0719e",
+    "backend/tiles/black-steel-and-pine-tv-console-with-shelving-512x427.webp": "3e54097bd1ce41e22ff3ea5a04003ea8a636982aa332ad826cc2185ae23d25d8",
+    "backend/tiles/black-steel-and-pine-tv-console-with-shelving-672x560.webp": "0dcde8ec945f0ecaa45f8c5f6ad5fde805311a863257b5c4de1436db4638c8ab"
+  }
+}
