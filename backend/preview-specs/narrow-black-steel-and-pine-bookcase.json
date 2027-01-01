@@ -1,0 +1,33 @@
+{
+  "id": "narrow-black-steel-and-pine-bookcase",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "a83d23c8a49f8afaa4714fe11a43822e7db418ad03ca82771a7593dd4bf5aade"
+    },
+    {
+      "label": "Detail",
+      "sha256": "4a2a0819bf31d190fad2a4a808eb018f189b3705172e4c54c9b0b1d2c9a82294"
+    },
+    {
+      "label": "Front",
+      "sha256": "c8d632f9449b5a6b072ca4cfba2136e84521a23cb9502c02958ee5c63fd6708a"
+    },
+    {
+      "label": "Right side",
+      "sha256": "2638bcc1d31cf06ecdbac1c3c3faa5fc73aa011194b6d3be41b8f8d980391a35"
+    },
+    {
+      "label": "Mesh shelf",
+      "sha256": "4703cc9fa39c3203febb4f85c0e65053451b201968afab31aa98c3b5bf9647e1"
+    }
+  ],
+  "files": {
+    "backend/cards/narrow-black-steel-and-pine-bookcase-reference.jpg": "ef761407952a36bd4514cac06dd5755ec22ec963346e5e4b6f12897c81a7bff1",
+    "social/narrow-black-steel-and-pine-bookcase.jpg": "483001919798d4a0ec0ee1fc331513297910f3055116300d82428aebe0a2ae00",
+    "backend/tiles/narrow-black-steel-and-pine-bookcase-192x160.webp": "f4309aac98ef67555d6c95f5a799c120cdad2c39c00022a150ba71c8a925c76b",
+    "backend/tiles/narrow-black-steel-and-pine-bookcase-336x280.webp": "2a91bcb2952a4edb243661d14d16f500fa359380544fcd2948abdba558a85a57",
+    "backend/tiles/narrow-black-steel-and-pine-bookcase-512x427.webp": "247fcc87febc979ff016fefbe3da7f31bc81c8c63f31fc675aca26218dda4c9e",
+    "backend/tiles/narrow-black-steel-and-pine-bookcase-672x560.webp": "6606b6bfc08d15b88a83cba64783cab48966b0bde51070c6a8abc4e9a30be39a"
+  }
+}
