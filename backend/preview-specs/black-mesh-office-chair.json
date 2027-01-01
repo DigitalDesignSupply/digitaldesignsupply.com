@@ -1,0 +1,33 @@
+{
+  "id": "black-mesh-office-chair",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "70c516e84f81cb702edf8f366c66183728199414db0a9737df8cf5b3d8c48816"
+    },
+    {
+      "label": "Detail",
+      "sha256": "fa012f20b824a2cef75d15d05b6e51b25256514d52da059a438dc26ff874b5e7"
+    },
+    {
+      "label": "Front",
+      "sha256": "930290f36c7975b83919fcf847e4983ad0af54a710b071d530a996b446d4e78c"
+    },
+    {
+      "label": "Right side",
+      "sha256": "2b4a6a75dbf1c8e2b93f491a2c82be5be3b9567aa98018474b7303aa4263f109"
+    },
+    {
+      "label": "Rear",
+      "sha256": "dfe83d5cf494f5892c703e62acd8b9bb1fec14c04665e708ffc7983097c79c3c"
+    }
+  ],
+  "files": {
+    "backend/cards/black-mesh-office-chair-reference.jpg": "559b21735291537e794172577ce4b9037fd81601895bbe94dc3156f0ba11cbb0",
+    "social/black-mesh-office-chair.jpg": "bc7cfac43a8e76d5875644975c75e4682e3c44b41ec5784eda90f6609a2e88a4",
+    "backend/tiles/black-mesh-office-chair-192x160.webp": "c77f775733ab8c1727440597eec4f7c68172a17e155744e6b4b5ebad9d911ea9",
+    "backend/tiles/black-mesh-office-chair-336x280.webp": "9676e9d14b797dda3fa7c487397f4895df9911876af1a18408b2fbf2af5ebf2f",
+    "backend/tiles/black-mesh-office-chair-512x427.webp": "3448cddabee99ead7c986dd8f92e8cf4f3ac960bd00c3920557bc7146b8d81e2",
+    "backend/tiles/black-mesh-office-chair-672x560.webp": "4c940bdf74c478421a47bcd1fc4d047bd76ae711d67344f7e12f0fdc89b02454"
+  }
+}
