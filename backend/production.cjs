@@ -680,7 +680,7 @@ const importPromise='If a listed file won’t import cleanly or loses its textur
 const licence={path:'/licence-and-refunds',heading:'Licence and refunds'};
 const licenceLink='<a class="licence-link" href="'+licence.path+'">'+licence.heading+'</a>';
 const changelog={path:'/changelog',heading:'New packs and collections'};
-const footerLinks=`<span class="footer-links"><span class="studio-credit">Designed and maintained by the Digital Design Supply studio</span>${licenceLink}<a href="${changelog.path}">Changelog</a></span>`;
+const footerLinks=`<span class="footer-links"><a class="studio-credit" href="/#studio">Designed and maintained by the Digital Design Supply studio</a>${licenceLink}<a href="${changelog.path}">Changelog</a></span>`;
 const licenceCss=`
 .footer-links{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:0 20px}
 a.licence-link,.footer-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--teal);font-size:14px;line-height:1.35;font-weight:650;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -688,10 +688,13 @@ a.licence-link:hover,a.licence-link:focus-visible,.footer-links a:is(:hover,:foc
 footer.footer .footer-links a{color:var(--paper)}
 .footrow .footer-links{flex-basis:25rem}
 @media(max-width:940px){.footrow .footer-links{flex-basis:100%}}
-.footer-links .studio-credit{flex-basis:100%;text-align:center;text-wrap:balance;font-size:13px}
-.about .studio-note{border-top:1px solid var(--line);padding-top:14px}
-.studio-note a{color:var(--teal);font-weight:650;text-decoration:underline;text-underline-offset:3px}
-.studio-note a:is(:hover,:focus-visible){text-decoration-thickness:2px}
+.footer-links .studio-credit{flex-basis:100%;justify-content:center;text-align:center;text-wrap:balance;font-size:13px}
+.about .studio-note{border-top:1px solid var(--line);padding-top:16px;scroll-margin-top:110px}
+.studio-note h3{margin:0 0 8px;font-size:19px}
+.studio-profiles{display:flex;flex-wrap:wrap;gap:8px}
+.studio-profiles a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--teal);border-radius:var(--radius);color:var(--teal);font-size:14px;font-weight:650;text-decoration:none}
+.studio-profiles a:is(:hover,:focus-visible){background:var(--teal);color:var(--paper)}
+.studio-profiles a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 .section-head.shop-heading{align-items:center;flex-wrap:wrap;gap:8px 16px}
 .shop-heading p{display:flex;flex:1 1 480px;align-items:center;justify-content:center;gap:0 16px;margin:0;color:var(--ink);font-size:14px;line-height:1.45;text-wrap:balance}
 .shop-heading a.licence-link{flex-shrink:0}
@@ -2419,7 +2422,11 @@ const studioProfiles={
  X:'https://x.com/digidessupply'
 };
 const studioLink=label=>`<a href="${seoEscape(studioProfiles[label])}" rel="me">${label}</a>`;
-const studioNote=`<p class="studio-note">In the Digital Design Supply studio, we drew the Chesterfield’s full 40″ width in plan so you can see how close the lamp table can sit to the rolled arm. Find us on ${studioLink('Instagram')}, ${studioLink('Pinterest')} and ${studioLink('X')}.</p>`;
+const studioNote=`<div class="studio-note" id="studio">
+ <h3>Inside the Digital Design Supply studio</h3>
+ <p>We model furniture, light fixtures and architectural details in SketchUp. We study reference photos for details like the curve of a chair back and use published dimensions to set the scale. For our Chesterfield armchair, the same model gives us the transparent PNG for a mood board and the scaled CAD drawing for a ground plan.</p>
+ <div class="studio-profiles" role="group" aria-label="Studio profiles">${Object.keys(studioProfiles).map(studioLink).join('')}</div>
+</div>`;
 const organization={
  '@context':'https://schema.org','@type':'Organization','@id':storeDomain+'/#organization',
  name:'Digital Design Supply',url:storeDomain+'/',logo:storeDomain+'/dds-logo.svg',
@@ -3675,6 +3682,8 @@ assert(about.includes('id="reading-room"')&&about.includes('data-open="'+CHESTNU
 assert.equal((about.match(/class="study-image"/g)||[]).length,4);
 assert(!testChairsHtml.includes('id="reading-room"'));
 assert(about.endsWith(studioNote+'</div></div>'));
+assert(footerLinks.includes('href="/#studio"')&&studioNote.includes('id="studio"'));
+assert(studioNote.includes('</p>\n <div class="studio-profiles"'));
 assert.deepEqual([...studioNote.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m=>[m[2],m[1]]),
  ['Instagram','Pinterest','X'].map((label,i)=>[label,org.sameAs[i]]));
 assert(!testChairsHtml.includes('class="studio-note"'));
