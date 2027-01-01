@@ -1,40 +1,40 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2027-01-01T02:10:03Z",
-      "digest": "defafceadfc41044e42d4fc3a4c16d614c95dd05ded18f1f67698f536095692d"
+      "lastmod": "2027-01-01T02:14:21Z",
+      "digest": "7fafc947f546ecf62c1e16c8336afe29eae54f2d4a6c27fc768b62d3310729da"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
       "digest": "76506ed5c60f9126dee4dd98e5b188565763a3bfba15d41551ea33449cae9fdd"
     },
     "/chairs": {
-      "lastmod": "2027-01-01T00:51:23Z",
-      "digest": "2bfacfe5673cbf841ee22ede2af5b27635df6ecb478e05770cabbff6bd79df3d"
+      "lastmod": "2027-01-01T02:14:21Z",
+      "digest": "05e32c7aec8ddba030b351b1cff52b4f8d9499c497e212ee87491a0be3b377a3"
     },
     "/sofas": {
-      "lastmod": "2027-01-01T02:10:03Z",
-      "digest": "114d8f43f9c77a1a3651e3e664a77ddcff6f570df6456704f833484a05c96372"
+      "lastmod": "2027-01-01T02:14:21Z",
+      "digest": "847ded87c61f73fa9c2a45aeaf5bdedcf6e311271e32b55ef99dc590f4c6488c"
     },
     "/tables": {
-      "lastmod": "2027-01-01T01:57:05Z",
-      "digest": "19e4eb5139c4997bbe8e6aa813f1df904bcafe70ecfa999d89758037aabc0b0f"
+      "lastmod": "2027-01-01T02:14:21Z",
+      "digest": "890fa3288b35958b648ddfa33be9e8b4a44dd70258c217d3f1eb5c367f87af17"
     },
     "/bookcases": {
-      "lastmod": "2027-01-01T01:53:02Z",
-      "digest": "9b37206e1e97458dfb29a118b454a24bfe96cb5150ae434252b9123812c37827"
+      "lastmod": "2027-01-01T02:14:21Z",
+      "digest": "cb8e215a4bed16411850ab363e4eb63ca81c80c799ec675534191da1f4fd3130"
     },
     "/light-fixtures": {
-      "lastmod": "2027-01-01T02:01:01Z",
-      "digest": "01896c3c4860e903b1fa68e6b1ba117b81266403629dc425051b630851b43b81"
+      "lastmod": "2027-01-01T02:14:21Z",
+      "digest": "fd181f3a81485f663d4da8222aa938ebaf89732854d7e8a413659147d8d635c1"
     },
     "/decorative-details": {
-      "lastmod": "2026-12-31T06:15:59Z",
-      "digest": "7729cef724d88802f65f96983364871317361b0a0f371a3ecedb203d742859e9"
+      "lastmod": "2027-01-01T02:14:21Z",
+      "digest": "e55ba18dccab2f3e212f6c24a67bc266633ed5d6b6504ecc56cd22d354f4c926"
     },
     "/outdoor-furniture": {
-      "lastmod": "2027-01-01T00:51:23Z",
-      "digest": "94550c97aacb4d611ffd7f407d171902b953f085fbbd7f9417f043a404504124"
+      "lastmod": "2027-01-01T02:14:21Z",
+      "digest": "234af1ee5dae4efff0549a0751860085979fe1feebc7f79de4056e1831f304d0"
     },
     "/3d-furniture": {
       "lastmod": "2027-01-01T02:10:03Z",
