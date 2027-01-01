@@ -1,0 +1,33 @@
+{
+  "id": "black-steel-and-pine-storage-bundle",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "ab17b837245579d4435efef93913c36fe57aa36b7c76d155e08857cc92fce57e"
+    },
+    {
+      "label": "Detail",
+      "sha256": "4a2a0819bf31d190fad2a4a808eb018f189b3705172e4c54c9b0b1d2c9a82294"
+    },
+    {
+      "label": "Wide bookcase",
+      "sha256": "2c4ae85ad2f4751c81254db79002e0abd38e384721ec05473eef64b4446b02e0"
+    },
+    {
+      "label": "Narrow bookcase",
+      "sha256": "c8d632f9449b5a6b072ca4cfba2136e84521a23cb9502c02958ee5c63fd6708a"
+    },
+    {
+      "label": "Media console open",
+      "sha256": "dca577e6b37a11209fa537d2a9107073fd3ae1c0bdaf2c1d3163b02cc9d23b20"
+    }
+  ],
+  "files": {
+    "backend/cards/black-steel-and-pine-storage-bundle-reference.jpg": "0abff99d70803748fec7ab12865e16e88a2f39640cc2e5b271c9aaf858cbfbff",
+    "social/black-steel-and-pine-storage-bundle.jpg": "e5b7c955d2da5ee72012589a8297abf493c53055f102c25ba522f44d1d4cdd67",
+    "backend/tiles/black-steel-and-pine-storage-bundle-192x160.webp": "36ff424773e8719b1c4e1e8fbe50d56efd16ee85c59ff55e500c1a477fd71d40",
+    "backend/tiles/black-steel-and-pine-storage-bundle-336x280.webp": "5b1d40498756fd8741a38ec5b32e4273c6a1c34d8620d7dd48cf8b00dddda237",
+    "backend/tiles/black-steel-and-pine-storage-bundle-512x427.webp": "8908dd02cbb3b96ba51cffa28bc76b5c3cdb2fbb99853542b8ead625be882b82",
+    "backend/tiles/black-steel-and-pine-storage-bundle-672x560.webp": "728da4bbfa384636e2f9b97a6b87756acdf4407e460e3f7a36407049a8a5af54"
+  }
+}
