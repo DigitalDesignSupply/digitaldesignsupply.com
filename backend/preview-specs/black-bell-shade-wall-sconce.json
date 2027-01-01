@@ -1,0 +1,33 @@
+{
+  "id": "black-bell-shade-wall-sconce",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "cc9139f78c0e0a15877f82e8466c923b47cb77abc35e88e015792254fd19867e"
+    },
+    {
+      "label": "Detail",
+      "sha256": "345e87120777559dea37ab2964a856060542b143953eef8e6fab3499122d0295"
+    },
+    {
+      "label": "Front",
+      "sha256": "32943c983742e7cd113713a7e58fc58a79f817d6391bac404b6a159c4139e6d9"
+    },
+    {
+      "label": "Right side",
+      "sha256": "22e09867b3a6af737c21f8641884deaf4f7c809ce02264acd2f49eb68a6d4d1f"
+    },
+    {
+      "label": "Top",
+      "sha256": "6e983ac8ff238d6ec92b35f3d6f273bd1ff14c24e4352979ac301288ee8d4f9e"
+    }
+  ],
+  "files": {
+    "backend/cards/black-bell-shade-wall-sconce-reference.jpg": "4b593385683b98ae5363637bde8e99acf135db4e4447f15931863ac76c3011ab",
+    "social/black-bell-shade-wall-sconce.jpg": "8a223e5af0d7448dbc7c7d7d2097295c916487f7eb3f7f6efa0b3a6ac539f8b5",
+    "backend/tiles/black-bell-shade-wall-sconce-192x160.webp": "837870f3ecbf36ab316951396edf320c7020744b3b8c31de3d42e5ef9c03e1a1",
+    "backend/tiles/black-bell-shade-wall-sconce-336x280.webp": "b8166ad8dc0eab2e64f28f58443c4a71982ceac97e237edb107953f7fcf9ce4c",
+    "backend/tiles/black-bell-shade-wall-sconce-512x427.webp": "9f745f4d66b9fb2b92a7d840bce4824204dbafd31b36321c84f81cf7df352075",
+    "backend/tiles/black-bell-shade-wall-sconce-672x560.webp": "f51ae55241e5ffb728d50ae711be2035f54aaf583b69784958d97f7e081350da"
+  }
+}
