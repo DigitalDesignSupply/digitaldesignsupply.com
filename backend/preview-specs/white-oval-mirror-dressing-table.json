@@ -1,0 +1,33 @@
+{
+  "id": "white-oval-mirror-dressing-table",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "4d429b170ed36ae573bc200f1cf136ad24f70327739f87040cd8873a3287cc77"
+    },
+    {
+      "label": "Detail",
+      "sha256": "ac724261af8e08f4882c245b3fa19eada772ee4dfc5a1033613d5fa1f64ec999"
+    },
+    {
+      "label": "Front",
+      "sha256": "1d9edb2b3006e6776d56d3975b467bea272962c4db10a55aaf1bc1d7ac3fcf78"
+    },
+    {
+      "label": "Right side",
+      "sha256": "7d8cd2a85ca1da6b157e267bfbf12022ca38ec5d0d32e3deac06cf87a90f07a3"
+    },
+    {
+      "label": "Drawers open",
+      "sha256": "7814df0f09d9993e25b7a47f1713b6699810ad73df20a30e9941fd968bf0b971"
+    }
+  ],
+  "files": {
+    "backend/cards/white-oval-mirror-dressing-table-reference.jpg": "a1f3ba8039b5f43fdcc3527e169f5df489a68dde4ae6f8854bfb76f6756c24c0",
+    "social/white-oval-mirror-dressing-table.jpg": "5180f4c7fefc202acb770987f98b4621da3950ed59015e95584f1f0bd804fcf9",
+    "backend/tiles/white-oval-mirror-dressing-table-192x160.webp": "2a512d2e22fe6b4d75f958d626e06de188283e61afa5435917bec3eb25fd92fa",
+    "backend/tiles/white-oval-mirror-dressing-table-336x280.webp": "565c02ceb61f19b3af4c102464ad7cae9173d6e56f5ab9479eecf71f777eb5a3",
+    "backend/tiles/white-oval-mirror-dressing-table-512x427.webp": "4a692bff38413cc9ea21abe5d831cca024015b67272f889649fdd5aaaa9b61b0",
+    "backend/tiles/white-oval-mirror-dressing-table-672x560.webp": "3b1f74750c295ece4ec56cfa9c3a89137e9fb2c216531a0a35f9c6b86051739e"
+  }
+}
