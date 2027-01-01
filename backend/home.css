@@ -233,59 +233,105 @@
   .hero-more span,.dds-home .hero-links .btn span {display:none}
   .dds-home .hero-links .btn {font-size:13px}
 }
-/* Centre an incomplete final row while keeping the same image scale. */
+/* Bundle cards use the same compact colored drafting-sheet language as collections. */
+body.dds-home #bundles {background:var(--paper);padding-block:clamp(24px,2.5vw,38px)}
 body.dds-home #bundleGrid {
-  display:flex; flex-wrap:wrap; justify-content:center; gap:18px
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:14px
 }
 body.dds-home #bundleGrid .bundle {
-  display:flex; flex-direction:column; flex:0 0 calc((100% - 36px)/3);
-  min-width:0; max-width:none; min-height:0; border-color:#153b3526
+  --tile-accent:#66584a;--tile-paper:#f7f3ec;
+  display:flex;flex-direction:column;flex:0 0 calc((100% - 56px)/5);
+  min-width:0;max-width:none;min-height:0;overflow:hidden;
+  background:var(--tile-paper);border:1px solid color-mix(in srgb,var(--tile-accent) 53%,white);
+  border-radius:9px;box-shadow:none
+}
+body.dds-home #bundleGrid .bundle[data-bundle="chestnut-chesterfield-set"] {--tile-accent:#884938;--tile-paper:#f9f0e9}
+body.dds-home #bundleGrid .bundle[data-bundle="cement-track-arm-sofa-bundle"] {--tile-accent:#355d78;--tile-paper:#eef3f6}
+body.dds-home #bundleGrid .bundle[data-bundle="ash-dining-set"] {--tile-accent:#8a611c;--tile-paper:#faf4e4}
+body.dds-home #bundleGrid .bundle[data-bundle="eucalyptus-outdoor-dining-seating-set"] {--tile-accent:#425f36;--tile-paper:#eff4e8}
+body.dds-home #bundleGrid .bundle[data-bundle="spool-201-202-outdoor-set"] {--tile-accent:#23625c;--tile-paper:#eaf4f0}
+body.dds-home #bundleGrid .bundle-title {
+  display:flex;flex-direction:column;justify-content:space-between;gap:6px;
+  padding:12px 11px 10px;min-height:106px;
+  background:var(--tile-accent);color:#fffdf7
+}
+body.dds-home #bundleGrid .bundle-title h3 {
+  font-size:clamp(17px,1.45vw,21px);font-weight:750;line-height:1.12;letter-spacing:-.025em;
+  color:inherit;margin:0;overflow-wrap:break-word
+}
+body.dds-home #bundleGrid .bundle-title .eyebrow {
+  display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;
+  font-size:12px;line-height:1.2;font-weight:500;letter-spacing:0;text-transform:none;color:inherit
+}
+body.dds-home #bundleGrid .bundle-title .best-value {
+  padding:2px 6px;font-size:10px;line-height:1.25
 }
 body.dds-home .bundle-art {
-  position:relative; flex:none; width:100%; aspect-ratio:5/3; max-height:none;
-  padding:0; border:0; border-radius:0; background:white; border-bottom:1px solid var(--line)
+  position:relative;flex:none;display:grid;width:100%;aspect-ratio:5/3;max-height:none;
+  padding:0;border:0;border-radius:0;overflow:hidden;
+  background-color:var(--tile-paper);
+  background-image:linear-gradient(to right,color-mix(in srgb,var(--tile-accent) 8%,transparent) 1px,transparent 1px),
+                   linear-gradient(to bottom,color-mix(in srgb,var(--tile-accent) 8%,transparent) 1px,transparent 1px);
+  background-size:24px 24px;border-bottom:1px solid color-mix(in srgb,var(--tile-accent) 16%,transparent)
 }
-body.dds-home .bundle-art img {min-width:0; mix-blend-mode:multiply}
-body.dds-home .bundle-art:focus-visible {outline:3px solid var(--teal); outline-offset:-4px}
+body.dds-home .bundle-art img {min-width:0;mix-blend-mode:multiply;background:transparent!important}
+body.dds-home .bundle-art:focus-visible {outline:3px solid var(--tile-accent);outline-offset:-4px}
 /* Frame the furniture between the title and footer in the existing 6:5 sheets. */
 body.dds-home .bundle-art:is([data-bundle="chestnut-chesterfield-set"],[data-bundle="cement-track-arm-sofa-bundle"],[data-bundle="eucalyptus-outdoor-dining-seating-set"],[data-bundle="spool-201-202-outdoor-set"]) img:only-child {
-  position:absolute; left:0; top:-24.5%; height:auto; width:100%
+  position:absolute;left:0;top:-24.5%;height:auto;width:100%
 }
 body.dds-home .bundle-art[data-bundle="spool-201-202-outdoor-set"] img:only-child {
-  top:-26.5%; clip-path:inset(19.3% 0 13% 0)
+  top:-26.5%;clip-path:inset(19.3% 0 13% 0)
 }
-body.dds-home .bundle-copy {
-  display:flex; flex:1; width:100%; min-width:0; flex-direction:column;
-  padding:clamp(16px,1.5vw,22px); align-self:stretch
+body.dds-home #bundleGrid .bundle-copy {
+  display:flex;flex:1;width:100%;min-width:0;flex-direction:column;
+  padding:10px 11px 6px;align-self:stretch;gap:7px;background:var(--tile-paper)
 }
-body.dds-home .bundle-copy .eyebrow {min-height:23px; color:var(--teal)}
-body.dds-home .bundle-copy h3 {
-  color:var(--teal); font-size:clamp(21px,1.7vw,26px); line-height:1.12;
-  letter-spacing:-.035em; text-wrap:balance; margin:6px 0 8px
+body.dds-home #bundleGrid .bundle-copy .price {
+  color:var(--ink);font-size:15px;line-height:1.3;letter-spacing:-.015em;
+  font-weight:800;margin:0;overflow-wrap:break-word
 }
-body.dds-home .bundle-copy p {
-  margin:0 0 14px; font-size:14px; line-height:1.45; color:#425149; text-wrap:pretty
+body.dds-home #bundleGrid .bundle-copy p {
+  margin:4px 0 7px;font-size:13px;line-height:1.4;color:#425149
 }
-body.dds-home .bundle-files {margin-top:auto; border-block:1px solid var(--line)}
+body.dds-home #bundleGrid .bundle-copy .price-note {color:#425149;margin:4px 0 10px}
+body.dds-home #bundleGrid .bundle-files {margin-top:auto;border-top:1px solid color-mix(in srgb,var(--tile-accent) 22%,transparent)}
 body.dds-home .bundle-files summary {
-  display:flex; justify-content:space-between; align-items:center; gap:8px;
-  font-size:14px; font-weight:650; color:var(--teal); cursor:pointer; min-height:44px; list-style:none
+  display:flex;justify-content:space-between;align-items:center;gap:6px;
+  font-size:13px;font-weight:650;color:var(--teal);cursor:pointer;min-height:44px;list-style:none;line-height:1.2
 }
 body.dds-home .bundle-files summary::-webkit-details-marker {display:none}
-body.dds-home .bundle-files summary::after {content:"+"; font-size:20px; font-weight:500}
+body.dds-home .bundle-files summary::after {content:"+";font-size:18px;font-weight:500;flex:none}
 body.dds-home .bundle-files[open] summary::after {content:"−"}
-body.dds-home .bundle-files .card-files {padding-top:0; border:0; margin-bottom:8px}
-body.dds-home .bundle-files .licence-link {display:inline-block; margin-bottom:12px}
-body.dds-home .bundle-copy .price {font-size:18px; margin:12px 0 0}
-body.dds-home .bundle-copy .price-note {color:#425149; margin:4px 0 14px}
-body.dds-home .bundle-actions .mini {flex:1; background:var(--teal); min-height:44px}
-body.dds-home .bundle-actions .mini:hover {background:var(--ink)}
-body.dds-home .bundle-actions .share-button {min-height:44px}
-@media(max-width:980px) {
-  body.dds-home #bundleGrid .bundle {flex-basis:calc((100% - 18px)/2)}
+body.dds-home .bundle-files .card-files {padding-top:0;border:0;margin-bottom:8px}
+body.dds-home .bundle-files .licence-link {display:inline-block;margin-bottom:12px}
+body.dds-home #bundleGrid .bundle-actions {flex-wrap:nowrap;justify-content:space-between;gap:5px}
+body.dds-home #bundleGrid .bundle-actions .mini {
+  flex:1;min-width:0;background:var(--tile-accent);color:#fffdf7;min-height:44px;
+  padding:7px 5px;line-height:1.15;font-size:12px
+}
+body.dds-home #bundleGrid .bundle-actions .mini:hover {background:var(--ink)}
+body.dds-home #bundleGrid .bundle-actions .share-button {
+  flex:none;width:44px;min-height:44px;justify-content:center;font-size:0;gap:0;padding:0
+}
+body.dds-home #bundleGrid .bundle-actions .share-button svg {width:18px;height:18px}
+@media(max-width:1100px) {
+  body.dds-home #bundleGrid .bundle {flex-basis:calc((100% - 42px)/4)}
+  body.dds-home #bundleGrid .bundle-title {min-height:98px}
+}
+@media(max-width:860px) {
+  body.dds-home #bundleGrid .bundle {flex-basis:calc((100% - 28px)/3)}
 }
 @media(max-width:650px) {
-  body.dds-home #bundleGrid .bundle {flex-basis:100%; max-width:480px}
+  body.dds-home #bundleGrid {gap:10px;justify-content:flex-start}
+  body.dds-home #bundleGrid .bundle {flex-basis:calc((100% - 10px)/2);max-width:none}
+  body.dds-home #bundleGrid .bundle-title {padding:10px 9px 8px;min-height:112px}
+  body.dds-home #bundleGrid .bundle-title h3 {font-size:clamp(15px,4.15vw,19px)}
+  body.dds-home #bundleGrid .bundle-title .eyebrow {font-size:11px}
+  body.dds-home .bundle-art {background-size:18px 18px}
+  body.dds-home #bundleGrid .bundle-copy {padding:9px 8px 4px;gap:5px}
+  body.dds-home #bundleGrid .bundle-copy .price {font-size:13px}
+  body.dds-home #bundleGrid .bundle-files summary {font-size:12px}
 }
 /* The full navigation remains available without scripting. */
 body.dds-home .home-menu-toggle {display:none}

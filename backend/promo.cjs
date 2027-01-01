@@ -114,12 +114,16 @@ function compactBundleCards(html) {
     'spool-201-202-outdoor-set': 'A woven lounge chair and matching two-seat sofa.'
   };
   return html
+    .replace(/<article class="bundle">(<div class="bundle-art">[\s\S]*?<\/div>)<div class="bundle-copy">(<div class="eyebrow">[\s\S]*?<\/div>)(<h3>[\s\S]*?<\/h3>)/,
+      (_, art, count, title) => '<article class="bundle" data-bundle="${esc(p.id)}"><div class="bundle-title">'+title+count+'</div>'+art+'<div class="bundle-copy">')
     .replace('<div class="bundle-art">', () =>
       '<button type="button" class="bundle-art" data-bundle="${esc(p.id)}" data-open="${esc(p.id)}" aria-label="View ${esc(p.name)} details">')
     .replace('</div><div class="bundle-copy">', '</button><div class="bundle-copy">')
-    .replace('<p>${esc(p.desc)}</p>${fileCards[p.id]||""}<span class="price">', () =>
-      '<p>${esc(('+JSON.stringify(summaries)+')[p.id]||p.desc)}</p>'+
-      '<details class="bundle-files"><summary>Included files and views</summary>${fileCards[p.id]||""}</details><span class="price">');
+    .replace('<p>${esc(p.desc)}</p>${fileCards[p.id]||""}<span class="price">', '<span class="price">')
+    .replace('</span>${priceNote(p)}<button class="mini" data-open="${esc(p.id)}">View bundle</button>', () =>
+      '</span><button class="mini" data-open="${esc(p.id)}">View bundle</button>'+
+      '<details class="bundle-files"><summary>Included files and views</summary>'+
+      '<p>${esc(('+JSON.stringify(summaries)+')[p.id]||p.desc)}</p>${priceNote(p)}${fileCards[p.id]||""}</details>');
 }
 
 function decorate(html) {

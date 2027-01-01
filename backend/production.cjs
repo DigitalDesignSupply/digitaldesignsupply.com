@@ -3955,7 +3955,8 @@ for(const {path,filter} of seoCollections){
  assert(!html.includes('See each product for its complete list of included formats.'));
  assert(html.includes('${fileCards[p.id]||""}<div class="card-actions">'));
 }
-assert(testHomeHtml.includes('<details class="bundle-files"><summary>Included files and views</summary>${fileCards[p.id]||""}</details><span class="price">'));
+assert(testHomeHtml.includes('<article class="bundle" data-bundle="${esc(p.id)}"><div class="bundle-title">'));
+ assert(testHomeHtml.includes('<details class="bundle-files"><summary>Included files and views</summary><p>${esc('));
 assert(!testHomeHtml.includes('where listed, CAD drawings'));
 assert.match(fileCards['amish-shaker-chair'],/woven seat detail/);
 assert.doesNotMatch(fileCards['amish-shaker-chair'],/DXF|STL|3MF/);
@@ -4821,7 +4822,7 @@ for(const p of browserListings.filter(p=>p.active)){
 }
 for(const html of [testHomeHtml,testChairsHtml,testSofasHtml,testTablesHtml]){
  assert(html.includes('<strong>${price(p.price)}</strong></div>${priceNote(p)}'));
- assert(html.includes('</span>${priceNote(p)}<div class="bundle-actions">'));
+ assert(html===testHomeHtml?html.includes('</span><div class="bundle-actions">'):html.includes('</span>${priceNote(p)}<div class="bundle-actions">'));
 }
 for(const id of ['metal-bundle','railings','sample','london','victorian-bundle']){assert(!browserListings.some(p=>p.id===id));assert(!validCart({ids:[id],requestId:crypto.randomUUID()}));assert(itemsFor([id]));}
 for(const id of ['marble','frame','crest','floral','wallpaper-bundle','textures','deco-wallpaper','deco-bundle','lamps','deco','georgian','ornament','victorian']){
