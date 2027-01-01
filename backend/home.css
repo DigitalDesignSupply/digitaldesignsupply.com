@@ -43,10 +43,77 @@
 .dds-home #filters .categories button {padding-inline:9px}
 .dds-home #filters .filtertools select {max-width:138px}
 .dds-home #products:has(.format-card) {grid-template-columns:repeat(4,minmax(0,1fr))}
-.dds-home #products .format-title {gap:5px;padding:15px 14px;min-height:92px}
-.dds-home #products .format-title h3 {font-size:clamp(20px,1.65vw,25px);text-wrap:balance;letter-spacing:-.04em}
-.dds-home #products .format-title b {width:34px;height:34px;font-size:21px}
-.dds-home #products .format-views summary {padding-inline:14px;gap:6px;font-size:13px}
+/* Category-first cards: full-colour source views, quiet color fields and one link. */
+.dds-home #products .format-card {
+  --tile-bg:#e9e1d5;--tile-ink:#534b43;
+  min-width:0;grid-column:auto;align-self:stretch;overflow:hidden;
+  border:1px solid var(--tile-bg);border-radius:10px;background:var(--tile-bg);
+  box-shadow:none;color:var(--tile-ink);isolation:isolate
+}
+.dds-home #products .chairs-collection {--tile-bg:#f2d2c5;--tile-ink:#713b2c}
+.dds-home #products .sofas-collection {--tile-bg:#d2e3ed;--tile-ink:#284c65}
+.dds-home #products .tables-collection {--tile-bg:#f3e1b4;--tile-ink:#6e4e16}
+.dds-home #products .bookcases-collection {--tile-bg:#dfd8ef;--tile-ink:#53446e}
+.dds-home #products .cabinets-and-storage-collection {--tile-bg:#edd1de;--tile-ink:#70394f}
+.dds-home #products .light-fixtures-collection {--tile-bg:#cce7e2;--tile-ink:#245b55}
+.dds-home #products .decorative-details-collection {--tile-bg:#e8ded3;--tile-ink:#594e43}
+.dds-home #products .outdoor-furniture-collection {--tile-bg:#d8e8c9;--tile-ink:#345b33}
+.dds-home #products .format-link {
+  display:flex;flex-direction:column;flex:1;color:inherit;text-decoration:none;
+  min-width:0
+}
+.dds-home #products .format-title {
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  padding:18px 17px 0;min-height:80px
+}
+.dds-home #products .format-title > div {min-width:0}
+.dds-home #products .format-title h3 {
+  color:var(--tile-ink);font-size:clamp(20px,1.65vw,25px);
+  font-weight:750;line-height:1.12;letter-spacing:-.035em;margin:0 0 5px;
+  overflow-wrap:break-word
+}
+.dds-home #products .format-title span {
+  display:block;font-size:13px;line-height:1.25;color:#3e4943;font-weight:500
+}
+.dds-home #products .format-title b {font:22px/1.2 Arial,sans-serif;flex:none;color:var(--tile-ink)}
+.dds-home #products .format-link:is(:hover,:focus-visible) h3 {text-decoration:underline;text-underline-offset:4px}
+.dds-home #products .format-link:focus-visible {outline:3px solid var(--tile-ink);outline-offset:-4px}
+.dds-home #products .format-art {
+  display:flex;align-items:center;justify-content:center;aspect-ratio:3/2;
+  margin-top:auto;min-width:0;padding:2px 10px 12px;overflow:hidden
+}
+.dds-home #products .format-crop {
+  display:block;position:relative;overflow:hidden;flex:none;
+  width:var(--crop-width);aspect-ratio:var(--crop-ratio);
+  mix-blend-mode:multiply
+}
+.dds-home #products .format-cover {
+  display:block;position:absolute;left:var(--source-left);top:var(--source-top);
+  width:var(--source-width);max-width:none;height:auto
+}
+/* The original studio render has a neutral backdrop; soften its edges into the card. */
+.dds-home #products .cabinets-and-storage-collection .format-crop {
+  mask-image:linear-gradient(to right,transparent,black 5%,black 95%,transparent),linear-gradient(to bottom,transparent,black 5%,black 95%,transparent);
+  mask-composite:intersect
+}
+@media (min-width:1000px) and (max-width:1160px) {
+  .dds-home #products .format-title {padding:14px 12px 0;min-height:83px;gap:6px}
+  .dds-home #products .format-title h3 {font-size:19px}
+}
+@media (max-width:760px) {
+  .dds-home #products:has(.format-card) {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .dds-home #products .format-title {padding:14px 11px 0;gap:5px;min-height:76px}
+  .dds-home #products .format-title h3 {font-size:clamp(18px,3.7vw,23px)}
+  .dds-home #products .format-title b {font-size:18px}
+}
+@media (max-width:580px) {
+  .dds-home #products .format-title {padding:11px 10px 0;min-height:71px}
+  .dds-home #products .format-title h3 {font-size:clamp(16px,4.3vw,20px)}
+  .dds-home #products .format-title span {font-size:12px}
+  .dds-home #products .format-title b {display:none}
+  .dds-home #products .format-art {padding:0 5px 9px}
+}
+
 .shop-assurance {display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;justify-content:space-between;margin-top:14px;color:#425149;font-size:14px}
 .shop-assurance a {display:inline-flex;min-height:38px;align-items:center;color:var(--teal);font-weight:650}
 .shop-deliveries {border-radius:8px;margin-top:10px}
@@ -93,16 +160,8 @@
   .dds-home #filters .categories {justify-content:space-between}
   .dds-home #filters .categories button {flex:auto}
 }
-@media(min-width:1000px) and (max-width:1160px) {
-  .dds-home #products .format-title {padding:12px 10px;min-height:90px}
-  .dds-home #products .format-title h3 {font-size:18px}
-  .dds-home #products .format-views summary {padding-inline:9px;gap:4px;font-size:12px}
-  .dds-home #products .format-title b {width:29px;height:29px;font-size:18px}
-}
 @media(max-width:999px) {
   .dds-home #products:has(.format-card) {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .dds-home #products .format-title h3 {font-size:24px}
-  .dds-home #products .format-title {min-height:0}
 }
 @media(max-width:1100px) {
   #featured-products .product {display:flex;flex-direction:column}
@@ -134,9 +193,6 @@
   .dds-home #shop .shop-heading {justify-content:space-between;gap:4px}
   .dds-home #shop {padding-block:18px}
   .dds-home #filters .filtertools select {max-width:100%}
-  .dds-home #products .format-card {grid-column:auto}
-  .dds-home #products .format-title h3 {font-size:21px}
-  .dds-home #products .format-title {min-height:88px}
   .dds-home .shop-assurance {font-size:13px;line-height:1.5}
   .shop-assurance a {min-height:0}
   .shop-assurance>a {min-height:40px}
@@ -162,18 +218,6 @@
   .hero-shop-head h2 {margin:8px 0 10px;font-size:16px}
   .dds-home .hero .hero-shop {padding-top:2px}
   .dds-home .hero .hero-inner {padding-bottom:0}
-}
-/* Keep all collection cards two-up on phones, including narrow screens. */
-@media(max-width:580px) {
-  .dds-home #products:has(.format-card) {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .dds-home #products .format-card {grid-column:auto;min-width:0}
-  .dds-home #products .format-title {min-height:84px;padding:10px 9px;gap:4px}
-  .dds-home #products .format-title > div {min-width:0}
-  .dds-home #products .format-title h3 {font-size:clamp(16px,4.3vw,20px);line-height:1.12;overflow-wrap:anywhere}
-  .dds-home #products .format-title span {font-size:12px;line-height:1.25;display:block}
-  .dds-home #products .format-title b {width:25px;height:25px;font-size:17px}
-  .dds-home #products .format-views summary {position:relative;display:block;min-height:44px;padding:8px 24px 8px 9px;font-size:12px;line-height:1.35}
-  .dds-home #products .format-views summary::after {position:absolute;right:8px;top:50%;transform:translateY(-50%);line-height:1}
 }
 @media(max-width:360px) {
   .hero-categories a {font-size:13px;padding:5px 6px}

@@ -2201,27 +2201,30 @@ function previewAlt(p,tile=false){
  }
 }
 function collectionCards(groups){
+ // Crop the existing public model views rather than generating replacement furniture.
+ // The crop rectangles use source-image pixels (x, y, width, height).
  const covers={
-  chairs:['Chairs','Furniture','individual chair','Chestnut Chesterfield armchair'],
-  sofas:['Sofas','Furniture','individual sofa','Cement track arm loveseat'],
-  tables:['Tables','Furniture','individual table','Black pedestal dining table'],
-  bookcases:['Bookcases','Furniture','design','Double-sided walnut bookcase'],
-  'cabinets-and-storage':['Cabinets &amp; Storage','Furniture','storage piece','Wave front walnut credenza'],
-  'light-fixtures':['Light Fixtures','Lighting','design','Bronze mission wall sconce'],
-  'decorative-details':['Decorative Details','Architecture &amp; Ornament','decorative asset','Double scroll corbel'],
-  'outdoor-furniture':['Outdoor Furniture','Furniture','design','Diamond-back eucalyptus armchair']
+  chairs:['Chairs','individual chair','Chestnut Chesterfield armchair','workflow-chairs.webp',960,366,560,36,390,290],
+  sofas:['Sofas','individual sofa','Cement track arm loveseat','workflow-sofas.webp',960,366,560,45,390,270],
+  tables:['Tables','individual table','Black pedestal dining table','workflow-tables.webp',960,366,565,10,390,345],
+  bookcases:['Bookcases','design','Geometric half-moon bookcase pair','geometric-half-moon-bookcase-set-672x560.webp',672,560,20,106,384,380],
+  'cabinets-and-storage':['Cabinets &amp; Storage','storage piece','Wave front walnut credenza','workflow-cabinets-and-storage.webp',960,366,570,79,376,206],
+  'light-fixtures':['Light Fixtures','design','Bronze mission wall sconce','workflow-light-fixtures.webp',960,366,600,10,315,350],
+  'decorative-details':['Decorative Details','decorative asset','Double scroll corbel','workflow-decorative-details.webp',960,366,603,8,310,350],
+  'outdoor-furniture':['Outdoor Furniture','design','Antique bronze outdoor dining table and matching chairs','antique-bronze-patio-dining-set-672x538.webp',672,538,28,105,413,355]
  };
  return groups.map(({id,items},index)=>{
-  const [title,category,noun,subject]=covers[id];
+  const [title,noun,subject,source,sw,sh,x,y,w,h]=covers[id];
   const count=items.length+' '+noun+(items.length===1?'':'s');
+  const cropStyle='--crop-ratio:'+w+'/'+h+';--crop-width:'+Math.min(94,93*w/h/1.5).toFixed(3)+'%;--source-width:'+(sw/w*100).toFixed(4)+'%;--source-left:'+(-x/w*100).toFixed(4)+'%;--source-top:'+(-y/h*100).toFixed(4)+'%';
   return `<article class="product format-card ${id}-collection">
    <a class="format-link" href="/${id}" aria-label="Browse ${title} collection, ${count}">
-    <img class="format-cover" width="960" height="640" loading="${index<4?'eager':'lazy'}" decoding="async" src="/preview/tiles/workflow-split-${id}.webp" alt="${subject} illustrated in lime wireframe and a full-color render">
     <div class="format-title"><div><h3>${title}</h3><span>${count}</span></div><b aria-hidden="true">→</b></div>
+    <div class="format-art"><span class="format-crop" style="${cropStyle}">
+     <img class="format-cover" width="${sw}" height="${sh}" loading="${index<4?'eager':'lazy'}" decoding="async" src="/preview/tiles/${source}" alt="${subject}, full-color model preview">
+    </span></div>
    </a>
-   <details class="format-views"><summary aria-label="Compare file views for ${subject}">Drafting <span>→</span> PNG <span>→</span> 3D model</summary>
-    <img width="960" height="366" loading="lazy" decoding="async" src="/preview/tiles/workflow-${id}.webp" alt="${subject} as a CAD drawing, PNG elevation and angled 3D model">
-   </details></article>`;
+  </article>`;
  }).join('');
 }
 const collectionStyle=`<style>
@@ -2231,23 +2234,6 @@ const collectionStyle=`<style>
 .website-share .share-confirmation,.website-share[data-copied="true"] .share-symbol{display:none}
 .website-share[data-copied="true"] .share-confirmation{display:block}
 @media(max-width:760px){.nav-actions{grid-column:2;grid-row:1;gap:6px}.website-share{width:42px;height:42px}}
-#products .format-card{background:#06392f;color:#fff9ed;border:0;border-radius:12px;align-self:start}
-.format-card img{display:block;width:100%;height:auto}
-.format-link{display:block;color:inherit;text-decoration:none}
-.format-title{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 20px 16px}
-#products .format-title h3{font-size:clamp(22px,2.15vw,33px);font-weight:750;letter-spacing:-.045em;line-height:1.06;margin:0 0 6px;color:#fff9ed}
-.format-title span{font-size:14px;color:#d7e6dd}
-.format-title b{background:#ddf659;color:#06392f;border-radius:50%;width:42px;height:42px;flex:none;display:grid;place-items:center;font:26px/1 Arial,sans-serif}
-.format-link:hover b,.format-link:focus-visible b{background:#fff9ed}
-.format-views summary{cursor:pointer;display:flex;align-items:center;gap:9px;min-height:46px;border-top:1px solid #ffffff38;padding:8px 20px;list-style:none;font-size:13px;font-weight:600}
-.format-views summary::-webkit-details-marker{display:none}
-.format-views summary span,.format-views summary:after{color:#ddf659}
-.format-views summary:after{content:'+';font-size:20px;margin-left:auto}
-.format-views[open] summary:after{content:'−'}
-.format-views summary:hover{background:#114a40}
-.format-views img{background:white;padding:10px}
-.format-card :is(summary,a):focus-visible{outline:3px solid #ddf659;outline-offset:-4px}
-@media(max-width:760px){#products .format-card{grid-column:1/-1}}
 .collection-page #bundles,.collection-page #about,.collection-page .categories{display:none}
 .collection-page #shop{padding-top:28px;min-height:62vh}
 .collection-page .collection-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;color:var(--teal);margin:0 0 18px}
@@ -3314,7 +3300,7 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
    .replace('<div class="section-head"><h2>Shop collections</h2><span id="count" aria-live="polite"></span></div>',
     ()=>`<div class="section-head shop-heading"><h2>Shop collections</h2><span id="count" aria-live="polite">${homeGroups.length} collections</span></div>`)
    .replace('<div class="grid" id="products"></div>',grid=>grid+
-    `<div class="shop-assurance"><span>${importPromise} ${licenceLink}</span><a href="#reading-room">See the reading room →</a></div><!--delivery-total-->`)
+    `<div class="shop-assurance"><span>${importPromise} ${licenceLink}</span><a href="#reading-room">See the CAD, PNG &amp; 3D workflow →</a></div><!--delivery-total-->`)
    .replace("$('products').innerHTML=displayCount?collectionCards(grouped.groups)+list.map(p=>",
      "const browsing=grouped.groups.length>0;const productCards=list.map(p=>")
    .replace('${fileCards[p.id]||""}<div class="card-actions">',()=>
@@ -4572,7 +4558,7 @@ const card=renderCover([{id:'chairs',items:chairs}]);
 assert(card.includes('href="/chairs"')&&card.includes(chairs.length+' individual chairs'));
 const largerCard=renderCover([{id:'chairs',items:[...chairs,{id:'new-chair'}]}]);
 assert(largerCard.includes((chairs.length+1)+' individual chairs'));
-assert.equal((largerCard.match(/<img /g)||[]).length,2);
+assert.equal((largerCard.match(/<img /g)||[]).length,1);
 assert(testHomeHtml.includes('const collectionPage="";'));
 assert(!testHomeHtml.includes('<nav class="collection-nav"'));
 assert.equal(productRoom({name:'Patio Dining Chair'}),'Outdoor');
@@ -4708,13 +4694,12 @@ const tableCard=renderCover([{id:'tables',items:tables}]);
 assert(tableCard.includes('href="/tables"')&&!tableCard.includes('data-add'));
 for(const html of [card,sofaCard,tableCard,bookcaseCard,storageCard,fixtureCard,decorativeCard,outdoorCard]){
  const slug=html.match(/href="\/([a-z-]+)"/)[1];
- const url='/preview/tiles/workflow-'+slug+'.webp';
- assert(html.includes('src="'+url+'"')&&tileAssets.has(url));
- const cover='/preview/tiles/workflow-split-'+slug+'.webp';
- assert(html.includes(cover)&&tileAssets.has(cover));
- assert.equal((html.match(/<img /g)||[]).length,2);
- assert(html.includes('CAD drawing, PNG elevation and angled 3D model'));
- assert(!html.includes('data-add'));
+ const url=html.match(/src="(\/preview\/tiles\/[^"]+\.webp)"/)[1];
+ assert(tileAssets.has(url),slug+' collection preview missing');
+ assert.equal((html.match(/<img /g)||[]).length,1);
+ assert(html.includes('full-color model preview'));
+ assert(html.indexOf('<h3>')<html.indexOf('<img '));
+ assert(!html.includes('workflow-split-')&&!html.includes('format-views')&&!html.includes('data-add'));
 }
 assert.equal(previewAlt(LYNCOHOME),'Walnut Lift-Top Coffee Table, views with the top open and closed');
 assert(testHomeHtml.includes('function previewAlt('));
