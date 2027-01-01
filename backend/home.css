@@ -14,7 +14,8 @@
 }
 .hero-price {font-size:16px;margin:10px 0 0;font-weight:600;line-height:1.4}
 .hero-price strong {color:var(--gold);font-size:1.12em}
-.hero-links {display:flex;gap:12px;align-self:start;grid-row:2;grid-column:1}
+.hero-links {display:grid;grid-template-columns:auto auto;gap:12px;place-self:start;grid-row:2;grid-column:1}
+.hero-links .hero-request {grid-column:1/-1}
 .dds-home .hero-links .btn {min-height:46px;font-size:15px;text-align:center;line-height:1.15}
 .hero-links .btn.outline {border-color:#ffffff82;color:var(--paper)}
 .hero-links a:focus-visible,.hero-shop a:focus-visible {outline:3px solid var(--gold);outline-offset:3px}
@@ -189,7 +190,7 @@
 @media(max-width:760px) {
   .dds-home .hero .hero-inner {gap:14px;padding-block:18px 12px}
   .dds-home .hero-copy {align-self:center}
-  .hero-links {grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-links {grid-column:1/-1;justify-self:stretch;grid-template-columns:repeat(2,minmax(0,1fr))}
   .dds-home .hero .dds-film {grid-row:1;grid-column:2}
   .hero-shop {margin-top:0;padding-top:4px}
   .hero-shop-head h2 {font-size:15px}

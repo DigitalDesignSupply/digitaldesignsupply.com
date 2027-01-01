@@ -2909,6 +2909,7 @@ function homeHero(){
   <div class="hero-links">
    <a href="#shop" class="btn">Shop Collections <span aria-hidden="true">↓</span></a>
    <a href="#try-armchair" class="btn outline">Try a Free Sample</a>
+   <a href="/custom-request" class="btn outline hero-request">Request a Custom Item <span aria-hidden="true">→</span></a>
   </div>
   ${homeCategories()}
  </div></section>`;
@@ -2957,7 +2958,6 @@ function homeCategories(){
    <h2 id="category-title">Shop by category</h2>
    <div class="hero-more">
     <a href="#bundles">Shop bundles <span aria-hidden="true">→</span></a>
-    <a href="/custom-request">Request a custom item <span aria-hidden="true">→</span></a>
    </div>
   </div>
   <nav class="hero-categories" aria-labelledby="category-title">${links.join('')}</nav>
@@ -3760,7 +3760,9 @@ for(const html of [testHomeHtml,...seoCollections.map(c=>storefront(c.path.slice
  if(html.includes('id="modal"'))assert(html.includes(homeLink+'<div id="modalContent">'));
 }
 const homeHero=testHomeHtml.match(/<section class="hero">[\s\S]*?<\/section>/)[0];
-assert(homeHero.includes('Try a Free Sample')&&homeHero.includes('Shop Collections'));
+const heroLinks=homeHero.match(/<div class="hero-links">([\s\S]*?)<\/div>/)[1];
+assert.deepEqual([...heroLinks.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),['#shop','#try-armchair','/custom-request']);
+assert(heroLinks.includes('Shop Collections')&&heroLinks.includes('Try a Free Sample')&&heroLinks.includes('Request a Custom Item'));
 const categoryNav=homeHero.match(/<nav class="hero-categories"[^>]*>([\s\S]*?)<\/nav>/)[1];
 assert.deepEqual([...categoryNav.matchAll(/<a href="([^"]+)">/g)].map(m=>m[1]),seoCollections.map(c=>c.path));
 for(const {path,heading} of seoCollections){
