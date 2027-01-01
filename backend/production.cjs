@@ -739,6 +739,15 @@ footer.footer .footer-links a{color:var(--paper)}
 .studio-profiles a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--teal);border-radius:var(--radius);color:var(--teal);font-size:14px;font-weight:650;text-decoration:none}
 .studio-profiles a:is(:hover,:focus-visible){background:var(--teal);color:var(--paper)}
 .studio-profiles a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.armchair-offer{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;align-items:center;margin:0 0 16px;padding:12px 16px;background:var(--paper);border-left:3px solid var(--teal);font-size:14px;line-height:1.5;color:var(--ink)}
+.armchair-copy strong{display:block;font-size:18px;margin-bottom:6px}
+.armchair-copy [role=status]+div{margin-top:10px}
+.armchair-offer figure{margin:0;min-width:0}
+.armchair-offer img{display:block;width:100%;height:auto}
+.armchair-offer figcaption{display:grid;grid-template-columns:repeat(3,1fr);font-weight:700;font-size:clamp(12px,1.2vw,14px);text-align:center}
+.armchair-offer small{display:block;font-weight:400;font-size:12px}
+@media(max-width:780px){.armchair-offer{grid-template-columns:1fr;padding:12px}.armchair-offer figure{width:100%;max-width:480px;justify-self:center}}
+.armchair-offer a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .section-head.shop-heading{align-items:center;flex-wrap:wrap;gap:8px 16px}
 .shop-heading p{display:flex;flex:1 1 480px;align-items:center;justify-content:center;gap:0 16px;margin:0;color:var(--ink);font-size:14px;line-height:1.45;text-wrap:balance}
 .shop-heading a.licence-link{flex-shrink:0}
@@ -1096,6 +1105,29 @@ function analyticsBrowser(campaigns,normalize,referrerCategory,products,guidePat
   const items=ids.filter(key=>Object.hasOwn(products,key)).map(key=>({item_id:key,item_name:products[key][0],price:products[key][1]/100,quantity:1}));
   if(items.length)emit(name,{currency:'USD',value:items.reduce((n,p)=>n+Math.round(p.price*100),0)/100,items,...extra});
  }
+ // Keep the native download for browsers without JS. Count only a complete response.
+ const sampleLink=document.getElementById('armchair-download');
+ if(sampleLink&&typeof URL.createObjectURL==='function')sampleLink.addEventListener('click',async e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  if(sampleLink.hasAttribute('aria-busy'))return;
+  const status=sampleLink.closest('aside').querySelector('[role=status]');
+  sampleLink.setAttribute('aria-busy','true');
+  status.textContent='Downloading…';
+  try{
+   const response=await fetch(sampleLink.href);
+   if(!response.ok||response.headers.get('content-type')!=='application/zip')throw Error();
+   const blob=await response.blob();
+   if(!blob.size||blob.size!==Number(response.headers.get('content-length')))throw Error();
+   const a=document.createElement('a');
+   a.href=URL.createObjectURL(blob);a.download=sampleLink.download;
+   document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+   status.textContent='';
+   try{emit('file_download',{file_name:a.download,file_extension:'zip'})}catch{}
+  }catch{status.textContent='The download didn’t finish. Please try again.'}
+  finally{sampleLink.removeAttribute('aria-busy')}
+ });
  window.ddsCheckout=ids=>commerce('begin_checkout',ids);
 
  let queue=Promise.resolve();
@@ -1340,6 +1372,10 @@ for(const filename of fs.readdirSync(path.join(__dirname,'cards'))){
 // Build the responsive image list once, without an image codec on the server.
 const tileCollections=new Set(['chairs','sofas','tables','bookcases','light-fixtures','outdoor-furniture']);
 const tileAssets=new Map(),tileVariants=new Map();
+{
+ const bytes=fs.readFileSync(path.join(__dirname,'armchair-formats.webp'));
+ tileAssets.set('/preview/armchair-formats.webp',{bytes,status:'HIT',etag:'"'+crypto.createHash('sha256').update(bytes).digest('hex')+'"'});
+}
 for(const filename of fs.readdirSync(path.join(__dirname,'tiles'))){
  const match=/^([a-z0-9-]+)-(\d+)x(\d+)\.webp$/.exec(filename);
  if(!match)continue;
@@ -3192,6 +3228,23 @@ const catalogueFiles=new Map([
  ['/llms.txt',catalogueFile('text/plain',llmsText())]
 ]);
 
+// Only this separate ZIP is public. Never resolve a customer-supplied product or file ID.
+const armchairFile=Object.freeze({file:'id:PVbe0j3d8MEAAAAAAAA_tw',filename:'Caramel_Armchair_Sample.zip',size:13254561});
+const armchairPath='/samples/'+armchairFile.filename;
+const armchairOffer=`<aside class="armchair-offer" aria-label="Free armchair pack">
+ <div class="armchair-copy">
+  <strong>${CARAMEL_LISTING.name}</strong>
+  <div>Not sure yet? <a id="armchair-download" href="${armchairPath}" download="${armchairFile.filename}">Download a free sample pack first.</a></div>
+  <div>Free ZIP (13.3 MB) · SketchUp model, transparent three-quarter PNG and a DXF with four views.</div>
+  <span role="status"></span>
+  <div><a href="${productPath(CARAMEL_LISTING)}">View the full pack · $2.99</a></div>
+  <div>Adds Blender, FBX, textured OBJ, STL, 3MF and four more PNG views.</div>
+ </div>
+ <figure>
+  <img width="1800" height="600" loading="lazy" src="/preview/armchair-formats.webp" alt="The same chair as a front elevation from the DXF, an untextured STL mesh and a Blender render with caramel upholstery and walnut-stained wood.">
+  <figcaption><span>CAD · DXF<small>Free + full</small></span><span>STL · 3D print<small>Full pack</small></span><span>Blender<small>Full pack</small></span></figcaption>
+ </figure>
+</aside>`;
 function storefront(collection='',productId=null,canCheckout=enabled()){
  const items=collection?publicListings.filter(p=>inCollection(p,collection)):[];
  const useTiles=tileCollections.has(collection);
@@ -3242,7 +3295,7 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
  if(!collection){
   raw=raw.replace('<h1>Build worlds. <em>Down to the detail.</em></h1>','<h1>From first concept <em>to final drawing.</em></h1>')
    .replace('<div class="section-head"><h2>Shop collections</h2><span id="count" aria-live="polite"></span></div>',
-    ()=>'<div class="section-head shop-heading"><h2>Shop collections</h2><p><strong>'+importPromise+'</strong> '+licenceLink+'</p><span id="count" aria-live="polite">'+homeGroups.length+' '+(homeGroups.length===1?'collection':'collections')+'</span></div>'+shopCounts(homeGroups))
+    ()=>'<div class="section-head shop-heading"><h2>Shop collections</h2><p><strong>'+importPromise+'</strong> '+licenceLink+'</p><span id="count" aria-live="polite">'+homeGroups.length+' '+(homeGroups.length===1?'collection':'collections')+'</span></div>'+armchairOffer+shopCounts(homeGroups))
    .replace('<p class="tagline">Digital design assets created by designers, for designers.</p>','<p class="tagline">Digital Design Supply is a library of 3D models, transparent images and CAD drawings created by designers, for designers.</p>')
    .replace('Patterns, textures, ornament and architecture for scenic, production and visual design.','Our coordinated digital assets support the entire design process, from the first idea to the final documentation.')
    .replace('</div></div></div></section>\n<section class="section" id="shop">','</div></div><!--home-promo--><p class="workflow-note"><span class="workflow-desktop">Our multi-format furniture packs bring these stages together. Included formats vary by product.</span><span class="workflow-mobile">Coordinated furniture packs. Formats vary by product.</span><a href="'+comparison.path+'">Compare DDS with 3dsky and TurboSquid <span aria-hidden="true">→</span></a></p></div></section>\n<section class="section" id="shop">')
@@ -3252,7 +3305,7 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
    .replace('<title>Digital Design Supply | Digital design assets created by designers, for designers.</title>','<title>Digital Design Supply | Design Assets from Concept to Drafting</title>')
    .replace('<meta name="description" content="Digital design assets created by designers, for designers.">','<meta name="description" content="Digital design assets created by designers, for designers. Coordinated 3D models, transparent images and CAD drawings support concept development, modeling, rendering and drafting.">');
  }else{
-  raw=raw.replace('<span id="count" aria-live="polite"></span></div><div class="filters"','<span id="count" aria-live="polite"></span></div><p class="collection-intro">'+seoEscape(definitions.collectionIntro(title,items,collectionDefinitions[collection]))+'</p><p class="collection-intro"><strong>'+importPromise+'</strong> We tested FBX and OBJ imports in Blender 4.3. '+licenceLink+'</p><div class="filters"');
+  raw=raw.replace('<span id="count" aria-live="polite"></span></div><div class="filters"','<span id="count" aria-live="polite"></span></div><p class="collection-intro">'+seoEscape(definitions.collectionIntro(title,items,collectionDefinitions[collection]))+'</p><p class="collection-intro"><strong>'+importPromise+'</strong> We tested FBX and OBJ imports in Blender 4.3. '+licenceLink+'</p>'+armchairOffer+'<div class="filters"');
  }
  const script='<script>catalog=SEED;bag=bag.filter(id=>catalog.some(p=>p.id===id&&p.active));save("sf-bag",bag);const originalCart=cart;cart=function(){originalCart();const b=$("checkout");if(b){b.textContent="Checkout";const p=b.parentElement.querySelector("p.muted");if(p)p.textContent="USD · digital downloads after verified checkout."}};$("cartBtn").onclick=cart;checkout=async function(){const msg=$("checkoutMessage"),b=$("checkout");b.disabled=true;try{window.ddsCheckout(bag)}catch{}try{const requestId=crypto.randomUUID();const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ids:bag,requestId,metrics:window.ddsAnalyticsAllowed?.()===true})});const d=await r.json();if(!r.ok)throw Error(d.error);location.assign(d.url)}catch(e){msg.textContent=e.message;b.disabled=false}};const owner=$("adminBtn");if(owner)owner.style.display="none";initFilters();render();</script>';
  raw=raw.replace(/<footer\b/i,()=>feedbackInvite+'<footer').replace(/function track\(type,id=''\)\{[^\n]+\}/,()=> 'function track(type,id=\'\'){if(window.sfAnalytics)window.sfAnalytics(type,id);else (window.sfPendingAnalytics=window.sfPendingAnalytics||[]).push([type,id])}').replace('</body>',script+'<script>('+productImageViewer.toString()+')();</script>'+analyticsNotice+'<script>'+analyticsScript()+'for(const a of (window.sfPendingAnalytics||[]))window.sfAnalytics(...a);delete window.sfPendingAnalytics;</script><script>('+installWebsiteShare.toString()+')();</script></body>');
@@ -3452,6 +3505,17 @@ if(!internalTraffic(req)&&heycatch.permitted(req,d.metrics))form.set('metadata[d
 const s=await call('POST','checkout/sessions',form,'sf-prod-'+hash(browser+':'+d.requestId+':'+d.ids.join(',')));
 if(!sessionItems(s,browser)||typeof s.url!=='string'||!s.url.startsWith('https://checkout.stripe.com/'))throw Error('Invalid checkout session');
 res.setHeader('Set-Cookie','sf_prod='+browser+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800');event((req.headers['user-agent']==='StudioSupply-Synthetic-Monitor/1.0'&&internalTraffic(req))?'synthetic_checkout_started':'checkout_started',{order:orderRef(s.id),amount:total(items),products:items.map(p=>p.id)});return json(res,200,{url:s.url})}
+if(u.pathname===armchairPath&&['GET','HEAD'].includes(req.method)){
+ stage='armchair sample';
+ const f=armchairFile;
+ const metadata={...headers,'X-Robots-Tag':'noindex','Content-Type':'application/zip',
+  'Content-Disposition':'attachment; filename="'+f.filename+'"','Content-Length':String(f.size)};
+ if(req.method==='HEAD'){res.writeHead(200,metadata);return res.end()}
+ const body=await download(f,await storage([f]));
+ res.writeHead(200,metadata);
+ await pipeline(Readable.fromWeb(body),res);
+ return;
+}
 if(u.pathname==='/free-sample')return json(res,410,{error:'This download is no longer available.'});
 
 if(req.method==='GET'&&u.pathname==='/checkout/return'){
@@ -3549,7 +3613,7 @@ assert.equal(analyticsDevice('Mozilla Windows NT'),'desktop');
 new (require('node:vm').Script)(analyticsScript());
 // Build each multi-megabyte page once for the startup assertions. The HTTP tests
 // below still exercise the real storefront handlers independently.
-const retiredOffer=/free[-_\s]+(?:digital[-_\s]+design[-_\s]+supply[-_\s]+)?(?:sample|example)|data-open="sample"|(?:products\/|social\/|[?&]product=)sample\b|ddsFreeDownload|sage damask|free Chesterfield sofa/i;
+const retiredOffer=/free(?! sample pack first[.])[-_\s]+(?:digital[-_\s]+design[-_\s]+supply[-_\s]+)?(?:sample|example)|data-open="sample"|(?:products\/|social\/|[?&]product=)sample\b|ddsFreeDownload|sage damask|free Chesterfield sofa/i;
 assert(!Object.hasOwn(CENTRAL_PREVIEWS,'sample'));
 assert(!fs.existsSync(path.join(__dirname,'..','social','sample.jpg')));
 assert.doesNotMatch(customerFilename(PRODUCTS.sample.files[0]),retiredOffer);
@@ -3617,7 +3681,7 @@ assert(seoSitemap().includes(storeDomain+'/custom-request</loc>'));
 assert(seoSitemap().includes(storeDomain+licence.path+'</loc>'));
 assert(seoSitemap().includes(storeDomain+changelog.path+'</loc>'));
 assert(analyticsScript().includes(JSON.stringify(changelog.path)));
-assert(testHomeHtml.includes('<h2>Shop collections</h2><p><strong>'+importPromise+'</strong> '+licenceLink+'</p><span id="count" aria-live="polite">'+homeGroups.length+' collections</span></div><div id="shop-counts">'));
+assert(testHomeHtml.includes('<h2>Shop collections</h2><p><strong>'+importPromise+'</strong> '+licenceLink+'</p><span id="count" aria-live="polite">'+homeGroups.length+' collections</span></div>'+armchairOffer+'<div id="shop-counts">'));
 const counts=testHomeHtml.split('id="shop-counts">')[1].split('<div class="filters"')[0];
 assert(counts.includes('<!--delivery-total-->'));
 assert(!testChairsHtml.includes('id="shop-counts"'));
@@ -3812,6 +3876,8 @@ assert.deepEqual(Object.keys(homeCards).filter(id=>homeCards[id].includes('model
 for(const {path,filter} of seoCollections){
  const html=storefront(path.slice(1));
  assertOpeningDefinition(path,html);
+ assert.equal(html.split(armchairOffer).length,2);
+ assert(html.indexOf(armchairOffer)<html.indexOf('<div class="filters"'));
  assert(html.includes('<p class="collection-intro"><strong>'+importPromise+'</strong> We tested FBX and OBJ imports in Blender 4.3. '+licenceLink+'</p>'));
  assert.match(html,/<select id="era" aria-describedby="period-note"[^>]*>.*?<\/select><\/div><p id="period-note">/);
  assert.equal(html.split('id="period-note"').length,2);
@@ -4697,7 +4763,7 @@ for(const item of browserListings.filter(p=>p.active)){
 assert.equal(checkoutForm(browser,items).get('line_items[1][price]'),items[1].price);
 const fake=async(m,p)=>p.startsWith('checkout/sessions?')?{data:[],has_more:false}:p==='account'?{id:ACCOUNT,charges_enabled:true}:p.startsWith('prices/')?(()=>{const x=Object.values(PRODUCTS).find(x=>x.price===p.slice(7));return{id:x.price,active:true,livemode:true,type:'one_time',unit_amount:x.amount,currency:'usd'}})():p.includes('/line_items')?lines:s;
 assert(await preflight(Object.values(PRODUCTS),fake,async()=>true));await assert.rejects(()=>preflight(items,async()=>({id:'wrong'}),async()=>true));assert(await verify(id,browser,fake));assert(!await verify(id,'b'.repeat(64),fake));
-const server=makeServer({configured:()=>true,enabled:()=>false,stripe:fake,checkFiles:async()=>true,openFile:async f=>{assert([...Object.values(SOFA_ART),CHAIR_PREVIEW,FLORAL_ARCHIVE_PREVIEW,WINGBACK_PREVIEW,CANE_PREVIEW,CLUB_PREVIEW,BENTWOOD_PREVIEW,BENTWOOD_REAR_PREVIEW,BENTWOOD_CAD_PREVIEW,...Object.values(CENTRAL_PREVIEWS)].includes(f));return new Response(Buffer.alloc(f.size,f===CHAIR_PREVIEW?11:f===WINGBACK_PREVIEW?33:22)).body}});await new Promise(r=>server.listen(0,'127.0.0.1',r));try{const base='http://127.0.0.1:'+server.address().port,headers={cookie:'sf_prod='+browser};assert.equal((await fetch(base+'/api/checkout',{method:'POST'})).status,503);assert.equal((await fetch(base+'/download?session_id='+id+'&file=0')).status,403);for(const [url,byte] of [[CANE_LISTING.image,22],[WINGBACK_LISTING.image,33],[CHAIR_LISTING.image,11],[FLORAL_ARCHIVE_LISTING.image,22],['/preview/amish-shaker-chair.jpg',11]]){
+const server=makeServer({configured:()=>true,enabled:()=>false,stripe:fake,checkFiles:async()=>true,openFile:async f=>{assert([armchairFile,...Object.values(SOFA_ART),CHAIR_PREVIEW,FLORAL_ARCHIVE_PREVIEW,WINGBACK_PREVIEW,CANE_PREVIEW,CLUB_PREVIEW,BENTWOOD_PREVIEW,BENTWOOD_REAR_PREVIEW,BENTWOOD_CAD_PREVIEW,...Object.values(CENTRAL_PREVIEWS)].includes(f));return new Response(Buffer.alloc(f.size,f===CHAIR_PREVIEW?11:f===WINGBACK_PREVIEW?33:22)).body}});await new Promise(r=>server.listen(0,'127.0.0.1',r));try{const base='http://127.0.0.1:'+server.address().port,headers={cookie:'sf_prod='+browser};assert.equal((await fetch(base+'/api/checkout',{method:'POST'})).status,503);assert.equal((await fetch(base+'/download?session_id='+id+'&file=0')).status,403);for(const [url,byte] of [[CANE_LISTING.image,22],[WINGBACK_LISTING.image,33],[CHAIR_LISTING.image,11],[FLORAL_ARCHIVE_LISTING.image,22],['/preview/amish-shaker-chair.jpg',11]]){
  const response=await fetch(base+url);
  assert.equal(response.status,200);
  assert.equal(new Uint8Array(await response.arrayBuffer())[0],byte);
@@ -4893,6 +4959,17 @@ for(const suffix of ['','/']){
  assert.equal(await head.text(),'');
 }
 assert(seoRobots().includes('Allow: /download$\nDisallow: /download\n'));
+const formatsPhoto=await fetch(base+'/preview/armchair-formats.webp');
+assert.equal(formatsPhoto.status,200);
+assert.equal(formatsPhoto.headers.get('content-type'),'image/webp');
+assert.equal(Buffer.from(await formatsPhoto.arrayBuffer()).toString('ascii',8,12),'WEBP');
+assert.equal(CARAMEL_LISTING.price,2.99);
+const armchairResponse=await fetch(base+armchairPath+'?file=1');
+assert.equal(armchairResponse.status,200);
+assert.equal(armchairResponse.headers.get('content-disposition'),'attachment; filename="'+armchairFile.filename+'"');
+assert.equal((await armchairResponse.arrayBuffer()).byteLength,armchairFile.size);
+assert.equal((await fetch(base+'/free-sample')).status,410);
+assert(!testHomeHtml.includes(armchairFile.file));
 const bareDownload=await fetch(base+'/download');assert.equal(bareDownload.status,403);assert.equal(bareDownload.headers.get('x-robots-tag'),'noindex, nofollow');
 const robotsResponse=await fetch(base+'/robots.txt');assert.equal(robotsResponse.status,200);assert((await robotsResponse.text()).includes('Sitemap: '+storeDomain+'/sitemap.xml'));
 for(const route of ['/products/antinomia-dining-table','/products/corvus-oval-dining-table','/3d-furniture','/set-design-assets','/landscape-design-assets','/cad-drafting-assets','/products/antique-bronze-patio-chair']){
