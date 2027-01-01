@@ -1,8 +1,8 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2027-01-01T23:17:07Z",
-      "digest": "505668cf7c73395f4b7a305e84c13739b6ed062459fef41db3a703f796ba80d2"
+      "lastmod": "2027-01-01T23:24:40Z",
+      "digest": "296ed09dda242b7b3cfec15f766c05a0c9269c57e8bd962a0a2b08e52575fd52"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
@@ -21,12 +21,12 @@
       "digest": "a13fc344097cc4b1efbccb5849aa3c941cdbaeccb422225800b92ae1abcc7b4d"
     },
     "/bookcases": {
-      "lastmod": "2027-01-01T21:27:02Z",
-      "digest": "b79b13e21c23325c2a025e1189d56bcd09016ac202d82576bba22ae008911a52"
+      "lastmod": "2027-01-01T23:24:40Z",
+      "digest": "ab4df87ab99a9e0177363ce7c5440b8af631ca0488141b26d4ad6e87bb68bf43"
     },
     "/cabinets-and-storage": {
-      "lastmod": "2027-01-01T23:12:11Z",
-      "digest": "0ab58bd6c3043ac1f141de60c5a5b985c89375a7a821ac157c2e9ead4e1dc0be"
+      "lastmod": "2027-01-01T23:24:40Z",
+      "digest": "eb9e7ccfe77c46dc9e014be2ef1c9fda80f6379747af86e76235edd03492c409"
     },
     "/light-fixtures": {
       "lastmod": "2027-01-01T02:20:30Z",
@@ -41,20 +41,20 @@
       "digest": "0e62f9955f2a1a1234951c8f77e7e16a32480bdfc609ab252fc41c935bfbcb32"
     },
     "/3d-furniture": {
-      "lastmod": "2027-01-01T23:12:11Z",
-      "digest": "c0c6c7732ec90ab9ac2a6c706e74850642860c91bbb6604eb2966bab8d5d4863"
+      "lastmod": "2027-01-01T23:24:40Z",
+      "digest": "118d5ad56afbc50f0040f77d662db1c92b2f48fdb051abfae43727cd4b37cba6"
     },
     "/set-design-assets": {
-      "lastmod": "2027-01-01T23:12:11Z",
-      "digest": "176092bf9d917d840ffdb2f26e2958f7b75dc2a7b1810ea0ac73a3070ff54a32"
+      "lastmod": "2027-01-01T23:24:40Z",
+      "digest": "d7f2d04d0dbeead967f4026f663571cff7840e23fc86039566176e133ca8ac7f"
     },
     "/landscape-design-assets": {
       "lastmod": "2027-01-01T00:51:23Z",
       "digest": "b6a1c0cc126b5a563dd8f694526425eceb7e9ebf0e6e42415ddc0a8f39841d29"
     },
     "/cad-drafting-assets": {
-      "lastmod": "2027-01-01T23:12:11Z",
-      "digest": "6438b9bf7b148e0d75fc450c21f019c7982615cc95d9dbe6ece07da75f31c06c"
+      "lastmod": "2027-01-01T23:24:40Z",
+      "digest": "719d4679b05cd68cb98d4c7eadf0080271db18e112de66e4a77d4d8a554c2fe5"
     },
     "/compare-3d-furniture": {
       "lastmod": "2026-12-29T14:26:02Z",
@@ -81,8 +81,8 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2027-01-01T23:12:11Z",
-      "digest": "5b3c2804c6149c19c7f23344556b926b80d95e22a44df793be6ce434fd59877d"
+      "lastmod": "2027-01-01T23:24:40Z",
+      "digest": "1c3e480b463b99fe60bc5610454d24d1db717ca93800a9505d85dc2d01132241"
     },
     "/products/textured-black-gooseneck-wall-sconce": {
       "lastmod": "2027-01-01T00:51:23Z",
@@ -180,6 +180,10 @@
       "lastmod": "2027-01-01T00:29:08Z",
       "digest": "07f0eb81fefd4f160891be174a2025a66dc1a9625e1ee03fc05982880f20839d"
     },
+    "/products/black-steel-and-pine-storage-bundle": {
+      "lastmod": "2027-01-01T23:24:40Z",
+      "digest": "8a5b6d4472ab4896ecef4296fe81e201d22f4bc4ca6d3bb22973aac5ee84bbb7"
+    },
     "/products/eucalyptus-outdoor-dining-seating-set": {
       "lastmod": "2026-12-30T17:41:08Z",
       "digest": "1b0635213f01b098cac238426ffa3e38f108a8365c1ed3801a6a014c265d9989"
@@ -249,12 +253,12 @@
       "digest": "8846509141fbf37cd0760dc3858dbf08923ce96056b7d9e8f912fce79b0e1060"
     },
     "/products/black-steel-and-pine-bookcase": {
-      "lastmod": "2027-01-01T21:11:20Z",
-      "digest": "7802256256e3e7577441294753dd39f75de2144cad71a0cad95b3a7306fd79bf"
+      "lastmod": "2027-01-01T23:24:40Z",
+      "digest": "92f645e4bb3eec8e419f72b85b4c48457dd21e5fce387ac47a899ea60e3443c8"
     },
     "/products/narrow-black-steel-and-pine-bookcase": {
-      "lastmod": "2027-01-01T21:27:02Z",
-      "digest": "1a7f978e6ce657c2685ce199505a85fcf71f1ab9e06e12dea9a39b1572a210bf"
+      "lastmod": "2027-01-01T23:24:40Z",
+      "digest": "e762b4554e90a666d641113bf42963f22981e77c14f0df23d824e578d53f1b4f"
     },
     "/products/rectangular-slatted-eucalyptus-outdoor-dining-table": {
       "lastmod": "2026-12-30T17:41:08Z",
@@ -273,12 +277,12 @@
       "digest": "b245d19556b9f9f58a1719d4df4af6c7f2c322475f9c3e2fb516f464a13e0bba"
     },
     "/products/black-steel-and-pine-media-console": {
-      "lastmod": "2027-01-01T21:52:09Z",
-      "digest": "42e61709dfb841cc7849e0892103ebd47a939ba70f890b71cbe8e927b560fe3d"
+      "lastmod": "2027-01-01T23:24:40Z",
+      "digest": "52fddef7f485b2dc27e58efd46c1610d1d2e6bf7d31498e78ca404975db66168"
     },
     "/products/black-steel-and-pine-tv-console-with-shelving": {
-      "lastmod": "2027-01-01T23:12:11Z",
-      "digest": "b726321ef2038dbcbc7e2a1e4f1a631686e0e2a4e1eb0f15ea29b5b279772926"
+      "lastmod": "2027-01-01T23:24:40Z",
+      "digest": "e4af3cf21ef87689a7237baaf22603f40c9e2789197aeacd8d106e1361f95767"
     },
     "/products/ash-tapered-dining-table-200cm": {
       "lastmod": "2027-01-01T00:29:08Z",
