@@ -1,8 +1,8 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2027-01-01T02:27:03Z",
-      "digest": "77068ec91656f01bbea5afdd1ab9f2b6031b5725b1a60a1990209b932648c3fd"
+      "lastmod": "2027-01-01T02:35:22Z",
+      "digest": "425049eb98c315e47831d9819b1389d805ce112a0b00b604a31cbb4da15fb6cf"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
@@ -23,6 +23,10 @@
     "/bookcases": {
       "lastmod": "2027-01-01T02:20:30Z",
       "digest": "00c7114b25af410229d2c926cceaf2dec1e3eb730b42e8cf1c028dc149a36d45"
+    },
+    "/cabinets-and-storage": {
+      "lastmod": "2027-01-01T02:35:22Z",
+      "digest": "08e2fa5f7911662366f84955e521d3552d4b1132ec5bb6b6f62b9a58ee8406ed"
     },
     "/light-fixtures": {
       "lastmod": "2027-01-01T02:20:30Z",
@@ -77,8 +81,8 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2027-01-01T02:27:03Z",
-      "digest": "a3b66622b860ab181577a9825a551cf29a940c1dcd3515557c70e5755d0329ad"
+      "lastmod": "2027-01-01T02:35:22Z",
+      "digest": "f54fb48403d6cbb9460003e634009e8a2988277f327f61f2694b0e3e79561895"
     },
     "/products/textured-black-gooseneck-wall-sconce": {
       "lastmod": "2027-01-01T00:51:23Z",
@@ -253,12 +257,12 @@
       "digest": "05b4fdc0a80cc9af576ff1e9f51bb41d25bf1569d51781bfae8d1ffe01455877"
     },
     "/products/wave-front-walnut-credenza-71": {
-      "lastmod": "2027-01-01T01:17:43Z",
-      "digest": "013f0a7bed6262b4e12f4d1ed298b434634dfe75bd055251c402fb15b3b92cb5"
+      "lastmod": "2027-01-01T02:35:22Z",
+      "digest": "b1031b6ef0196827733a58fee3732fc536e02628e9e5ff36d5ad797d65bf68e0"
     },
     "/products/carved-mango-wood-media-console-82": {
-      "lastmod": "2027-01-01T00:36:14Z",
-      "digest": "55c89c1592e28e1580b3160094883edc9f4bf49b5c7290d8805aa867073a0163"
+      "lastmod": "2027-01-01T02:35:22Z",
+      "digest": "b245d19556b9f9f58a1719d4df4af6c7f2c322475f9c3e2fb516f464a13e0bba"
     },
     "/products/ash-tapered-dining-table-200cm": {
       "lastmod": "2027-01-01T00:29:08Z",
