@@ -2985,7 +2985,7 @@ function homeHero(){
  return `<section class="hero"><div class="shell hero-inner">
   <div class="hero-copy">
    <h1>From first concept <em>to final drawing.</em></h1>
-   <p class="tagline">Digital Design Supply is a shop built by a scenic designer. Some sites charge extra for different file formats. Here, one low price gets you every format listed for the item.</p>
+   <p class="tagline">Digital Design Supply is a shop built by a designer for designers. Other sites charge extra for different file formats. Here, one price gets you every format listed for a real item you can send directly to clients.</p>
    <p class="hero-price">Individual furniture packs from <strong>$${start.toFixed(2)}</strong></p>
   </div>
   <!--home-promo-->
