@@ -1,8 +1,8 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2027-01-01T00:45:31Z",
-      "digest": "aed685b908559d0597899123078b66e4f6e30b1036cb541ef9802767071b3c35"
+      "lastmod": "2027-01-01T01:17:43Z",
+      "digest": "f4be52fb9fc3a8d085964c5f12914762821c770a72e97fbc4a95e7b06ec63fd4"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
@@ -37,20 +37,20 @@
       "digest": "94550c97aacb4d611ffd7f407d171902b953f085fbbd7f9417f043a404504124"
     },
     "/3d-furniture": {
-      "lastmod": "2027-01-01T00:51:23Z",
-      "digest": "c771befa124d588264aa82c43a5703bc3a73eceb65c9f05bb201acc438f2bdef"
+      "lastmod": "2027-01-01T01:17:43Z",
+      "digest": "04e81a9c2fbbc9d5c80de1752e00145b9cef1596febbee2685f68280a9de7e32"
     },
     "/set-design-assets": {
-      "lastmod": "2027-01-01T00:51:23Z",
-      "digest": "f13692006b13a5c2061ebd16f3ef69a246412b6b56c49d58add5e44acea1b489"
+      "lastmod": "2027-01-01T01:17:43Z",
+      "digest": "c1955730a7a5c12dceb50463026f92d7edd92dfad76c8ddf334b158805e2f2fb"
     },
     "/landscape-design-assets": {
       "lastmod": "2027-01-01T00:51:23Z",
       "digest": "b6a1c0cc126b5a563dd8f694526425eceb7e9ebf0e6e42415ddc0a8f39841d29"
     },
     "/cad-drafting-assets": {
-      "lastmod": "2027-01-01T00:51:23Z",
-      "digest": "616316309de1af528ce9cd9800ca1c7fa487b6d5462b2cb8ebd229849675f186"
+      "lastmod": "2027-01-01T01:17:43Z",
+      "digest": "c6b7f2f08498f48717f52532b0eae88dcee7ccb2a8fff9222876f66d6683db6a"
     },
     "/compare-3d-furniture": {
       "lastmod": "2026-12-29T14:26:02Z",
@@ -77,8 +77,8 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2027-01-01T00:45:31Z",
-      "digest": "631b59fcae7bd1ae244e56943a04296026ddab9bccae2854ca8d401e04a21687"
+      "lastmod": "2027-01-01T01:17:43Z",
+      "digest": "f4140b35e8d40e42a4ab14d70c1f6a1532193175b0ba4b419f41d06b1282bdd3"
     },
     "/products/textured-black-gooseneck-wall-sconce": {
       "lastmod": "2027-01-01T00:51:23Z",
@@ -215,6 +215,10 @@
     "/products/round-slatted-eucalyptus-outdoor-dining-table": {
       "lastmod": "2026-12-30T17:41:08Z",
       "digest": "05b4fdc0a80cc9af576ff1e9f51bb41d25bf1569d51781bfae8d1ffe01455877"
+    },
+    "/products/wave-front-walnut-credenza-71": {
+      "lastmod": "2027-01-01T01:17:43Z",
+      "digest": "013f0a7bed6262b4e12f4d1ed298b434634dfe75bd055251c402fb15b3b92cb5"
     },
     "/products/carved-mango-wood-media-console-82": {
       "lastmod": "2027-01-01T00:36:14Z",
