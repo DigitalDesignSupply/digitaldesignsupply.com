@@ -7,10 +7,24 @@ const path = require('node:path');
 const client = fs.readFileSync(path.join(__dirname, 'heycatch-client.mjs'), 'utf8');
 const digest = crypto.createHash('sha256').update(client).digest('base64');
 const scriptPolicy = "script-src 'self' https://esm.sh 'sha256-" + digest + "'; connect-src 'self' https://in.heycatch.ai";
-function head(req) {
+// Homepage only: leave third-party network work until the initial page load.
+const sdkImport = client.match(/^import \{ analytics \} from ('[^']+');/)[1];
+const deferredClient = client.replace(/^import \{ analytics \} from ('[^']+');/, '')
+  .replace('const off = analyticsOff();', "if (analyticsOff()) return;\nconst { analytics } = await import("+sdkImport+");\nconst off = analyticsOff();");
+const homepageClient = `async function startHeyCatch() {
+${deferredClient}
+}
+const start = () => {
+  const run = () => startHeyCatch().catch(() => {});
+  if ('requestIdleCallback' in window) window.requestIdleCallback(run, {timeout: 1000});
+  else setTimeout(run, 0);
+};
+if (document.readyState === 'complete') start();
+else window.addEventListener('load', start, {once: true});`;
+function head(req, {deferred = false} = {}) {
   const internal = /(?:^|;\s*)sf_internal=1(?:;|$)/.test(req?.headers?.cookie || '');
   return (internal ? '<meta name="dds-internal" content="1">' : '') +
-    '<script type="module">' + client + '</script>';
+    '<script type="module">' + (deferred ? homepageClient : client) + '</script>';
 }
 
 const platforms = { x:'x', f:'facebook', i:'instagram', r:'reddit', l:'linkedin',

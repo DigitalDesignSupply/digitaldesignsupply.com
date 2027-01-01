@@ -1046,6 +1046,7 @@ function coarseReferrer(raw){
 function analyticsDevice(ua){
  return /ipad|tablet|android(?!.*mobile)/i.test(ua)?'tablet':/iphone|ipod|android|mobile/i.test(ua)?'mobile':/windows|macintosh|x11|linux|cros/i.test(ua)?'desktop':'unknown';
 }
+const flushPendingAnalytics='for(const a of (window.sfPendingAnalytics||[]))window.sfAnalytics(...a);delete window.sfPendingAnalytics;';
 function analyticsScript(){
  const guidePaths=infoPages.map(g=>g.path);
  // Keep retired order records on the server, out of the public page source.
@@ -3296,11 +3297,12 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
  const items=collection?publicListings.filter(p=>inCollection(p,collection)):[];
  const useTiles=tileCollections.has(collection);
  const layoutKey=collection+':'+canCheckout;
- let raw=layoutCache.get(layoutKey);
+ const cacheLayout=useTiles||(!collection&&!productId)||process.argv.includes('--self-test');
+ let raw=cacheLayout?layoutCache.get(layoutKey):null;
  if(!raw){
  const title=seoCollections.find(g=>g.path==='/'+collection)?.heading||'';
  const singular=collection==='outdoor-furniture'?'outdoor furniture':collection==='cabinets-and-storage'?'storage furniture':title.toLowerCase().slice(0,-1);
- raw=(useTiles?furnitureTemplate:publicTemplate)
+ raw=(useTiles||!collection?furnitureTemplate:publicTemplate)
  .replace('<nav class="links" aria-label="Primary">',nav=>nav+homeLink+resourceLink.replace('nav dr-link','dr-link'))
  .replace('<div id="modalContent">',content=>homeLink+content)
  .replace('<a href="#about">About</a>',about=>about+compareLink)
@@ -3340,6 +3342,7 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
   raw=raw.replace('<body>','<body class="collection-page '+collection+'-page">').replace(/<section class="hero">[\s\S]*?<\/section>/,'').replace('<title>Digital Design Supply | Digital design assets created by designers, for designers.</title>','<title>'+seoEscape(title)+' | Digital Design Supply</title>').replace('<meta name="description" content="Digital design assets created by designers, for designers.">','<meta name="description" content="Shop individual digital ' +singular+' models, drafting views and 3D design assets at Digital Design Supply.">').replace('href="#" aria-label="Digital Design Supply home"','href="/" aria-label="Digital Design Supply home"').replace('<a href="#shop">Collections</a>','<a href="/#shop">Collections</a>').replace('<a href="#bundles">Bundles</a>','<a href="/#bundles">Bundles</a>').replace('<a href="#about">About</a>','<a href="/#about">About</a>').replace('<div class="section-head"><h2>Shop collections</h2>','<a class="collection-back" href="/#shop">← All collections</a><div class="section-head"><h1>'+seoEscape(title)+'</h1>').replaceAll('Search assets','Search '+seoEscape(title.toLowerCase()));
  }
  if(!collection){
+  raw=raw.replace('</head>','<script src="/analytics-page.js" defer></script></head>');
   // Keep individual search results and featured downloads on the same product template.
   raw=raw.replace('<body>','<body class="dds-home">')
    .replace(/<section class="hero">[\s\S]*?<\/section>/,homeHero)
@@ -3365,7 +3368,7 @@ $('products').innerHTML=displayCount?collectionCards(grouped.groups)+(browsing?'
   raw=raw.replace('<span id="count" aria-live="polite"></span></div><div class="filters"','<span id="count" aria-live="polite"></span></div><p class="collection-intro">'+seoEscape(definitions.collectionIntro(title,items,collectionDefinitions[collection]))+'</p><p class="collection-intro"><strong>'+importPromise+'</strong> We tested FBX and OBJ imports in Blender 4.3. '+licenceLink+'</p>'+armchairOffer+'<div class="filters"');
  }
  const script='<script>catalog=SEED;bag=bag.filter(id=>catalog.some(p=>p.id===id&&p.active));save("sf-bag",bag);const originalCart=cart;cart=function(){originalCart();const b=$("checkout");if(b){b.textContent="Checkout";const p=b.parentElement.querySelector("p.muted");if(p)p.textContent="USD · digital downloads after verified checkout."}};$("cartBtn").onclick=cart;checkout=async function(){const msg=$("checkoutMessage"),b=$("checkout");b.disabled=true;try{window.ddsCheckout(bag)}catch{}try{const requestId=crypto.randomUUID();const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ids:bag,requestId,metrics:window.ddsAnalyticsAllowed?.()===true})});const d=await r.json();if(!r.ok)throw Error(d.error);location.assign(d.url)}catch(e){msg.textContent=e.message;b.disabled=false}};const owner=$("adminBtn");if(owner)owner.style.display="none";initFilters();render();</script>';
- raw=raw.replace(/<footer\b/i,()=>feedbackInvite+'<footer').replace(/function track\(type,id=''\)\{[^\n]+\}/,()=> 'function track(type,id=\'\'){if(window.sfAnalytics)window.sfAnalytics(type,id);else (window.sfPendingAnalytics=window.sfPendingAnalytics||[]).push([type,id])}').replace('</body>',script+'<script>('+productImageViewer.toString()+')();</script>'+analyticsNotice+'<script>'+analyticsScript()+'for(const a of (window.sfPendingAnalytics||[]))window.sfAnalytics(...a);delete window.sfPendingAnalytics;</script><script>('+installWebsiteShare.toString()+')();</script></body>');
+ raw=raw.replace(/<footer\b/i,()=>feedbackInvite+'<footer').replace(/function track\(type,id=''\)\{[^\n]+\}/,()=> 'function track(type,id=\'\'){if(window.sfAnalytics)window.sfAnalytics(type,id);else (window.sfPendingAnalytics=window.sfPendingAnalytics||[]).push([type,id])}').replace('</body>',script+'<script>('+productImageViewer.toString()+')();</script>'+analyticsNotice+(collection?'<script>'+analyticsScript()+flushPendingAnalytics+'</script>':'')+'<script>('+installWebsiteShare.toString()+')();</script></body>');
  raw=raw.replace('</head>',()=>seoStyles+(collection?'':'<style>'+resources.css+'</style>')+(collection?'':'<meta name="google-site-verification" content="gWCZIO1Kxx2k1DbDAsIvuOODFqIVJ4X3ebeufmwTCG0">')+'</head>').replace('<section class="section bundle-section" id="bundles">',section=>(collection?seoDirectory(collection):homeSample()+'<!--reading-room-->')+section);
  raw=raw.replace('</head>',`<style>
 .search-wrap{position:relative;min-width:130px;grid-column:1/-1;grid-row:1}
@@ -3388,7 +3391,7 @@ $('products').innerHTML=displayCount?collectionCards(grouped.groups)+(browsing?'
  if(!canCheckout)raw=raw.replace(/(<div id="demoBanner"[^>]*>)[^<]*/,'$1Checkout is temporarily closed.');
  if(!collection||collection==='chairs'||collection==='outdoor-furniture')raw=raw.replace('</head>',()=>'<style>'+mobileShopStyle+'</style></head>');
  // Cache only the shared layout. Apply product-specific metadata below.
- if(useTiles||process.argv.includes('--self-test'))layoutCache.set(layoutKey,raw);
+ if(cacheLayout)layoutCache.set(layoutKey,raw);
  }
  // Keep existing share URLs and product-window behavior. Consolidate duplicate query URLs
  // into the permanent, server-rendered product page for search indexing.
@@ -3427,7 +3430,7 @@ if(u.pathname==='/download')res.setHeader('X-Robots-Tag','noindex, nofollow');
 const nextStore=storefrontRedirect(req,u);
 const shortLink=(req.method==='GET'||req.method==='HEAD')&&heycatch.redirect(u.pathname);
 if(shortLink){res.writeHead(302,{...headers,Location:shortLink});return res.end()}
-const withAnalytics=html=>html.replace('</head>',()=>heycatch.head(req)+'</head>');
+const withAnalytics=html=>html.replace('</head>',()=>heycatch.head(req,{deferred:u.pathname==='/'})+'</head>');
 if(nextStore){res.writeHead(302,{...headers,Location:nextStore});return res.end()}
 if(u.pathname.startsWith('/promo/')&&await promo.serve(req,res,u.pathname,headers))return;
 if(['GET','HEAD'].includes(req.method)){
@@ -3520,7 +3523,7 @@ if(req.method==='GET'&&u.pathname==='/dds-measure'){
  }
  </script>`);
 }
-if(req.method==='GET'&&u.pathname==='/analytics-page.js'){res.writeHead(200,{...headers,'Content-Type':'application/javascript; charset=utf-8'});return res.end(analyticsScript())}
+if(req.method==='GET'&&u.pathname==='/analytics-page.js'){res.writeHead(200,{...headers,'Content-Type':'application/javascript; charset=utf-8'});return res.end(analyticsScript()+flushPendingAnalytics)}
 if(req.method==='GET'&&u.pathname==='/healthz')return json(res,200,{status:'ok',mode:'production',configurationPresent:isConfigured(),checkoutEnabled:isEnabled(),analyticsAttributionVersion:2});
 if(['/custom-request','/custom-request.js','/custom-request/mail'].includes(u.pathname))return await require('./custom.cjs')(req,res,u.pathname,{page,json,headers,surveyHost,upstream,heycatch});
 if(req.method==='GET'&&u.pathname==='/feedback')return survey(req,res);
@@ -4025,7 +4028,8 @@ for(const item of storefrontCatalog){
 }
 assert.equal(testHomeHtml.split('data-share="${esc(p.id)}"').length-1,3);
 assert(testHomeHtml.includes('if (shareLinks.has(incoming)) detail(incoming)'));
-assert(testHomeHtml.includes('const outbound='));
+assert(testHomeHtml.includes('<script src="/analytics-page.js" defer></script>'));
+assert(analyticsScript().includes('const outbound='));
 
 for(const current of [storeDomain,previousStore]){
  const req={method:'GET',headers:{host:new URL(current).host,origin:current}};
@@ -5045,6 +5049,19 @@ for(const suffix of ['','/']){
  const customResponse=await fetch(base+'/custom-request');
  assert(customResponse.headers.get('content-security-policy').includes(heycatch.scriptPolicy));
  const requestPage=await customResponse.text();
+ const speedHome=await (await fetch(base+'/')).text();
+ assert(!speedHome.includes('data:image/webp;base64,'),'Homepage must not embed retired preview bytes');
+ assert(speedHome.slice(0,speedHome.indexOf('</head>')).includes('<script src="/analytics-page.js" defer></script>'));
+ assert(speedHome.includes('preload="none"')&&speedHome.includes('dds-promo-wide.mp4?v=2'));
+ assert(speedHome.includes("await import('https://esm.sh/@heycatch/sdk@"));
+ const speedAnalytics=await (await fetch(base+'/analytics-page.js')).text();
+ assert(speedAnalytics.includes('const outbound=')&&speedAnalytics.endsWith(flushPendingAnalytics));
+ for(const orientation of ['wide','tall']){
+  const video=await fetch(base+'/promo/dds-promo-'+orientation+'.mp4?v=2',{method:'HEAD'});
+  const poster=await fetch(base+'/promo/dds-promo-'+orientation+'.jpg?v=2',{method:'HEAD'});
+  assert(video.ok&&Number(video.headers.get('content-length'))<700000);
+  assert(poster.ok&&Number(poster.headers.get('content-length'))<40000);
+ }
  for(const html of [requestPage,await (await fetch(base+'/')).text(),await (await fetch(base+comparison.path)).text()]){
   assert.equal(html.match(/analytics\.init\(/g)?.length,1);
   assert(html.slice(0,html.indexOf('</head>')).includes('https://esm.sh/@heycatch/sdk@'));
