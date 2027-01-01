@@ -1,48 +1,48 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2027-01-01T02:14:21Z",
-      "digest": "7fafc947f546ecf62c1e16c8336afe29eae54f2d4a6c27fc768b62d3310729da"
+      "lastmod": "2027-01-01T02:20:30Z",
+      "digest": "de59407a24c71372461ad4ef743a3503015f831be5fa05d3eee857aa4ba9203b"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
       "digest": "76506ed5c60f9126dee4dd98e5b188565763a3bfba15d41551ea33449cae9fdd"
     },
     "/chairs": {
-      "lastmod": "2027-01-01T02:14:21Z",
-      "digest": "05e32c7aec8ddba030b351b1cff52b4f8d9499c497e212ee87491a0be3b377a3"
+      "lastmod": "2027-01-01T02:20:30Z",
+      "digest": "0b7e509a4014cea8473b347dfdf46a6b9c6eade8b65d6490d84a9425f726944f"
     },
     "/sofas": {
-      "lastmod": "2027-01-01T02:14:21Z",
-      "digest": "847ded87c61f73fa9c2a45aeaf5bdedcf6e311271e32b55ef99dc590f4c6488c"
+      "lastmod": "2027-01-01T02:20:30Z",
+      "digest": "38d70b26c989e5670ac91626319a7e0125aa381a9246efca73677ebe173b3337"
     },
     "/tables": {
-      "lastmod": "2027-01-01T02:14:21Z",
-      "digest": "890fa3288b35958b648ddfa33be9e8b4a44dd70258c217d3f1eb5c367f87af17"
+      "lastmod": "2027-01-01T02:20:30Z",
+      "digest": "21ffaae91680edd0f160df57220fc23588d4066dc5a0d39f9785629c8c19de07"
     },
     "/bookcases": {
-      "lastmod": "2027-01-01T02:14:21Z",
-      "digest": "cb8e215a4bed16411850ab363e4eb63ca81c80c799ec675534191da1f4fd3130"
+      "lastmod": "2027-01-01T02:20:30Z",
+      "digest": "00c7114b25af410229d2c926cceaf2dec1e3eb730b42e8cf1c028dc149a36d45"
     },
     "/light-fixtures": {
-      "lastmod": "2027-01-01T02:14:21Z",
-      "digest": "fd181f3a81485f663d4da8222aa938ebaf89732854d7e8a413659147d8d635c1"
+      "lastmod": "2027-01-01T02:20:30Z",
+      "digest": "5ea7a8b3968527e863561963afda5ff23fc09c135e6dc94bb394f27fff608217"
     },
     "/decorative-details": {
-      "lastmod": "2027-01-01T02:14:21Z",
-      "digest": "e55ba18dccab2f3e212f6c24a67bc266633ed5d6b6504ecc56cd22d354f4c926"
+      "lastmod": "2027-01-01T02:20:30Z",
+      "digest": "9d8ecc20345987b3d9d8b44cc059b771345a1fc51e7bf0264ab8dafbf689330e"
     },
     "/outdoor-furniture": {
-      "lastmod": "2027-01-01T02:14:21Z",
-      "digest": "234af1ee5dae4efff0549a0751860085979fe1feebc7f79de4056e1831f304d0"
+      "lastmod": "2027-01-01T02:20:30Z",
+      "digest": "0e62f9955f2a1a1234951c8f77e7e16a32480bdfc609ab252fc41c935bfbcb32"
     },
     "/3d-furniture": {
       "lastmod": "2027-01-01T02:10:03Z",
       "digest": "775776bc3e8066078c2ef06ffe43ac280957809659213df5e008ec3ceab166f3"
     },
     "/set-design-assets": {
-      "lastmod": "2027-01-01T02:10:03Z",
-      "digest": "44ec374706410a1807b2d86b8354f449aae96d8060217c380af55e43043ab44a"
+      "lastmod": "2027-01-01T02:20:30Z",
+      "digest": "a5cf6b6bffbfe5ce81e3093e6570d532b79009aee2c3c17b8d7ded99918066d2"
     },
     "/landscape-design-assets": {
       "lastmod": "2027-01-01T00:51:23Z",
@@ -77,8 +77,8 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2027-01-01T02:10:03Z",
-      "digest": "c8100c7d64eafc6f6844d318406e09de4010a8d8789325576214067db21d12c9"
+      "lastmod": "2027-01-01T02:20:30Z",
+      "digest": "2d6641a0a040a567ca92185b5669159f7c587013ddf64e6cee74b77dfd8d16e3"
     },
     "/products/textured-black-gooseneck-wall-sconce": {
       "lastmod": "2027-01-01T00:51:23Z",
@@ -87,6 +87,10 @@
     "/products/matte-white-outdoor-lantern-wall-sconce": {
       "lastmod": "2027-01-01T02:01:01Z",
       "digest": "e9ff888dfae0cff8d38e83fec3081bbe43faf1747f563953e2f32a9191d85af7"
+    },
+    "/products/black-bell-shade-wall-sconce": {
+      "lastmod": "2027-01-01T02:20:30Z",
+      "digest": "c24e8db3dfab3da6e344f185410e54d63ca72f15aa2103e70934d2244d3ea3b7"
     },
     "/products/bronze-mission-outdoor-wall-sconce": {
       "lastmod": "2027-01-01T00:29:08Z",
