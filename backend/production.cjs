@@ -2471,16 +2471,18 @@ const publicListings=storefrontCatalog.filter(p=>p.active&&/^[a-z0-9-]+$/.test(p
 const seoById=new Map(publicListings.map(p=>[p.id,p]));
 const productPath=p=>'/products/'+p.id;
 // Only this separate ZIP is public. Never resolve a customer-supplied product or file ID.
-const armchairFile=Object.freeze({file:'id:PVbe0j3d8MEAAAAAAAA_tw',filename:'Caramel_Armchair_Sample.zip',size:13254561});
-const armchairPath='/samples/'+armchairFile.filename;
+const armchairFile=Object.freeze({file:'id:PVbe0j3d8MEAAAAAAAA_vA',filename:'Caramel_Armchair_Sample_4_Views.zip',size:26870607});
+// Preserve the public URL and analytics filename across sample revisions.
+const armchairName='Caramel_Armchair_Sample.zip';
+const armchairPath='/samples/'+armchairName;
 const armchairOffer=`<aside class="armchair-offer" aria-label="Free armchair pack">
  <div class="armchair-copy">
   <strong>${CARAMEL_LISTING.name}</strong>
-  <div>Not sure yet? <a id="armchair-download" href="${armchairPath}" download="${armchairFile.filename}">Download a free sample pack first.</a></div>
-  <div>Free ZIP (13.3 MB) · SketchUp model, transparent three-quarter PNG and a DXF with four views.</div>
+  <div>Not sure yet? <a id="armchair-download" href="${armchairPath}" download="${armchairName}">Download a free sample pack first.</a></div>
+  <div>Free ZIP (26.9 MB) · SketchUp model, three-quarter PNG, four orthographic views on one transparent PNG and a four-view DXF. Includes the Wayfair reference.</div>
   <span role="status"></span>
   <div><a href="${productPath(CARAMEL_LISTING)}">View the full pack · $2.99</a></div>
-  <div>Adds Blender, FBX, textured OBJ, STL, 3MF and four more PNG views.</div>
+  <div>Adds Blender, FBX, textured OBJ, STL, 3MF and the four orthographic views as separate PNGs.</div>
  </div>
  <figure>
   <img width="1800" height="600" loading="lazy" src="/preview/armchair-formats.webp" alt="The same chair as a front elevation from the DXF, an untextured STL mesh and a Blender render with caramel upholstery and walnut-stained wood.">
@@ -3520,7 +3522,7 @@ if(u.pathname===armchairPath&&['GET','HEAD'].includes(req.method)){
  stage='armchair sample';
  const f=armchairFile;
  const metadata={...headers,'X-Robots-Tag':'noindex','Content-Type':'application/zip',
-  'Content-Disposition':'attachment; filename="'+f.filename+'"','Content-Length':String(f.size)};
+  'Content-Disposition':'attachment; filename="'+armchairName+'"','Content-Length':String(f.size)};
  if(req.method==='HEAD'){res.writeHead(200,metadata);return res.end()}
  const body=await download(f,await storage([f]));
  res.writeHead(200,metadata);
@@ -4994,7 +4996,7 @@ assert.equal(Buffer.from(await formatsPhoto.arrayBuffer()).toString('ascii',8,12
 assert.equal(CARAMEL_LISTING.price,2.99);
 const armchairResponse=await fetch(base+armchairPath+'?file=1');
 assert.equal(armchairResponse.status,200);
-assert.equal(armchairResponse.headers.get('content-disposition'),'attachment; filename="'+armchairFile.filename+'"');
+assert.equal(armchairResponse.headers.get('content-disposition'),'attachment; filename="'+armchairName+'"');
 assert.equal((await armchairResponse.arrayBuffer()).byteLength,armchairFile.size);
 assert.equal((await fetch(base+'/free-sample')).status,410);
 assert(!testHomeHtml.includes(armchairFile.file));
