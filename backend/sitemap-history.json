@@ -1,16 +1,16 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2027-01-01T00:30:32Z",
-      "digest": "08c4cfdb6ed2bd87c988184c8290c4f2cfab566fcd1d46ef4f25e715c23a9a85"
+      "lastmod": "2027-01-01T00:37:16Z",
+      "digest": "1e7f362aa6b8e0717ed2a3c121216e98267a6ffdc85e9fc41824963b3e910416"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
       "digest": "76506ed5c60f9126dee4dd98e5b188565763a3bfba15d41551ea33449cae9fdd"
     },
     "/chairs": {
-      "lastmod": "2027-01-01T00:29:08Z",
-      "digest": "39d466319e3c07ac823f193398a6e298e8535348d77cf83e91ab269be82db444"
+      "lastmod": "2027-01-01T00:37:16Z",
+      "digest": "c8bdc468d231f8c35612c3fcb6f802aaa8bea4d92abc2c069dafd999caa3af1c"
     },
     "/sofas": {
       "lastmod": "2026-12-30T17:04:56Z",
@@ -33,24 +33,24 @@
       "digest": "7729cef724d88802f65f96983364871317361b0a0f371a3ecedb203d742859e9"
     },
     "/outdoor-furniture": {
-      "lastmod": "2026-12-30T17:34:49Z",
-      "digest": "479443b87f42c586d163bf35d7adf314f7e2311de60014771a7c89aef90a026e"
+      "lastmod": "2027-01-01T00:37:16Z",
+      "digest": "bd5a1d284369131be0f05f0bf006fcece0730e2f17a96b01e324d184a23d5785"
     },
     "/3d-furniture": {
-      "lastmod": "2027-01-01T00:36:14Z",
-      "digest": "306c994914389b98d8db71bd8ff24d3f1fe7e6db144ac36b4756ad50139bf22a"
+      "lastmod": "2027-01-01T00:37:16Z",
+      "digest": "23c9cf526cf7792b8d0cf0943d75622393c0d691a9b11890cedd2ce8ac730c22"
     },
     "/set-design-assets": {
-      "lastmod": "2027-01-01T00:36:14Z",
-      "digest": "086ecde6ee9d13a3ba85ca71b6fe4ab3d0bcfadc652c7ed84dfde5654fb5397b"
+      "lastmod": "2027-01-01T00:37:16Z",
+      "digest": "2dae6fc22f807b5c1bc96044b5bdcc61261184bdc644624acb105f2a95130487"
     },
     "/landscape-design-assets": {
-      "lastmod": "2026-12-30T17:41:08Z",
-      "digest": "6fbffd516f4365cada4ce50c8cb07fbaa194aeb54b0c10ff2af9dd2e6798cb8d"
+      "lastmod": "2027-01-01T00:37:16Z",
+      "digest": "9b67a8908c3cd1aadac337338466e38fd4ff850936be17e193f6e0e15e885282"
     },
     "/cad-drafting-assets": {
-      "lastmod": "2027-01-01T00:36:14Z",
-      "digest": "38bcf03fe0c0981a3e8291b190e8d82d5177c80a1b2f12340a45f507858901c3"
+      "lastmod": "2027-01-01T00:37:16Z",
+      "digest": "3ef6fadb1204fbbad6c218f36731a0fcffe02c4f4bc9cd6b66f4a909b3af84bf"
     },
     "/compare-3d-furniture": {
       "lastmod": "2026-12-29T14:26:02Z",
@@ -77,8 +77,8 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2027-01-01T00:36:14Z",
-      "digest": "0715ff11d80b8d059daa907959ebf4287d2d973295c51c640a9e165b8722bf4b"
+      "lastmod": "2027-01-01T00:37:16Z",
+      "digest": "05557f267edd4b86b3e1d96c26767dc155140ccfa006438fcfe28426b4686fb3"
     },
     "/products/bronze-mission-outdoor-wall-sconce": {
       "lastmod": "2027-01-01T00:29:08Z",
@@ -263,6 +263,10 @@
     "/products/curved-back-ash-dining-chair": {
       "lastmod": "2027-01-01T00:29:08Z",
       "digest": "d884a6865b0f9e3c60e2f903d830c847de7d2cc5688a978cd55596e6eb217c95"
+    },
+    "/products/woven-rattan-outdoor-armchair": {
+      "lastmod": "2027-01-01T00:37:16Z",
+      "digest": "bcbebe748fbbcef8a8ae8bf4fabfc2aa2c8b26e0646894a006bf65cf4c4e01fa"
     },
     "/products/slatted-acacia-outdoor-reclining-chair": {
       "lastmod": "2026-12-30T17:41:08Z",
