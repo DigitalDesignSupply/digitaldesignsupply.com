@@ -1382,6 +1382,11 @@ const tileAssets=new Map(),tileVariants=new Map();
  tileAssets.set('/preview/armchair-formats.webp',{bytes,status:'HIT',etag:'"'+crypto.createHash('sha256').update(bytes).digest('hex')+'"'});
 }
 for(const filename of fs.readdirSync(path.join(__dirname,'tiles'))){
+ if(/^workflow-[a-z-]+\.webp$/.test(filename)){
+  const bytes=fs.readFileSync(path.join(__dirname,'tiles',filename));
+  tileAssets.set('/preview/tiles/'+filename,{bytes,status:'HIT',etag:'"'+crypto.createHash('sha256').update(bytes).digest('hex')+'"'});
+  continue;
+ }
  const match=/^([a-z0-9-]+)-(\d+)x(\d+)\.webp$/.exec(filename);
  if(!match)continue;
  const [,id,w,h]=match,src='/preview/tiles/'+filename;
@@ -2176,72 +2181,23 @@ function previewAlt(p,tile=false){
  }
 }
 function collectionCards(groups){
- return groups.map(g=>g.id==='outdoor-furniture'?outdoorCollectionCard(g.items):g.id==='light-fixtures'?lightFixturesCollectionCard(g.items):g.id==='decorative-details'?decorativeDetailsCollectionCard(g.items):g.id==='bookcases'?bookcaseCollectionCard(g.items):g.id==='tables'?tableCollectionCard(g.items):g.id==='sofas'?sofaCollectionCard(g.items):chairCollectionCard(g.items)).join('');
-}
-function outdoorCollectionCard(items){
- const label=items.length+(items.length===1?' design':' designs');
- const covers=Object.keys(outdoorCovers).map(id=>items.find(p=>p.id===id)).filter(Boolean);
- const samples=covers.length?covers:items.slice(0,4);
- const tiles=samples.map(p=>'<div class="table-tile"><img loading="lazy" decoding="async" src="'+esc(outdoorCovers[p.id]||image(p))+'" alt="'+esc(previewAlt(p,!!outdoorCovers[p.id]))+'" title="'+esc(p.name)+'"></div>').join('');
- return '<a class="product tables-collection outdoor-collection" href="/outdoor-furniture" aria-label="Browse Outdoor Furniture collection, '+label+'">'+
-  '<div class="image tables-collection-art" style="--table-columns:'+Math.ceil(Math.sqrt(samples.length))+'">'+tiles+'</div>'+
-  '<div class="cardbody"><div class="tag">Furniture</div><div class="prodmeta"><h3>Outdoor Furniture</h3></div><div class="sub">'+label+'</div><div class="card-actions"><span class="mini primary">View collection <span aria-hidden="true">→</span></span></div></div></a>';
-}
-function lightFixturesCollectionCard(items){
- const label=items.length+(items.length===1?' design':' designs');
- const tiles=items.map(p=>{
-  const src=lightFixtureCovers[p.id]||image(p);
-  return '<div class="table-tile" data-fixture="'+esc(p.id)+'"><img src="'+esc(src)+'" alt="'+esc(previewAlt(p,true))+'" title="'+esc(p.name)+'"></div>';
+ const covers={
+  chairs:['Chairs','Furniture','individual chair','Chestnut Chesterfield armchair'],
+  sofas:['Sofas','Furniture','individual sofa','Cement track arm loveseat'],
+  tables:['Tables','Furniture','individual table','Black pedestal dining table'],
+  bookcases:['Bookcases','Furniture','design','Double-sided walnut bookcase'],
+  'light-fixtures':['Light Fixtures','Lighting','design','Bronze mission wall sconce'],
+  'decorative-details':['Decorative Details','Architecture &amp; Ornament','decorative asset','Double scroll corbel'],
+  'outdoor-furniture':['Outdoor Furniture','Furniture','design','Diamond-back eucalyptus armchair']
+ };
+ return groups.map(({id,items},index)=>{
+  const [title,category,noun,subject]=covers[id];
+  const count=items.length+' '+noun+(items.length===1?'':'s');
+  return `<a class="product format-card ${id}-collection" href="/${id}" aria-label="Browse ${title} collection, ${count}">
+   <div class="format-art"><img width="960" height="366" loading="${index<3?'eager':'lazy'}" decoding="async" src="/preview/tiles/workflow-${id}.webp" alt="${subject} as a CAD drawing, PNG elevation and angled 3D model">
+   <div class="format-key" aria-hidden="true"><span>Drafting</span><span>PNG</span><span>3D model</span></div></div>
+   <div class="cardbody"><div class="tag">${category}</div><div class="prodmeta"><h3>${title}</h3></div><div class="sub">${count}</div><div class="card-actions"><span class="mini primary">View collection <span aria-hidden="true">→</span></span></div></div></a>`;
  }).join('');
- return '<a class="product tables-collection light-fixtures-collection" href="/light-fixtures" aria-label="Browse Light Fixtures collection, '+label+'">'+
-  '<div class="image tables-collection-art" style="--table-columns:'+Math.ceil(Math.sqrt(items.length))+'">'+tiles+'</div>'+
-  '<div class="cardbody"><div class="tag">Lighting</div><div class="prodmeta"><h3>Light Fixtures</h3></div><div class="sub">'+label+'</div><div class="card-actions"><span class="mini primary">View collection <span aria-hidden="true">→</span></span></div></div></a>';
-}
-function decorativeDetailsCollectionCard(items){
- const label=items.length+(items.length===1?' decorative asset':' decorative assets');
- const tiles=items.map(p=>'<div class="table-tile" data-detail="'+esc(p.id)+'"><img src="'+esc(image(p))+'" alt="'+esc(previewAlt(p,true))+'" title="'+esc(p.name)+'"></div>').join('');
- return '<a class="product tables-collection decorative-details-collection" href="/decorative-details" aria-label="Browse Decorative Details collection, '+label+'">'+
-  '<div class="image tables-collection-art" style="--table-columns:'+Math.ceil(Math.sqrt(items.length))+'">'+tiles+'</div>'+
-  '<div class="cardbody"><div class="tag">Architecture &amp; Ornament</div><div class="prodmeta"><h3>Decorative Details</h3></div><div class="sub">'+label+'</div><div class="card-actions"><span class="mini primary">View collection <span aria-hidden="true">→</span></span></div></div></a>';
-}
-function bookcaseCollectionCard(items){
- const label=items.length+(items.length===1?' design':' designs');
- const tiles=items.map(p=>{
-  const src=bookcaseCropIds.includes(p.id)?'/preview/bookcase-collection/'+p.id+'.svg?v=1':image(p);
-  return '<div class="table-tile" data-bookcase="'+esc(p.id)+'"><img src="'+esc(src)+'" alt="'+esc(previewAlt(p,true))+'" title="'+esc(p.name)+'"></div>';
- }).join('');
- return '<a class="product tables-collection bookcases-collection" href="/bookcases" aria-label="Browse Bookcases collection, '+label+'">'+
-  '<div class="image tables-collection-art" style="--table-columns:'+Math.ceil(Math.sqrt(items.length))+(items.length===2?';grid-template-columns:1.65fr 1fr':'')+'">'+tiles+'</div>'+
-  '<div class="cardbody"><div class="tag">Furniture</div><div class="prodmeta"><h3>Bookcases</h3></div><div class="sub">'+label+'</div><div class="card-actions"><span class="mini primary">View collection <span aria-hidden="true">→</span></span></div></div></a>';
-}
-function tableCollectionCard(tables){
- const count=tables.length, label=count+' individual '+(count===1?'table':'tables');
- const columns=Math.ceil(Math.sqrt(count));
- const tiles=tables.map(p=>{
-  const url=tableCropIds.includes(p.id)?'/preview/table-collection/'+p.id+'.svg?v='+(p.id==='round-pedestal-dining-table-black'?2:1):image(p);
-  return '<div class="table-tile" data-table="'+esc(p.id)+'"><img src="'+esc(url)+'" alt="'+esc(previewAlt(p,true))+'" title="'+esc(p.name)+'"></div>';
- }).join('');
- return '<a class="product tables-collection" href="/tables" aria-label="Browse Tables collection, '+label+'">'+
-  '<div class="image tables-collection-art" style="--table-columns:'+columns+'">'+tiles+'</div>'+
-  '<div class="cardbody"><div class="tag">Furniture</div><div class="prodmeta"><h3>Tables</h3></div><div class="sub">'+label+'</div><div class="card-actions"><span class="mini primary">View collection <span aria-hidden="true">→</span></span></div></div></a>';
-}
-function sofaCollectionCard(sofas){
- const count=sofas.length, label=count+' individual '+(count===1?'sofa':'sofas');
- const columns=Math.ceil(count/2);
- const cropped=["cement-track-arm-loveseat-62","cement-track-arm-apartment-sofa-73","cement-track-arm-sofa-83","cement-track-arm-sofa-93","cement-track-arm-grande-sofa-105","diamond-back-eucalyptus-outdoor-loveseat","gray-beige-round-arm-sofa","low-arm-sectional-with-chaise","blue-velvet-chaise","chestnut-chesterfield-sofa","chestnut-chesterfield-loveseat","spool-202-outdoor-sofa","flows-3-seater-outdoor-sofa",'stone-gray-cloud-sectional-with-ottoman','cognac-tufted-mid-century-sofa','cognac-leather-rolled-arm-sofa'];
- const tiles=sofas.map(p=>'<div class="sofa-tile" data-sofa="'+esc(p.id)+'"><img src="'+esc(cropped.includes(p.id)?'/preview/sofa-collection/'+p.id+'.svg?v=1':image(p))+'" alt="'+esc(previewAlt(p,true))+'" title="'+esc(p.name)+'"></div>').join('');
- return '<a class="product sofas-collection" href="/sofas" aria-label="Browse Sofas collection, '+label+'">'+
-  '<div class="image sofas-collection-art" style="--sofa-columns:'+columns+'">'+tiles+'</div>'+
-  '<div class="cardbody"><div class="tag">Furniture</div><div class="prodmeta"><h3>Sofas</h3></div><div class="sub">'+label+'</div><div class="card-actions"><span class="mini primary">View collection <span aria-hidden="true">→</span></span></div></div></a>';
-}
-function chairCollectionCard(chairs){
- const columns=Math.max(1,Math.ceil(Math.sqrt(chairs.length*1.5)));
- const rows=Math.ceil(chairs.length/columns);
- const tiles=chairs.map(p=>'<div class="chairs-collection-tile" data-chair="'+esc(p.id)+'"><img loading="lazy" src="'+esc(image(p))+'" alt="'+esc(previewAlt(p,true))+'" title="'+esc(p.name)+'"></div>');
- const mosaic=Array.from({length:rows},(_,i)=>'<div class="chairs-collection-row">'+tiles.slice(i*columns,(i+1)*columns).join('')+'</div>').join('');
- return '<a class="product chairs-collection" href="/chairs" aria-label="Browse Chairs collection, '+chairs.length+' individual chairs">'+
-  '<div class="image chairs-collection-art" style="--chair-rows:'+rows+';--chair-columns:'+columns+'">'+mosaic+'</div>'+
-  '<div class="cardbody"><div class="tag">Furniture</div><div class="prodmeta"><h3>Chairs</h3></div><div class="sub">'+chairs.length+' individual '+(chairs.length===1?'chair':'chairs')+'</div><div class="card-actions"><span class="mini primary">View collection <span aria-hidden="true">→</span></span></div></div></a>';
 }
 const collectionStyle=`<style>
 .nav-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;justify-self:end;min-width:0}
@@ -2250,35 +2206,19 @@ const collectionStyle=`<style>
 .website-share .share-confirmation,.website-share[data-copied="true"] .share-symbol{display:none}
 .website-share[data-copied="true"] .share-confirmation{display:block}
 @media(max-width:760px){.nav-actions{grid-column:2;grid-row:1;gap:6px}.website-share{width:42px;height:42px}}
-.tables-collection .tables-collection-art{display:grid;grid-template-columns:repeat(var(--table-columns),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:5px;padding:10px;background:#f3eee7}
-.table-tile{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;background:#fff}
-/* The seventh collection shares a row with much taller single packs if
-   left in the normal three-column flow. Keep its previews and action together. */
-#products .outdoor-collection{grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr;align-items:stretch}
-.outdoor-collection .tables-collection-art{aspect-ratio:auto;grid-template-columns:repeat(4,minmax(0,1fr));border:0;min-height:0}
-.outdoor-collection .table-tile{aspect-ratio:1.15}
-.outdoor-collection .cardbody{justify-content:center}
-.outdoor-collection .card-actions{margin-top:0}
+.format-art{min-width:0;padding:7% 3% 5%;background:white;border-bottom:1px solid var(--line);align-self:stretch}
+.format-art img{display:block;width:100%;height:auto}
+.format-key{display:grid;grid-template-columns:29% 29% 42%;text-align:center;font-size:12px;font-weight:600;color:var(--teal);margin-top:10px}
+.format-key span{position:relative}
+.format-key span+span:before{content:'→';position:absolute;left:0;transform:translateX(-50%);color:#788980}
+.format-card .mini.primary{display:block;width:100%;text-align:center}
+#products .format-card.outdoor-furniture-collection{grid-column:1/-1;display:grid;grid-template-columns:3fr 2fr;align-items:center}
+.outdoor-furniture-collection .format-art{padding:3% 5%;border:0;border-right:1px solid var(--line)}
 @media(max-width:760px){
- #products .outdoor-collection{grid-template-columns:1fr 1fr}
- .outdoor-collection .tables-collection-art{grid-template-columns:repeat(2,minmax(0,1fr))}
- .outdoor-collection .table-tile{aspect-ratio:auto}
- .outdoor-collection .cardbody{min-height:150px}
+ #products .format-card{grid-column:1/-1}
+ #products .format-card.outdoor-furniture-collection{display:flex}
+ .outdoor-furniture-collection .format-art{padding:7% 3% 5%;border:0;border-bottom:1px solid var(--line)}
 }
-.light-fixtures-collection .table-tile:first-child:is(:nth-last-child(3),:nth-last-child(5)){grid-row:span 2}
-.tables-collection .table-tile img{display:block;position:static;width:100%;height:100%;object-fit:contain;transform:none!important}
-@media(max-width:760px){.tables-collection .tables-collection-art{padding:6px;gap:4px}}
-.sofas-collection .sofas-collection-art{display:grid;grid-template-columns:repeat(var(--sofa-columns),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:5px;padding:10px;background:#f3eee7}
-.sofa-tile{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;background:white;overflow:hidden}
-.sofas-collection .sofa-tile img{display:block;position:static;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;transform:none!important}
-.sofas-collection .sofa-tile:first-child:nth-last-child(3){grid-column:1/-1}
-@media(max-width:760px){.sofas-collection .sofas-collection-art{padding:6px;gap:4px}}
-.chairs-collection .chairs-collection-art{display:grid;grid-template-rows:repeat(var(--chair-rows),minmax(0,1fr));align-items:stretch;gap:5px;padding:10px;background:#f3eee7}
-.chairs-collection-row{display:flex;align-items:center;justify-content:center;gap:5px;min-height:0;min-width:0}
-.chairs-collection-tile{flex:0 1 auto;height:100%;aspect-ratio:928/1152;position:relative;overflow:hidden;background:#fff;min-width:0;max-width:calc((100% - (var(--chair-columns) - 1)*5px)/var(--chair-columns))}
-.chairs-collection .chairs-collection-tile img{position:absolute;width:215.52%;height:138.89%;max-width:none;left:-6.47%;top:-21.61%;object-fit:fill;transform:none!important}
-.chairs-collection .chairs-collection-tile[data-chair="amish-shaker-chair"] img{width:auto;height:126%;left:50%;top:-23.1%;object-fit:contain;transform:translateX(-20.6%)!important;clip-path:inset(19% 61.8% 6% 3%)}
-.tables-collection .mini.primary,.chairs-collection .mini.primary,.sofas-collection .mini.primary{display:block;width:100%;text-align:center}
 .collection-page #bundles,.collection-page #about,.collection-page .categories{display:none}
 .collection-page #shop{padding-top:28px;min-height:62vh}
 .collection-page .collection-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;color:var(--teal);margin:0 0 18px}
@@ -3282,7 +3222,7 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
  .replace('alt="${esc(m.name)}"','alt="${esc(previewAlt(m))}"')
  .replace("${members.slice(0,4).map",()=>"${p.previewViews||[\"ash-dining-set\",\"chestnut-chesterfield-set\",\"spool-201-202-outdoor-set\",\"eucalyptus-outdoor-dining-seating-set\"].includes(p.id)?'<img style=\"grid-column:1/-1;object-fit:contain;background:white\" src=\"'+esc(image(p))+'\" alt=\"'+esc(previewAlt(p))+'\">':members.slice(0,4).map")
  .replace("${members.length} collections",()=>"${members.length} ${[\"cement-track-arm-sofa-bundle\",\"ash-dining-set\",\"spool-201-202-outdoor-set\",\"eucalyptus-outdoor-dining-seating-set\",\"chestnut-chesterfield-set\"].includes(p.id)?\"pieces\":\"collections\"}").replace('<button type="button" data-cat="Wallpaper"', '<button type="button" data-cat="Furniture" aria-pressed="false">Furniture</button><button type="button" data-cat="Lighting" aria-pressed="false">Light Fixtures</button><button type="button" data-cat="Wallpaper"').replace('<button type="button" class="bag" id="cartBtn" aria-label="Shopping bag">Bag <span id="bagCount">0</span></button>','<div class="nav-actions"><button type="button" id="websiteShare" class="website-share" aria-label="Share website" title="Share website"><svg class="share-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M8 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg><svg class="share-confirmation" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></button><button type="button" class="bag" id="cartBtn" aria-label="Shopping bag">Bag <span id="bagCount">0</span></button></div>').replace('</head>',()=>specStyle+collectionStyle+'<script>('+previewRecovery.toString()+')();</script></head>')
- .replace('function initFilters(){',()=>[createProductSearch,isChair,isSofa,decorativeDetailType,shopCollection,productRoom,inCollection,outdoorType,groupShopItems,previewAlt,collectionCards,outdoorCollectionCard,chairCollectionCard,sofaCollectionCard,tableCollectionCard,bookcaseCollectionCard,lightFixturesCollectionCard,decorativeDetailsCollectionCard].map(f=>f.toString()).join('\n')+'\nconst lightFixtureCovers='+JSON.stringify(lightFixtureCovers)+';\nconst outdoorCovers='+JSON.stringify(outdoorCovers)+';\nconst bookcaseCropIds='+JSON.stringify(Object.keys(BOOKCASE_COLLECTION_CROPS))+';\nconst tableCropIds='+JSON.stringify(Object.keys(TABLE_COLLECTION_CROPS))+';\nconst collectionSlugs='+JSON.stringify(collectionSlugs)+';\nconst collectionPage='+JSON.stringify(collection)+';\nconst searchProducts=createProductSearch();\nfunction initFilters(){')
+ .replace('function initFilters(){',()=>[createProductSearch,isChair,isSofa,decorativeDetailType,shopCollection,productRoom,inCollection,outdoorType,groupShopItems,previewAlt,collectionCards].map(f=>f.toString()).join('\n')+'\nconst collectionSlugs='+JSON.stringify(collectionSlugs)+';\nconst collectionPage='+JSON.stringify(collection)+';\nconst searchProducts=createProductSearch();\nfunction initFilters(){')
  .replaceAll("catalog.filter(p=>p.active&&p.kind!=='bundle'", "catalog.filter(p=>p.active&&(collectionPage?inCollection(p,collectionPage):p.kind!=='bundle')")
  .replace("&&(!q||[p.name,p.era,p.category,p.material,p.desc].join(' ').toLowerCase().includes(q)));$('count').textContent=list.length+' '+(list.length===1?'collection':'collections');",
   " );const filtered=!!(era||mat||cat!=='All');const grouped=searchProducts(list,q,filtered);list=grouped.products;const displayCount=grouped.groups.length||grouped.count;const noun=q||filtered||collectionPage==='outdoor-furniture'?'products':collectionPage.replaceAll('-', ' ')||'collections';$('count').textContent=displayCount+' '+(displayCount===1?noun.slice(0,-1):noun);if(!collectionPage)$('shop-counts').hidden=!grouped.groups.length;")
@@ -4456,13 +4396,12 @@ assert(inCollection({category:'Furniture',name:'Garden bench'},'outdoor-furnitur
 assert(!inCollection({category:'Lighting',room:'Outdoor',name:'Garden lamp'},'outdoor-furniture'));
 const outdoorGroup=groupShopItems(publicListings.filter(p=>p.kind!=='bundle'),publicListings,'').groups.find(g=>g.id==='outdoor-furniture');
 assert.deepEqual(outdoorGroup.items,outdoorListings);
-const outdoorCard=require('node:vm').runInNewContext(outdoorCollectionCard.toString()+'\n('+collectionCards.toString()+')([group])',{
- group:outdoorGroup,outdoorCovers,previewAlt,esc:seoEscape,image:p=>p.image
-});
+const renderCover=require('node:vm').runInNewContext('('+collectionCards.toString()+')');
+const outdoorCard=renderCover([outdoorGroup]);
 assert(outdoorCard.includes('href="/outdoor-furniture"')&&outdoorCard.includes(outdoorIds.length+' designs')&&!outdoorCard.includes('data-add'));
 assert.equal(Object.keys(outdoorCovers).length,4);
 for(const [id,url] of Object.entries(outdoorCovers)){
- assert(tileAssets.has(url)&&outdoorCard.includes(url)&&outdoorCard.includes(esc(previewAlt(seoById.get(id),true))));
+ assert(tileAssets.has(url));
 }
 const outdoorNav=outdoorPage.match(/<nav class="collection-nav" aria-label="Outdoor Furniture by type">([\s\S]*?)<\/nav>/)[1];
 assert.deepEqual([...outdoorNav.matchAll(/data-open="([^"]+)"/g)].map(m=>m[1]).sort(),outdoorIds);
@@ -4479,21 +4418,16 @@ assert(fixturesPage.includes('<summary>Wall Sconces <span class="room-count">') 
 assert(fixturesPage.includes('data-open="'+CERAMIC_PENDANT.id+'"'));
 assert(fixturesPage.includes('Browse individual light fixtures'));
 assert(testHomeHtml.includes('data-cat="Lighting" aria-pressed="false">Light Fixtures</button>'));
-const fixtureCard=require('node:vm').runInNewContext(lightFixturesCollectionCard.toString()+'\n('+collectionCards.toString()+')([group])',{
- group:groupsHome.groups.find(g=>g.id==='light-fixtures'),
- lightFixtureCovers,previewAlt,esc:seoEscape,image:p=>p.image
-});
+const fixtureCard=renderCover([{id:'light-fixtures',items:fixtures}]);
 assert(fixtureCard.includes('href="/light-fixtures"')&&fixtureCard.includes('<h3>Light Fixtures</h3>')&&!fixtureCard.includes('data-add'));
-assert(fixtureCard.includes('--table-columns:'+Math.ceil(Math.sqrt(fixtures.length))) && fixtureCard.includes(fixtures.length+' designs'));
-for(const p of fixtures)assert(fixtureCard.includes('/preview/tiles/'+p.id+'-cover.svg'));
+assert(fixtureCard.includes(fixtures.length+' designs'));
 assert(seoSitemap().includes(storeDomain+'/light-fixtures</loc>'));
  assert.equal(shopCollection({category:'Ornament',name:'Gold Ornament'}),'decorative-details');
  assert.equal(shopCollection({category:'Architecture',room:'Millwork',name:'Future corbel'}),'decorative-details');
  assert.equal(shopCollection({category:'Architecture',name:'Art Deco Railings'}),'');
- const decorativeCard=require('node:vm').runInNewContext('('+decorativeDetailsCollectionCard.toString()+')(details)',{details:decorativeDetails,previewAlt,esc:seoEscape,image:p=>p.image});
+ const decorativeCard=renderCover([{id:'decorative-details',items:decorativeDetails}]);
  assert(decorativeCard.includes('href="/decorative-details"'));
  assert(decorativeCard.includes(decorativeDetails.length+' decorative assets'));
- for(const p of decorativeDetails)assert(decorativeCard.includes(p.image));
  const detailsHtml=storefront('decorative-details');
  assert(detailsHtml.includes('<h1>Decorative Details</h1>'));
  assert(detailsHtml.includes('const collectionPage="decorative-details";'));
@@ -4524,13 +4458,13 @@ for(const {id,items} of groupsHome.groups){
  assert.equal(groupShopItems([FLORAL_ARCHIVE_LISTING],catalogFixture,id).count,0);
  assert.equal(groupShopItems([items[0]],catalogFixture,'').count,inCollection(items[0],'outdoor-furniture')?2:1);
 }
-const sofaCard=require('node:vm').runInNewContext('('+sofaCollectionCard.toString()+')(sofas)',{sofas,previewAlt,esc:seoEscape,image:p=>p.image});
+const sofaCard=renderCover([{id:'sofas',items:sofas}]);
 assert(sofaCard.includes('href="/sofas"'));assert(sofaCard.includes(sofas.length+' individual sofas'));assert(!sofaCard.includes('data-add'));
-assert.equal((sofaCard.match(/data-sofa=/g)||[]).length,sofas.length);
-for(const p of sofas)assert(sofaCard.includes('/preview/sofa-collection/'+p.id+'.svg?v=1'));
-assert(!sofaCard.includes('loading="lazy"'));assert(!sofaCard.includes('sofa-front'));
-const card=require('node:vm').runInNewContext('('+chairCollectionCard.toString()+')(chairs)',{chairs,previewAlt,esc:seoEscape,image:p=>p.image});
-assert(card.includes('href="/chairs"'));assert(card.includes(chairs.length+' individual chairs'));assert(!card.includes('data-add'));assert.equal((card.match(/class="chairs-collection-tile" data-chair=/g)||[]).length,chairs.length);for(const p of chairs)assert(card.includes(p.image));const largerCard=require('node:vm').runInNewContext('('+chairCollectionCard.toString()+')(chairs)',{chairs:[...chairs,{...chairs[0],id:'new-chair',name:'New chair',image:'/preview/new-chair.jpg'}],previewAlt,esc:seoEscape,image:p=>p.image});assert.equal((largerCard.match(/class="chairs-collection-tile" data-chair=/g)||[]).length,chairs.length+1);assert(largerCard.includes('/preview/new-chair.jpg'));
+const card=renderCover([{id:'chairs',items:chairs}]);
+assert(card.includes('href="/chairs"')&&card.includes(chairs.length+' individual chairs'));
+const largerCard=renderCover([{id:'chairs',items:[...chairs,{id:'new-chair'}]}]);
+assert(largerCard.includes((chairs.length+1)+' individual chairs'));
+assert.equal((largerCard.match(/<img /g)||[]).length,1);
 assert(testHomeHtml.includes('const collectionPage="";'));
 assert(!testHomeHtml.includes('<nav class="collection-nav"'));
 assert.equal(productRoom({name:'Patio Dining Chair'}),'Outdoor');
@@ -4649,22 +4583,19 @@ assert.equal(PRODUCTS[CORVUS.id].files[0].size,85995345);
 assert(seoSitemap().includes(storeDomain+'/tables</loc>'));assert.equal(shopCollection(PATIO_TABLE),'tables');
 assert.equal(shopCollection(SPOOL_SET),'');assert.equal(total(itemsFor([SPOOL_SET.id])),499);assert(validCart({ids:[SPOOL_SET.id],requestId:crypto.randomUUID()}));assert.deepEqual(uniqueFiles(itemsFor([SPOOL_SET.id])),uniqueFiles(itemsFor(SPOOL_SET.members)));assert.equal(checkoutForm(browser,itemsFor([SPOOL_SET.id])).get('line_items[0][price]'),PRODUCTS[SPOOL_SET.id].price);assert(testHomeHtml.includes(SPOOL_SET.name));assert.equal(previewAlt(SPOOL_SET),'Woven Outdoor Lounge Set, lounge chair and two-seat sofa reference views');for(const f of PRODUCTS[SPOOL_SET.id].files)assert(!testHomeHtml.includes(f.file));
 assert.equal(shopCollection(PATIO_LISTING),'');
-const bookcaseCard=require('node:vm').runInNewContext('('+bookcaseCollectionCard.toString()+')(bookcases)',{bookcases,bookcaseCropIds:Object.keys(BOOKCASE_COLLECTION_CROPS),previewAlt,esc:seoEscape,image:p=>p.image});
+const bookcaseCard=renderCover([{id:'bookcases',items:bookcases}]);
 assert(bookcaseCard.includes('href="/bookcases"')&&!bookcaseCard.includes('data-add'));
 assert(seoSitemap().includes(storeDomain+'/bookcases</loc>'));
-for(const p of bookcases)assert(bookcaseCard.includes('/preview/bookcase-collection/'+p.id+'.svg?v=1'));
-const tableCard=require('node:vm').runInNewContext('('+tableCollectionCard.toString()+')(tables)',{tables,tableCropIds:Object.keys(TABLE_COLLECTION_CROPS),previewAlt,esc:seoEscape,image:p=>p.image});
+const tableCard=renderCover([{id:'tables',items:tables}]);
 assert(tableCard.includes('href="/tables"')&&!tableCard.includes('data-add'));
-assert.equal((tableCard.match(/data-table=/g)||[]).length,tables.length);
-for(const p of tables)assert(tableCard.includes('/preview/table-collection/'+p.id+'.svg?v='+(p.id===DOCKSTA.id?2:1)));
-for(const [html,items] of [[card,chairs],[sofaCard,sofas],[tableCard,tables],[bookcaseCard,bookcases],[fixtureCard,fixtures],[decorativeCard,decorativeDetails]]){
- assert(!/collection-art"[^>]*aria-hidden="true"/.test(html));
- const labels=[...html.matchAll(/<img [^>]*alt="([^"]+)"/g)].map(m=>m[1]);
- assert.deepEqual(labels,items.map(p=>seoEscape(previewAlt(p,true))));
+for(const html of [card,sofaCard,tableCard,bookcaseCard,fixtureCard,decorativeCard,outdoorCard]){
+ const slug=html.match(/href="\/([a-z-]+)"/)[1];
+ const url='/preview/tiles/workflow-'+slug+'.webp';
+ assert(html.includes('src="'+url+'"')&&tileAssets.has(url));
+ assert.equal((html.match(/<img /g)||[]).length,1);
+ assert(html.includes('CAD drawing, PNG elevation and angled 3D model'));
+ assert(!html.includes('data-add'));
 }
-assert(card.includes('alt="Woven Outdoor Lounge Chair, three-quarter view"'));
-assert(sofaCard.includes('alt="Woven Two-Seat Outdoor Sofa, front view"'));
-assert(tableCard.includes('alt="Travertine &amp; Walnut Dining Table, three-quarter view"'));
 assert.equal(previewAlt(LYNCOHOME),'Walnut Lift-Top Coffee Table, views with the top open and closed');
 assert(testHomeHtml.includes('function previewAlt('));
 assert(testChairsHtml.includes('alt="${esc(previewAlt(p))}"'));
