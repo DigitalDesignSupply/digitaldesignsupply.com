@@ -1,8 +1,8 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2027-01-01T01:57:05Z",
-      "digest": "1773791e6e08376d952d3946e2a4a820c48b01d115d632f8e452131f9a45ea73"
+      "lastmod": "2027-01-01T02:01:01Z",
+      "digest": "bacea13870d19ff3c92d4e4d17da7462a96a07b59228127c3f63fdd9dd10db9b"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
@@ -25,8 +25,8 @@
       "digest": "9b37206e1e97458dfb29a118b454a24bfe96cb5150ae434252b9123812c37827"
     },
     "/light-fixtures": {
-      "lastmod": "2027-01-01T00:51:23Z",
-      "digest": "0bd5e113c91ab192052dace9161fa16d4b21f4224ffd4fa2b37d7f1a966f44a2"
+      "lastmod": "2027-01-01T02:01:01Z",
+      "digest": "01896c3c4860e903b1fa68e6b1ba117b81266403629dc425051b630851b43b81"
     },
     "/decorative-details": {
       "lastmod": "2026-12-31T06:15:59Z",
@@ -41,8 +41,8 @@
       "digest": "d5f2e1cb83cf72d89bb0cb8d92852e286c3d29f80669005ce690f11937a04ae8"
     },
     "/set-design-assets": {
-      "lastmod": "2027-01-01T01:57:05Z",
-      "digest": "3fdb0e8611007dc5e5e7f671dc35ecbbcbf9d84f920fcb9174853b8659200f74"
+      "lastmod": "2027-01-01T02:01:01Z",
+      "digest": "c20fd7c551ce01deaf91bcc1a6e62c95edf6c1566b0fd69146ea0838195fe040"
     },
     "/landscape-design-assets": {
       "lastmod": "2027-01-01T00:51:23Z",
@@ -77,12 +77,16 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2027-01-01T01:57:05Z",
-      "digest": "823689cb433e7040cee841c747ef062a84d9a80d84ce20bfa0aac849060d12bc"
+      "lastmod": "2027-01-01T02:01:01Z",
+      "digest": "8c061f45b05ac37d2fd8ad532776e986e848a8fad313b2a1a25f5c6dc78bbea7"
     },
     "/products/textured-black-gooseneck-wall-sconce": {
       "lastmod": "2027-01-01T00:51:23Z",
       "digest": "cb5017927828621f4060393ed757a53c8866d64a9789de8b26aed2e28719010b"
+    },
+    "/products/matte-white-outdoor-lantern-wall-sconce": {
+      "lastmod": "2027-01-01T02:01:01Z",
+      "digest": "e9ff888dfae0cff8d38e83fec3081bbe43faf1747f563953e2f32a9191d85af7"
     },
     "/products/bronze-mission-outdoor-wall-sconce": {
       "lastmod": "2027-01-01T00:29:08Z",
