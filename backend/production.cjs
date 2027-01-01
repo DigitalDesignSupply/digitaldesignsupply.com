@@ -3163,7 +3163,7 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
 #product-suggestions [role=option]:hover,#product-suggestions [aria-selected=true]{background:var(--ink);color:var(--white)}
 @media(max-width:760px){.collection-page .search-wrap{flex:1 1 100%;max-width:none}#product-suggestions{width:100%}}
 </style></head>`);
- if(!collection){
+ if(!collection && !productId){
    const stories=customerStories.renderStories(safeHtml);
    if(stories)raw=raw.replace('</head>',()=>'<style>'+customerStories.css+'</style></head>')
      .replace('<section class="section" id="about">',about=>stories+about);
