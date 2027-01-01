@@ -1,0 +1,33 @@
+{
+  "id": "wave-front-walnut-credenza-71",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "67685c6ca48232b08bd0c242b7da8795fe34ccf82b14ce81ce342f029cd142ed"
+    },
+    {
+      "label": "Detail",
+      "sha256": "7817e1f66b468fde28b1e8c6bf5a16210abc97b4c437761d381daf3fde0e10cd"
+    },
+    {
+      "label": "Front",
+      "sha256": "5b3ac90760151ef0362c18fa60d313dcd027cac0c968ac0168c06b3d4fce1999"
+    },
+    {
+      "label": "Right side",
+      "sha256": "62ab8f95c7127fb196e9a65026c81edc9c248abb849aa4282af2aa6ed18b3c4a"
+    },
+    {
+      "label": "Door and drawer open",
+      "sha256": "bb788b888b25ab6c4d3973195509974126aca5863c971814db53faeaca9504d0"
+    }
+  ],
+  "files": {
+    "backend/cards/wave-front-walnut-credenza-71-reference.jpg": "0e2daf913114e2eb3ed6ece004cb81dd7c1c163dfb1d863f44345e2f7474b1a2",
+    "social/wave-front-walnut-credenza-71.jpg": "14cab8e9be3f13f278b578d5e99755e53d7f95bd0daa7d3e63658499283eb7f6",
+    "backend/tiles/wave-front-walnut-credenza-71-192x160.webp": "4373d8a1f45c7af580754ed162cc1606f1e5787fc97362bcba5be8e7a90ec18c",
+    "backend/tiles/wave-front-walnut-credenza-71-336x280.webp": "8333bb0e7a23c97afeeefea453f46952fd90b2d2c46ea8a2ee34a82f13f444c2",
+    "backend/tiles/wave-front-walnut-credenza-71-512x427.webp": "dd0d96b02e8697863e80f9c136d963827ba8d2fde74c1d3a23526d3d81a73282",
+    "backend/tiles/wave-front-walnut-credenza-71-672x560.webp": "25f9e63b509da49d9b7070e3563efedb2009542f4f09ff88566f0214f287f5a8"
+  }
+}
