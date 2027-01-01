@@ -1,8 +1,8 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2027-01-01T02:01:01Z",
-      "digest": "bacea13870d19ff3c92d4e4d17da7462a96a07b59228127c3f63fdd9dd10db9b"
+      "lastmod": "2027-01-01T02:10:03Z",
+      "digest": "defafceadfc41044e42d4fc3a4c16d614c95dd05ded18f1f67698f536095692d"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
@@ -13,8 +13,8 @@
       "digest": "2bfacfe5673cbf841ee22ede2af5b27635df6ecb478e05770cabbff6bd79df3d"
     },
     "/sofas": {
-      "lastmod": "2026-12-30T17:04:56Z",
-      "digest": "b44903da85452cc57daa65ef0a4c395a2f3ab1df92746b91da4260b607997e29"
+      "lastmod": "2027-01-01T02:10:03Z",
+      "digest": "114d8f43f9c77a1a3651e3e664a77ddcff6f570df6456704f833484a05c96372"
     },
     "/tables": {
       "lastmod": "2027-01-01T01:57:05Z",
@@ -37,20 +37,20 @@
       "digest": "94550c97aacb4d611ffd7f407d171902b953f085fbbd7f9417f043a404504124"
     },
     "/3d-furniture": {
-      "lastmod": "2027-01-01T01:57:05Z",
-      "digest": "d5f2e1cb83cf72d89bb0cb8d92852e286c3d29f80669005ce690f11937a04ae8"
+      "lastmod": "2027-01-01T02:10:03Z",
+      "digest": "775776bc3e8066078c2ef06ffe43ac280957809659213df5e008ec3ceab166f3"
     },
     "/set-design-assets": {
-      "lastmod": "2027-01-01T02:01:01Z",
-      "digest": "c20fd7c551ce01deaf91bcc1a6e62c95edf6c1566b0fd69146ea0838195fe040"
+      "lastmod": "2027-01-01T02:10:03Z",
+      "digest": "44ec374706410a1807b2d86b8354f449aae96d8060217c380af55e43043ab44a"
     },
     "/landscape-design-assets": {
       "lastmod": "2027-01-01T00:51:23Z",
       "digest": "b6a1c0cc126b5a563dd8f694526425eceb7e9ebf0e6e42415ddc0a8f39841d29"
     },
     "/cad-drafting-assets": {
-      "lastmod": "2027-01-01T01:57:05Z",
-      "digest": "44ede8d349300e92f4f0a82308a2b2759752006e3d269015bbadd07297e32443"
+      "lastmod": "2027-01-01T02:10:03Z",
+      "digest": "90e47396844658a09a7990ebf284944a282bb9bf3c1f8835fd3b3e4fa0c1a3ce"
     },
     "/compare-3d-furniture": {
       "lastmod": "2026-12-29T14:26:02Z",
@@ -77,8 +77,8 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2027-01-01T02:01:01Z",
-      "digest": "8c061f45b05ac37d2fd8ad532776e986e848a8fad313b2a1a25f5c6dc78bbea7"
+      "lastmod": "2027-01-01T02:10:03Z",
+      "digest": "c8100c7d64eafc6f6844d318406e09de4010a8d8789325576214067db21d12c9"
     },
     "/products/textured-black-gooseneck-wall-sconce": {
       "lastmod": "2027-01-01T00:51:23Z",
@@ -143,6 +143,30 @@
     "/products/chestnut-chesterfield-set": {
       "lastmod": "2026-12-30T17:41:08Z",
       "digest": "86c488365019502cfeb29abb5ad8e7b83fd17ebe2decd83f85bc92d9f138b009"
+    },
+    "/products/cement-track-arm-loveseat-62": {
+      "lastmod": "2027-01-01T02:10:03Z",
+      "digest": "5071a7944dc33d8c9beba9c0b8c47a69ec19fbb25e6b2b9c9983ff139ca5fc58"
+    },
+    "/products/cement-track-arm-apartment-sofa-73": {
+      "lastmod": "2027-01-01T02:10:03Z",
+      "digest": "2e86a6ba4169dd8d0270bf5b1bc2cea09a968ca9c093bd7ee2fe9d5125bf30f6"
+    },
+    "/products/cement-track-arm-sofa-83": {
+      "lastmod": "2027-01-01T02:10:03Z",
+      "digest": "fd5e6dda46b85c863bc5d2ba973d69a0d4f961cbd31bec140e4e1ca97168c4d4"
+    },
+    "/products/cement-track-arm-sofa-93": {
+      "lastmod": "2027-01-01T02:10:03Z",
+      "digest": "dd610fb94b3e82f606089242252043cf5e3246e703b3d89ca2a21472ec6e5a74"
+    },
+    "/products/cement-track-arm-grande-sofa-105": {
+      "lastmod": "2027-01-01T02:10:03Z",
+      "digest": "cc62dc9602feca39bdca9828f1a446e4e970b32e6609c8e60cf4d72bc66a2e50"
+    },
+    "/products/cement-track-arm-sofa-bundle": {
+      "lastmod": "2027-01-01T02:10:03Z",
+      "digest": "5fd0bb3db5439be0a422025e8c0105b2402a187cd9abad30affc840b27bd4fea"
     },
     "/products/ash-dining-set": {
       "lastmod": "2027-01-01T00:29:08Z",
