@@ -5,24 +5,24 @@ const {pipeline} = require('node:stream/promises');
 
 const stages = [
   {
-    id: 'board', title: 'Mood board',
+    id: 'board', title: 'PNG mood board',
     alt: 'The Chesterfield cutout with bottle green, oak, linen, faux leather and brass swatches.',
-    caption: 'We used the transparent PNG to see how the chestnut upholstery would look against bottle green paneling.'
+    caption: 'Plan the look'
   },
   {
-    id: 'model', title: '3D model',
+    id: 'model', title: 'Blender model',
     alt: 'Blender study with the chair highlighted in the corner between the window and the lamp table.',
-    caption: 'In Blender, we turned the chair 25° toward the window and placed the lamp table just outside the rolled arm.'
+    caption: 'Build the scene'
   },
   {
-    id: 'render', title: 'Rendering',
+    id: 'render', title: 'Scene render',
     alt: 'Window light falls across the tufted brown chair beside a brass lamp and a bookcase.',
-    caption: 'We kept the chair in place and lit the scene. Light from the window picks out the button tufting and nailhead trim.'
+    caption: 'Visualize the design'
   },
   {
-    id: 'cad', title: 'Scaled CAD',
+    id: 'cad', title: 'Scaled DXF',
     alt: 'Sheet F-01 with the chair in plan and front elevation, dimensions and a scale bar in inches.',
-    caption: 'We used the full-size DXF for the plan and front elevation. The chair is 40″ wide, 32″ deep and 27″ high.'
+    caption: 'Draft to scale'
   }
 ];
 const studyImages = stages.flatMap(({id}) => ['','-small'].map(size => 'reading-room-' + id + size + '.webp'));
@@ -75,24 +75,21 @@ const homeStyle = read('home.css'), navigation = read('home.js');
 const study = `
 <article class="section shell study" id="reading-room" aria-labelledby="study-title" tabindex="-1">
   <div class="study-head">
-    <div>
-      <span class="study-credit">Designed in-house at Digital Design Supply</span>
-      <h2 id="study-title">The reading room</h2>
-      <p>We designed this corner around the Chestnut Chesterfield Armchair. The PNG, Blender model and CAD drawing all come from the same pack.</p>
-    </div>
+    <h2 id="study-title">One asset, from concept to CAD</h2>
+    <p>Use the same chair in a mood board, a 3D scene, a rendering and scaled drawings. No need to rebuild it at each stage.</p>
   </div>
   <div class="study-grid">
-    ${stages.map(({id,title,alt,caption},i) => `<figure>
+    ${stages.map(({id,title,alt,caption}) => `<figure>
       <a class="study-image" href="/promo/reading-room-${id}.webp" data-stage="${title}" aria-label="Enlarge ${title}">
-        <img loading="lazy" decoding="async" src="/promo/reading-room-${id}.webp" width="1600" height="1200" alt="${alt}">
+        <img loading="lazy" decoding="async" src="/promo/reading-room-${id}.webp" srcset="/promo/reading-room-${id}-small.webp 256w, /promo/reading-room-${id}.webp 1600w" sizes="(max-width: 760px) calc((100vw - 44px)/2), (max-width: 1000px) calc((100vw - 96px)/4), 210px" width="1600" height="1200" alt="${alt}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg>
       </a>
-      <figcaption><h3><span>0${i+1}</span> ${title}</h3>${caption}</figcaption>
+      <figcaption><h3>${title}</h3><span>${caption}</span></figcaption>
     </figure>`).join('')}
   </div>
   <div class="study-pack">
-    <button type="button" class="btn dark" data-open="chestnut-chesterfield-armchair" aria-haspopup="dialog">View the armchair pack <span aria-hidden="true">→</span></button>
-    <span>The download includes the chair files only.</span>
+    <button type="button" class="btn dark" data-open="chestnut-chesterfield-armchair" aria-haspopup="dialog">View armchair pack <span aria-hidden="true">→</span></button>
+    <span class="study-note">Example scene; only the chair files are included.</span>
   </div>
 </article>`;
 

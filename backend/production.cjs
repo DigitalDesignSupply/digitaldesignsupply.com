@@ -900,12 +900,12 @@ function productImageViewer(){
  const title=dialog.querySelector('.sf-viewer-title'),body=dialog.querySelector('.sf-viewer-body'),large=new Image(),zoom=dialog.querySelector('#sfViewerZoom'),dismiss=dialog.querySelector('#sfViewerClose');
  let trigger=null;
  function fit(){body.classList.remove('zoomed');large.style.width='';zoom.textContent='Zoom in +';zoom.setAttribute('aria-pressed','false');body.scrollTop=body.scrollLeft=0}
- function openPreview(img,button,name){trigger=button;title.textContent=name;large.alt=img.alt;large.src=img.currentSrc||img.src;body.append(large);fit();dialog.showModal();dismiss.focus()}
+ function openPreview(img,button,name,source){trigger=button;title.textContent=name;large.alt=img.alt;large.src=source||img.currentSrc||img.src;body.append(large);fit();dialog.showModal();dismiss.focus()}
  for(const link of document.querySelectorAll('#reading-room .study-image')){
   link.addEventListener('click',e=>{
    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!dialog.showModal)return;
    e.preventDefault();
-   openPreview(link.querySelector('img'),link,'The reading room · '+link.dataset.stage);
+   openPreview(link.querySelector('img'),link,'From concept to CAD · '+link.dataset.stage,link.href);
   });
  }
  dismiss.addEventListener('click',()=>dialog.close());
