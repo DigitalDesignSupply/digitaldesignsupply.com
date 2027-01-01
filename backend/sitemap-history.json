@@ -1,8 +1,8 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2027-01-01T01:53:02Z",
-      "digest": "527fb80242c76f1691ff17618e3b97a44e5b93d601cccd351783dde3c60ae8e9"
+      "lastmod": "2027-01-01T01:57:05Z",
+      "digest": "1773791e6e08376d952d3946e2a4a820c48b01d115d632f8e452131f9a45ea73"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
@@ -17,8 +17,8 @@
       "digest": "b44903da85452cc57daa65ef0a4c395a2f3ab1df92746b91da4260b607997e29"
     },
     "/tables": {
-      "lastmod": "2027-01-01T00:29:08Z",
-      "digest": "e008e7adb3fc974f3c9886dc179720869dfc899cc494264e815f2cc17dfbff24"
+      "lastmod": "2027-01-01T01:57:05Z",
+      "digest": "19e4eb5139c4997bbe8e6aa813f1df904bcafe70ecfa999d89758037aabc0b0f"
     },
     "/bookcases": {
       "lastmod": "2027-01-01T01:53:02Z",
@@ -37,20 +37,20 @@
       "digest": "94550c97aacb4d611ffd7f407d171902b953f085fbbd7f9417f043a404504124"
     },
     "/3d-furniture": {
-      "lastmod": "2027-01-01T01:53:02Z",
-      "digest": "d1c25023f399a94b735acb38e8290b29e5054dfbba57e1b246b266459de74bfd"
+      "lastmod": "2027-01-01T01:57:05Z",
+      "digest": "d5f2e1cb83cf72d89bb0cb8d92852e286c3d29f80669005ce690f11937a04ae8"
     },
     "/set-design-assets": {
-      "lastmod": "2027-01-01T01:53:02Z",
-      "digest": "09032bf3a3ad5bae78ec4bd06844e213861636bace848ed342d159b19a74e706"
+      "lastmod": "2027-01-01T01:57:05Z",
+      "digest": "3fdb0e8611007dc5e5e7f671dc35ecbbcbf9d84f920fcb9174853b8659200f74"
     },
     "/landscape-design-assets": {
       "lastmod": "2027-01-01T00:51:23Z",
       "digest": "b6a1c0cc126b5a563dd8f694526425eceb7e9ebf0e6e42415ddc0a8f39841d29"
     },
     "/cad-drafting-assets": {
-      "lastmod": "2027-01-01T01:53:02Z",
-      "digest": "2cc1da0b909173346f1d553d0c165be5f68b5526d0528ced7f9460460b46aedf"
+      "lastmod": "2027-01-01T01:57:05Z",
+      "digest": "44ede8d349300e92f4f0a82308a2b2759752006e3d269015bbadd07297e32443"
     },
     "/compare-3d-furniture": {
       "lastmod": "2026-12-29T14:26:02Z",
@@ -77,8 +77,8 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2027-01-01T01:53:02Z",
-      "digest": "867954f7f84c0e4f51df284139e8ef81437ac091c80270e652d7a6791c59fd83"
+      "lastmod": "2027-01-01T01:57:05Z",
+      "digest": "823689cb433e7040cee841c747ef062a84d9a80d84ce20bfa0aac849060d12bc"
     },
     "/products/textured-black-gooseneck-wall-sconce": {
       "lastmod": "2027-01-01T00:51:23Z",
@@ -247,6 +247,10 @@
     "/products/lyncohome-walnut-lift-top-coffee-table": {
       "lastmod": "2026-12-30T17:41:08Z",
       "digest": "4a338bf4cff392940dda57df82de85fc53aeef614e686f3502b359be0c120962"
+    },
+    "/products/stepped-arch-pine-console-72": {
+      "lastmod": "2027-01-01T01:57:05Z",
+      "digest": "af11f9f9061e43a990cdedc329370cf04762d7b2be5bb0d88424e0c9bea0575e"
     },
     "/products/corvus-oval-dining-table": {
       "lastmod": "2026-12-30T17:41:08Z",
