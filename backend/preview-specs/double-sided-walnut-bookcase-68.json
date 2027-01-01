@@ -1,0 +1,33 @@
+{
+  "id": "double-sided-walnut-bookcase-68",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "423aca0180485f4fd46d15c772864e73c6326d543170a86d89bb695622cc587a"
+    },
+    {
+      "label": "Detail",
+      "sha256": "452d891cb4765c3a935a65eb519f444fac4bc135858386b97a49c63f984fd473"
+    },
+    {
+      "label": "Front",
+      "sha256": "ea7c4849185d8e12ba648d48c5a7063d1d882f4e2d16eaf6ec8577c95c03138a"
+    },
+    {
+      "label": "Right side",
+      "sha256": "2722ea84858da05f2e46ca9661e6d5dfcc406bc656566dc493fba6ec4d8aa1b2"
+    },
+    {
+      "label": "Doors hidden",
+      "sha256": "54da75f800bdfd440bc10c2b1909c2222407b51fcb2d1aa96344cb81778fdcb8"
+    }
+  ],
+  "files": {
+    "backend/cards/double-sided-walnut-bookcase-68-reference.jpg": "fb4122b0bede5244026fea982d9723e251db463637c640aeb15a554e83300cd1",
+    "social/double-sided-walnut-bookcase-68.jpg": "5982c23df162d09809813da066ebe4bee6397a853093d5d055911cc2cde322bd",
+    "backend/tiles/double-sided-walnut-bookcase-68-192x160.webp": "500ebf25f9d03c1a00ccb8d119ee1576763cfd93b076ad3c9807f5f83be7bf21",
+    "backend/tiles/double-sided-walnut-bookcase-68-336x280.webp": "610bbcc3b7af78776b8e105151ad7bdd270ecfda034b85a98e49966fa37940c7",
+    "backend/tiles/double-sided-walnut-bookcase-68-512x427.webp": "b3b51809600799f3a82ae7fb590f9af84b6bdad5e5386d920d14c86161ee714e",
+    "backend/tiles/double-sided-walnut-bookcase-68-672x560.webp": "bcbae6533acfb248b7f3beba626f085401e6a393db208dcb30f09572177f0b1e"
+  }
+}
