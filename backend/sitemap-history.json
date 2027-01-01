@@ -1,32 +1,32 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2026-12-31T23:31:30Z",
-      "digest": "4c2ac7a43a7a979bcfc5cf8bb936fb201c377255c9332ae147a7a77bd5abdaa2"
+      "lastmod": "2027-01-01T00:29:08Z",
+      "digest": "edd7a20c0b0bcb2104328ceb731da61df644ff208b6565f277e225ecc7520bef"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
       "digest": "76506ed5c60f9126dee4dd98e5b188565763a3bfba15d41551ea33449cae9fdd"
     },
     "/chairs": {
-      "lastmod": "2026-12-31T23:31:30Z",
-      "digest": "48d394e6f919156ef9b094bf910c6f55704a70c86ec121bf66a6c0ab74879b29"
+      "lastmod": "2027-01-01T00:29:08Z",
+      "digest": "39d466319e3c07ac823f193398a6e298e8535348d77cf83e91ab269be82db444"
     },
     "/sofas": {
       "lastmod": "2026-12-30T17:04:56Z",
       "digest": "b44903da85452cc57daa65ef0a4c395a2f3ab1df92746b91da4260b607997e29"
     },
     "/tables": {
-      "lastmod": "2026-12-31T23:29:34Z",
-      "digest": "86309a849b6ce87217b5bc2fc05b50988490e6e2ee4bd476917d026d0e32df32"
+      "lastmod": "2027-01-01T00:29:08Z",
+      "digest": "e008e7adb3fc974f3c9886dc179720869dfc899cc494264e815f2cc17dfbff24"
     },
     "/bookcases": {
       "lastmod": "2026-12-30T01:07:32Z",
       "digest": "6ac5a5876447eb8bda4ad9eb8979ddc64c03b19ea8f13ed297afdb7b28ffd9bd"
     },
     "/light-fixtures": {
-      "lastmod": "2026-12-30T19:08:24Z",
-      "digest": "cdda53dcb037732a0691d4d5fc15438db640e70932edcb422dfdb99ba2f9aa7c"
+      "lastmod": "2027-01-01T00:29:08Z",
+      "digest": "a18f42731a75d2e4305b0fce6aabaa0eb19b2e56fa6cba87dd97244cbc12888a"
     },
     "/decorative-details": {
       "lastmod": "2026-12-31T06:15:59Z",
@@ -37,20 +37,20 @@
       "digest": "479443b87f42c586d163bf35d7adf314f7e2311de60014771a7c89aef90a026e"
     },
     "/3d-furniture": {
-      "lastmod": "2026-12-31T23:31:30Z",
-      "digest": "edd07ef59eaaf8167e8b0b805f94a5d1dc474fd3b140283601f6da7f6924471e"
+      "lastmod": "2027-01-01T00:29:08Z",
+      "digest": "5eed225ae450c52e30b55749e3eac46f9a1bc81f450c83ba504bf9f0a84efc3a"
     },
     "/set-design-assets": {
-      "lastmod": "2026-12-31T23:31:30Z",
-      "digest": "f1d3e3395843d60987da249996dbd7ca1f45b3561be0012c8f6070c09e2cd81f"
+      "lastmod": "2027-01-01T00:29:08Z",
+      "digest": "ca3a36a1d470fb71faa07cbb278d3359fd66786b983c42d4942d14cb4b225fe2"
     },
     "/landscape-design-assets": {
       "lastmod": "2026-12-30T17:41:08Z",
       "digest": "6fbffd516f4365cada4ce50c8cb07fbaa194aeb54b0c10ff2af9dd2e6798cb8d"
     },
     "/cad-drafting-assets": {
-      "lastmod": "2026-12-31T23:31:30Z",
-      "digest": "5a1da301124050c64c2d217cdc0d359c74c3d9fac78c2ec14548b70f2865ba48"
+      "lastmod": "2027-01-01T00:29:08Z",
+      "digest": "7dc55678ca9a2670dfb5f8b7167b9cdd01c014bbf91609e57500756daf388073"
     },
     "/compare-3d-furniture": {
       "lastmod": "2026-12-29T14:26:02Z",
@@ -77,8 +77,12 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2026-12-31T23:31:30Z",
-      "digest": "8786837382ccc3e35bb0590875c34ebf2c20877bf9fac79d2ad3bf46aadb9709"
+      "lastmod": "2027-01-01T00:29:08Z",
+      "digest": "ccc28ad9adf57b9040cfcde12ab42e378503d6146b9561086a1a39702cafc4e4"
+    },
+    "/products/bronze-mission-outdoor-wall-sconce": {
+      "lastmod": "2027-01-01T00:29:08Z",
+      "digest": "a6b2495226d90026fa90c5f036c11d387da2f8ad6f6181e71933f78296470635"
     },
     "/products/fluted-off-white-ceramic-pendant-lamp": {
       "lastmod": "2026-12-30T19:08:24Z",
@@ -131,6 +135,10 @@
     "/products/chestnut-chesterfield-set": {
       "lastmod": "2026-12-30T17:41:08Z",
       "digest": "86c488365019502cfeb29abb5ad8e7b83fd17ebe2decd83f85bc92d9f138b009"
+    },
+    "/products/ash-dining-set": {
+      "lastmod": "2027-01-01T00:29:08Z",
+      "digest": "07f0eb81fefd4f160891be174a2025a66dc1a9625e1ee03fc05982880f20839d"
     },
     "/products/eucalyptus-outdoor-dining-seating-set": {
       "lastmod": "2026-12-30T17:41:08Z",
@@ -205,12 +213,12 @@
       "digest": "05b4fdc0a80cc9af576ff1e9f51bb41d25bf1569d51781bfae8d1ffe01455877"
     },
     "/products/ash-tapered-dining-table-200cm": {
-      "lastmod": "2026-12-31T23:29:34Z",
-      "digest": "14b08729b384c3e4d11a3a92a1595a8d0312d823ee615b4fcd11984e78031910"
+      "lastmod": "2027-01-01T00:29:08Z",
+      "digest": "d50009e50122b62819cb96feee1312da4e627979d88085b427640d25e5a6570a"
     },
     "/products/ash-tapered-dining-table": {
-      "lastmod": "2026-12-30T19:07:10Z",
-      "digest": "5ae038f7afc6bcb02192fb2f797bda1ac7bcd457dcce8ba64f94f2cb2bc78a80"
+      "lastmod": "2027-01-01T00:29:08Z",
+      "digest": "d976a0cb906f635f86972fb5ebbc56649478b9d32d1cd735e274c2d775f04cc6"
     },
     "/products/round-pedestal-dining-table-black": {
       "lastmod": "2026-12-30T17:41:08Z",
@@ -245,12 +253,12 @@
       "digest": "91cf992c26db4fa9cd4c296d6703f1950fbc64f9505b4c6457924d29da21438a"
     },
     "/products/upholstered-ash-dining-chair": {
-      "lastmod": "2026-12-31T23:30:33Z",
-      "digest": "e32ce88a38171b6462745868271b0f209d82dae293d9b9aef80012e1b9322596"
+      "lastmod": "2027-01-01T00:29:08Z",
+      "digest": "ebe1c90c74ee92aeea54f1219a3216a1e9b642b725810b06e6abb3f24d0a5fed"
     },
     "/products/curved-back-ash-dining-chair": {
-      "lastmod": "2026-12-31T23:31:30Z",
-      "digest": "44aac6726168ebbbe59e1e1e8f12bd1aef885d3bcf5e10580c42936514020543"
+      "lastmod": "2027-01-01T00:29:08Z",
+      "digest": "d884a6865b0f9e3c60e2f903d830c847de7d2cc5688a978cd55596e6eb217c95"
     },
     "/products/slatted-acacia-outdoor-reclining-chair": {
       "lastmod": "2026-12-30T17:41:08Z",
