@@ -89,16 +89,119 @@ const cards=items=>'<div class="dr-grid">'+items.map(a=>`<a href="${a.path}"><im
 function home(){
  return `<section class="shell dr-home" aria-labelledby="dr-title"><h2 id="dr-title"><a href="/resources">Design Resources</a></h2>${cards(articles.slice(0,2))}</section>`;
 }
-function render(page,domain,seoPage){
+const productCss=`
+html{scrollbar-gutter:stable}
+html:has(.dr-product[open]){overflow:hidden}
+.dr-product{width:min(920px,92vw);max-width:none;max-height:86vh;max-height:86dvh;padding:0;border:0;border-radius:16px;color:var(--ink);background:white;box-shadow:0 20px 90px #0b211e40;overflow:hidden}
+.dr-product[open]{display:flex;flex-direction:column}
+.dr-product::backdrop{background:rgb(9 28 25 / 58%)}
+.dr-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;border-bottom:1px solid var(--line)}
+.dr-bar h2{margin:0;line-height:1.14;font-size:clamp(19px,3vw,26px);overflow-wrap:anywhere}
+.dr-bar button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:9px;background:#e9ede5;color:var(--teal);cursor:pointer;font:650 14px system-ui}
+.dr-bar button:hover{background:var(--teal);color:white}
+.dr-bar button span{font:24px/1 system-ui}
+.dr-body{overflow:auto;overscroll-behavior:contain;padding:22px}
+.dr-body .seo-detail:focus-visible{outline:2px solid #739b37;outline-offset:5px}
+.dr-body .seo-detail{gap:22px}
+.dr-body .file-specs>p:first-child{margin-top:0}
+.dr-buy img{display:block;border:1px solid var(--line);background:white}
+.dr-buy svg{width:1em;height:1em;vertical-align:-.12em}
+.dr-buy .price{display:flex;align-items:center;gap:10px}
+.dr-buy small{font:500 13px system-ui;color:var(--muted)}
+.dr-buy .dr-full{display:block;text-align:center;margin:12px 0 0;font-size:14px;text-underline-offset:3px}
+@media(min-width:741px) and (min-height:680px){
+ .dr-buy{position:sticky;top:0}
+ .dr-buy img{max-height:calc(86dvh - 330px)}
+}
+@media(max-width:740px){
+ .dr-product{width:94vw;max-height:90dvh}
+ .dr-bar{padding:10px 14px}
+ .dr-bar button{padding:0 10px;gap:5px}
+ .dr-body{padding:14px}
+ .dr-buy img{max-height:40dvh}
+}
+`;
+
+// Sent with the article. Keep the original href for new tabs and browsers without dialogs.
+function enableProductPreviews(){
+ const dialog=document.querySelector('.dr-product');
+ if(!dialog?.showModal)return;
+ const title=dialog.querySelector('h2'),content=dialog.querySelector('.dr-body');
+ let opener;
+ for(const link of document.querySelectorAll('.dr-guide a[href]')){
+  if(link.origin!==location.origin||!link.pathname.startsWith('/products/'))continue;
+  const template=document.getElementById('dr-'+link.pathname.slice('/products/'.length));
+  if(!template)continue;
+  link.setAttribute('aria-haspopup','dialog');
+  link.addEventListener('click',event=>{
+   if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   opener=link;
+   title.textContent=template.dataset.name;
+   content.replaceChildren(template.content.cloneNode(true));
+   // Following through to the store, licence or reference keeps the guide open.
+   for(const action of content.querySelectorAll('a[href]')){
+    action.target='_blank';
+    action.relList.add('noopener');
+   }
+   dialog.showModal();
+   content.scrollTop=0;
+   event.preventDefault();
+  });
+ }
+ dialog.querySelector('button').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
+ dialog.addEventListener('close',()=>{
+  content.replaceChildren();
+  opener?.focus({preventScroll:true});
+  opener=null;
+ });
+}
+
+function productPreviews(article,domain,getProduct){
+ // Templates keep product images inert until opened and allow repeated references.
+ const ids=new Set();
+ for(const [,href] of article.matchAll(/<a\b[^>]*\shref=["']([^"']+)["']/gi)){
+  if(!URL.canParse(href,domain))continue;
+  const url=new URL(href,domain);
+  const product=/^\/products\/([a-z0-9-]+)$/.exec(url.pathname);
+  if(url.origin===domain&&product)ids.add(product[1]);
+ }
+ const externalIcon='<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3 M4 3h9v9"/></svg>';
+ const templates=[];
+ for(const id of ids){
+  const p=getProduct(id);
+  if(!p)continue;
+  templates.push(`<template id="dr-${id}" data-name="${p.name}">
+   <div class="seo-detail" tabindex="0" role="region" aria-label="Product details">
+    <div class="dr-buy">
+     ${p.image?`<img src="${p.image}" alt="${p.alt}">`:''}
+     <div class="price">${p.price} <small>Digital download</small></div>
+     <a class="btn" href="${p.listing}">View listing &amp; add to bag ${externalIcon}</a>${p.sets}
+     <a class="dr-full" href="/products/${id}">Open full product page ${externalIcon}</a>
+    </div>
+    ${p.specs}
+   </div>
+  </template>`);
+ }
+ if(!templates.length)return '';
+ return `${templates.join('')}
+ <dialog class="dr-product" closedby="any" aria-labelledby="dr-product-title">
+  <div class="dr-bar"><h2 id="dr-product-title"></h2><button type="button" autofocus>Close <span aria-hidden="true">×</span></button></div>
+  <div class="dr-body"></div>
+ </dialog>
+ <script>(${enableProductPreviews.toString()})();</script>`;
+}
+function render(page,domain,seoPage,getProduct){
  const url=domain+page.path;
  if(page===hub)return seoPage(page.title,page.description,page.path,
   `<h1>Design Resources</h1><p>Design Resources is a collection of practical guides for scenic designers and theatre students. Follow a piece of furniture from the first stage layout to a drawing the crew can use.</p>${cards(articles)}`,
   {'@context':'https://schema.org','@type':'CollectionPage',url,name:page.heading,hasPart:articles.map(a=>({'@type':'Article',url:domain+a.path,headline:a.heading}))},articles[0].image,css);
  const next=articles[(articles.indexOf(page)+1)%articles.length];
+ const previews=productPreviews(page.body,domain,getProduct);
  const body=`<article class="dr-guide"><small><a href="/resources">Design Resources</a> / ${page.topic}</small>
  <h1>${page.heading}</h1><p>${page.intro}</p>
  <figure><img src="${page.image}" alt="${page.alt}"><figcaption>${page.caption}</figcaption></figure>
- ${page.body}<div class="dr-next"><small>Read next</small><br><a href="${next.path}">${next.heading}</a></div></article>`;
- return seoPage(page.title,page.description,page.path,body,{'@context':'https://schema.org','@type':'Article',headline:page.heading,description:page.description,mainEntityOfPage:url,image:domain+page.image,author:{'@type':'Organization',name:'Digital Design Supply',url:domain}},page.image,css);
+ ${page.body}<div class="dr-next"><small>Read next</small><br><a href="${next.path}">${next.heading}</a></div></article>`+previews;
+ return seoPage(page.title,page.description,page.path,body,{'@context':'https://schema.org','@type':'Article',headline:page.heading,description:page.description,mainEntityOfPage:url,image:domain+page.image,author:{'@type':'Organization',name:'Digital Design Supply',url:domain}},page.image,previews?css+productCss:css);
 }
 module.exports={pages:[hub,...articles],home,render,css};

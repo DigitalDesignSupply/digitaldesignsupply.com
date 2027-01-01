@@ -3123,6 +3123,19 @@ function productSchema(p,canCheckout,{intro,groups}=productSpecs(p,'data'),image
  if(image)product.image=[storeDomain+image];
  return product;
 }
+function resourcePage(page){
+ return resources.render(page,storeDomain,seoPage,id=>{
+  const p=seoById.get(id);
+  if(!p)return null;
+  // Use the shop's multi-view sheet at popup size, with the public page image as fallback.
+  const sheet=tileVariants.get(id)?.find(v=>v.width===672);
+  return {
+   name:seoEscape(p.name),price:seoPrice(p),listing:seoEscape(listingPath(p)),
+   image:seoEscape(sheet?.src||seoImage(p)),alt:seoEscape(sheet?previewAlt(p):p.name+' digital design asset preview'),
+   specs:productSpecs(p),sets:fullSetLinks(p)
+  };
+ });
+}
 function seoProductPage(p,canCheckout){
  const category=seoCollections.find(g=>g.filter(p))||seoGroups.find(g=>g.path===(p.room==='Outdoor'?'/landscape-design-assets':p.category==='Furniture'?'/3d-furniture':'/set-design-assets'));
  const specs=productSpecs(p,'data');
@@ -3188,7 +3201,7 @@ function sitemapVersions(){
  for(const g of seoCollections)add(g.path,storefront(g.path.slice(1),null,true),shopCards(g),definitions.collectionSubject(g.heading));
  for(const g of seoGroups)add(g.path,seoCategoryPage(g));
  for(const g of [comparison,comparison.warehouse])add(g.path,seoComparisonPage(g));
- for(const g of resources.pages)add(g.path,resources.render(g,storeDomain,seoPage));
+ for(const g of resources.pages)add(g.path,resourcePage(g));
  add(licence.path,licencePage());
  add(changelog.path,changelogPage());
  for(const p of publicListings)add(productPath(p),seoProductPage(p,true),null,definitions.productSubject(p));
@@ -3377,7 +3390,7 @@ if(['GET','HEAD'].includes(req.method)){
   res.writeHead(200,h);
   if(req.method==='HEAD')return res.end();
   const html=group===changelog?changelogPage():
-    resources.pages.includes(group)?resources.render(group,storeDomain,seoPage):
+    resources.pages.includes(group)?resourcePage(group):
     group===licence?licencePage():
     (group===comparison||group===comparison.warehouse)?seoComparisonPage(group):
     group?seoCategoryPage(group):seoProductPage(product,isEnabled());
@@ -3641,11 +3654,24 @@ checkTitle(testHomeHtml,'/');
 for(const group of seoCollections)checkTitle(storefront(group.path.slice(1)),group.path);
 for(const group of seoGroups)checkTitle(seoCategoryPage(group),group.path);
 for(const g of resources.pages){
- const html=resources.render(g,storeDomain,seoPage);
+ const html=resourcePage(g);
  checkTitle(html,g.path);
  assert(testHomeHtml.includes('href="'+g.path+'"'));
  assert(seoSitemap().includes(storeDomain+g.path+'</loc>'));
  assertOpeningDefinition(g.path,html);
+ if(!g.body){
+  assert(!html.includes('class="dr-product"'));
+  continue;
+ }
+ for(const [,id] of g.body.matchAll(/href="\/products\/([a-z0-9-]+)"/g)){
+  const p=seoById.get(id);
+  assert(p,'Missing article product: '+id);
+  assert(html.includes('href="'+productPath(p)+'"'));
+  assert(html.includes('<template id="dr-'+id+'"'));
+  assert(html.includes('href="'+seoEscape(listingPath(p))+'"'));
+  assert(html.includes(productSpecs(p)));
+ }
+ for(const [,script] of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new (require('node:vm').Script)(script);
 }
 for(const guide of [comparison,comparison.warehouse])checkTitle(seoComparisonPage(guide),guide.path);
 checkTitle(licencePage(),licence.path);
