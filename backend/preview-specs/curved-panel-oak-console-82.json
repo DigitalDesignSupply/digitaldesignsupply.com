@@ -1,0 +1,33 @@
+{
+  "id": "curved-panel-oak-console-82",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "138aaf9cdbd48fc971c2b0c02631d2dd5cda0a5291bd9a7a74f0b35c9ceeadf0"
+    },
+    {
+      "label": "Detail",
+      "sha256": "f98ac6d965ad660484e3e923cef19d67f5d1c9f2fb60f90359ddda90af6a9c96"
+    },
+    {
+      "label": "Front",
+      "sha256": "450224fefcd08b915cac3846c91fa2973ea8330a4555bf5fee6975ce40ba6aa6"
+    },
+    {
+      "label": "Right side",
+      "sha256": "0e9879e7910b2084f2c9c480431cb48e6ed4b391ea62331abeefa769e6a51bb4"
+    },
+    {
+      "label": "Underside",
+      "sha256": "f45c4f9102f55007ddfd4ca54351aefb9f2de5e736731d3f0a4c0c33ee0281a9"
+    }
+  ],
+  "files": {
+    "backend/cards/curved-panel-oak-console-82-reference.jpg": "6ce02786eed7543e900d6e23c8197ad53f3d1fcadaf769cc09f0a205326c84f7",
+    "social/curved-panel-oak-console-82.jpg": "8a13a9d5d8e0c08af43e9bed68c50c8a8dc7d7b092d10b906b0a6a947c0f8286",
+    "backend/tiles/curved-panel-oak-console-82-192x160.webp": "70433706b4e8d42bfd5558baf3d230f5a7536374180fe8c3fbd185a71dbda104",
+    "backend/tiles/curved-panel-oak-console-82-336x280.webp": "b732adb66b2bf6b364b5e50763db09f5efc15d2f164330a9f439e76d12d940f1",
+    "backend/tiles/curved-panel-oak-console-82-512x427.webp": "dcbdeace2650fe85692c4edad6f262207ce2e0ca1a5e16f617cd57eee34a5644",
+    "backend/tiles/curved-panel-oak-console-82-672x560.webp": "6b668ecf1672df9f5cd7aac0ae944615ebf1179150dde043a093622db0b8ee2b"
+  }
+}
