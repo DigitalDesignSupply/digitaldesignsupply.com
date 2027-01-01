@@ -1,0 +1,33 @@
+{
+  "id": "stepped-arch-pine-console-72",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "eb7b2e42a64f19231b9fc60d2569848d66518daa1fb37e312eadab8015184f4c"
+    },
+    {
+      "label": "Detail",
+      "sha256": "26ab2a384a1fa56be10218f82e3e0f2661e40464afd6baa9e7be5edd1353d956"
+    },
+    {
+      "label": "Front",
+      "sha256": "d4db3589d2dd3fc2d39140e60030692e04983db88171a80f6975ae001d2a7119"
+    },
+    {
+      "label": "Right side",
+      "sha256": "6c3431c4fe0ee62b570f6b8e9627251b2679dc3f59f6eea47da9232c85a57699"
+    },
+    {
+      "label": "Underside",
+      "sha256": "ae2f58f9a486d434b6f7f0bfbc335843714ffa884ba6fd594bac2b573768c75e"
+    }
+  ],
+  "files": {
+    "backend/cards/stepped-arch-pine-console-72-reference.jpg": "e35cb07afe6f1abe6c8309b0e805a9c5bfab66fcd03d646ff614ee48d4323192",
+    "social/stepped-arch-pine-console-72.jpg": "05b39a43c6ecb3cf89eeabdb73f7737f7361c6ed85c5ce8553c1bb62cfdd820c",
+    "backend/tiles/stepped-arch-pine-console-72-192x160.webp": "a2e6297d74d69052d4d8c43da3a29ff2ebba8dfe6ca1d790c7e4bacce9934c3a",
+    "backend/tiles/stepped-arch-pine-console-72-336x280.webp": "ccd130a5e5f897f7c2077009782b3613dd019c8012c7f157778af8afd0c6d68b",
+    "backend/tiles/stepped-arch-pine-console-72-512x427.webp": "2465c0e2a0b3e93bd9e342ccf23081efb3d61284129221725796d518d73cd6e9",
+    "backend/tiles/stepped-arch-pine-console-72-672x560.webp": "6621a6c53de4eb2fe019754ae5ce8bfa5eed786c321f67dead90ebd2abceb63c"
+  }
+}
