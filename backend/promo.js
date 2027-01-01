@@ -51,7 +51,7 @@
     update();
   }
   function poster() {
-    video.poster = '/promo/dds-promo-' + (phone.matches ? 'tall' : 'wide') + '.jpg';
+    video.poster = '/promo/dds-promo-' + (phone.matches ? 'tall' : 'wide') + '.jpg?v=2';
   }
   poster();
   video.controls = false;
