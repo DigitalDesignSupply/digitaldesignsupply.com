@@ -1,0 +1,33 @@
+{
+  "id": "matte-white-outdoor-lantern-wall-sconce",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "7d05ee2b2308fa0f62cf4e4c380355600767ec27793bcb1f1b082b834550edc3"
+    },
+    {
+      "label": "Detail",
+      "sha256": "5460ed129bb1ff47d7e30154de54fae84ef068cbcb38068e4d8b6e8c5f97b14a"
+    },
+    {
+      "label": "Front",
+      "sha256": "0f57cadf47eb6cca88253994f78b3ccddc67c59c43976c63ec8bb6122679016b"
+    },
+    {
+      "label": "Right side",
+      "sha256": "a2a98a3bbd22208fbb28dea58131b8e84fd773366bbd7913b9e168c7d3b58e52"
+    },
+    {
+      "label": "Top",
+      "sha256": "a9d058e989a4e056387643f562a2dad0965ceb2abae3489dbea03b8591e75d25"
+    }
+  ],
+  "files": {
+    "backend/cards/matte-white-outdoor-lantern-wall-sconce-reference.jpg": "2a39bd3f43b37a7718bfa6fe738bc0856d9dacbced91ec34e4303021c9d3dd59",
+    "social/matte-white-outdoor-lantern-wall-sconce.jpg": "61e8aeb54abc46a9ff15943c42a933f62ccb0775067d3e998ed04995520e9f87",
+    "backend/tiles/matte-white-outdoor-lantern-wall-sconce-192x160.webp": "7422230c676cf46f502bc40537d68881570ff327a8877a01d52f5f716fa331c4",
+    "backend/tiles/matte-white-outdoor-lantern-wall-sconce-336x280.webp": "aa74bc8bdee3b5c02ac8dee311b684df57ee00b456740c92522da67bbf6f293a",
+    "backend/tiles/matte-white-outdoor-lantern-wall-sconce-512x427.webp": "b1942a6abd2c9e80ab1fb7d420fbb91ea3475247aff20f613751c7ba3d922cf9",
+    "backend/tiles/matte-white-outdoor-lantern-wall-sconce-672x560.webp": "93af6e1ffb4662c53cfcb412ccbc4fb29f7e148d979974aac52370b895799619"
+  }
+}
