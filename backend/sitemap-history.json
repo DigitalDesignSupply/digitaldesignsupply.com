@@ -1,8 +1,8 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2027-01-01T18:11:31Z",
-      "digest": "8a59c4bd512cbee7812a912c00d0cd18a2bb721b494a5f7aa4e0ebcbf450cc94"
+      "lastmod": "2027-01-01T21:11:20Z",
+      "digest": "586bc17bfc9e2f7630a925e218c0a1e094b142c2307616bac9ebd0f42ad435d7"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
@@ -21,8 +21,8 @@
       "digest": "a13fc344097cc4b1efbccb5849aa3c941cdbaeccb422225800b92ae1abcc7b4d"
     },
     "/bookcases": {
-      "lastmod": "2027-01-01T02:20:30Z",
-      "digest": "00c7114b25af410229d2c926cceaf2dec1e3eb730b42e8cf1c028dc149a36d45"
+      "lastmod": "2027-01-01T21:11:20Z",
+      "digest": "8356074d26edb265381da5c3af74747ffd462155941308bfff8039d443598e01"
     },
     "/cabinets-and-storage": {
       "lastmod": "2027-01-01T02:35:22Z",
@@ -41,20 +41,20 @@
       "digest": "0e62f9955f2a1a1234951c8f77e7e16a32480bdfc609ab252fc41c935bfbcb32"
     },
     "/3d-furniture": {
-      "lastmod": "2027-01-01T18:11:31Z",
-      "digest": "79e5a611f2aa9b18e7272d048c295b2b25edb61140b9eabdaaf4c4c94adbf326"
+      "lastmod": "2027-01-01T21:11:20Z",
+      "digest": "8d7fb7a2d84d937b3b3e1fe00a13a9bb0c8d21d5d9f94209b09494959eb5a4f3"
     },
     "/set-design-assets": {
-      "lastmod": "2027-01-01T18:11:31Z",
-      "digest": "26ebf4d1a11b9f43de727681bf9e244367159892af183752c6d0c88538f25437"
+      "lastmod": "2027-01-01T21:11:20Z",
+      "digest": "e836a4e1ef8c1ebfe2bc22f936b66c98a36d7b150e71a21581dec0ddb333edad"
     },
     "/landscape-design-assets": {
       "lastmod": "2027-01-01T00:51:23Z",
       "digest": "b6a1c0cc126b5a563dd8f694526425eceb7e9ebf0e6e42415ddc0a8f39841d29"
     },
     "/cad-drafting-assets": {
-      "lastmod": "2027-01-01T18:11:31Z",
-      "digest": "616449a05f0e579e8dbe33ef1307dd125a3699642d111fc64deb76fbdd10517e"
+      "lastmod": "2027-01-01T21:11:20Z",
+      "digest": "2466643013a81ad1cab0ad21dc39cb01c3de3675d3607287492db28891e6dd05"
     },
     "/compare-3d-furniture": {
       "lastmod": "2026-12-29T14:26:02Z",
@@ -81,8 +81,8 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2027-01-01T18:11:31Z",
-      "digest": "b2b6ae3d73bc717800957f49895bd1ea93a02deb6a95f2039d63e122e3121694"
+      "lastmod": "2027-01-01T21:11:20Z",
+      "digest": "6c24f236cded978d988345ba0657a3e030eae4e228dd7026d9f50ea51f44beb2"
     },
     "/products/textured-black-gooseneck-wall-sconce": {
       "lastmod": "2027-01-01T00:51:23Z",
@@ -247,6 +247,10 @@
     "/products/double-sided-walnut-bookcase-68": {
       "lastmod": "2027-01-01T01:53:02Z",
       "digest": "8846509141fbf37cd0760dc3858dbf08923ce96056b7d9e8f912fce79b0e1060"
+    },
+    "/products/black-steel-and-pine-bookcase": {
+      "lastmod": "2027-01-01T21:11:20Z",
+      "digest": "7802256256e3e7577441294753dd39f75de2144cad71a0cad95b3a7306fd79bf"
     },
     "/products/rectangular-slatted-eucalyptus-outdoor-dining-table": {
       "lastmod": "2026-12-30T17:41:08Z",
