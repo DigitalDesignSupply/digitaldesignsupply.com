@@ -2462,6 +2462,24 @@ const esc=seoEscape;
 const publicListings=storefrontCatalog.filter(p=>p.active&&/^[a-z0-9-]+$/.test(p.id));
 const seoById=new Map(publicListings.map(p=>[p.id,p]));
 const productPath=p=>'/products/'+p.id;
+// Only this separate ZIP is public. Never resolve a customer-supplied product or file ID.
+const armchairFile=Object.freeze({file:'id:PVbe0j3d8MEAAAAAAAA_tw',filename:'Caramel_Armchair_Sample.zip',size:13254561});
+const armchairPath='/samples/'+armchairFile.filename;
+const armchairOffer=`<aside class="armchair-offer" aria-label="Free armchair pack">
+ <div class="armchair-copy">
+  <strong>${CARAMEL_LISTING.name}</strong>
+  <div>Not sure yet? <a id="armchair-download" href="${armchairPath}" download="${armchairFile.filename}">Download a free sample pack first.</a></div>
+  <div>Free ZIP (13.3 MB) · SketchUp model, transparent three-quarter PNG and a DXF with four views.</div>
+  <span role="status"></span>
+  <div><a href="${productPath(CARAMEL_LISTING)}">View the full pack · $2.99</a></div>
+  <div>Adds Blender, FBX, textured OBJ, STL, 3MF and four more PNG views.</div>
+ </div>
+ <figure>
+  <img width="1800" height="600" loading="lazy" src="/preview/armchair-formats.webp" alt="The same chair as a front elevation from the DXF, an untextured STL mesh and a Blender render with caramel upholstery and walnut-stained wood.">
+  <figcaption><span>CAD · DXF<small>Free + full</small></span><span>STL · 3D print<small>Full pack</small></span><span>Blender<small>Full pack</small></span></figcaption>
+ </figure>
+</aside>`;
+
 const listingPath=p=>'/'+shopCollection(p)+'?product='+p.id;
 const seoPrice=p=>p.price===0?'Free':'$'+Number(p.price).toFixed(2);
 const seoImage=p=>{
@@ -3228,23 +3246,6 @@ const catalogueFiles=new Map([
  ['/llms.txt',catalogueFile('text/plain',llmsText())]
 ]);
 
-// Only this separate ZIP is public. Never resolve a customer-supplied product or file ID.
-const armchairFile=Object.freeze({file:'id:PVbe0j3d8MEAAAAAAAA_tw',filename:'Caramel_Armchair_Sample.zip',size:13254561});
-const armchairPath='/samples/'+armchairFile.filename;
-const armchairOffer=`<aside class="armchair-offer" aria-label="Free armchair pack">
- <div class="armchair-copy">
-  <strong>${CARAMEL_LISTING.name}</strong>
-  <div>Not sure yet? <a id="armchair-download" href="${armchairPath}" download="${armchairFile.filename}">Download a free sample pack first.</a></div>
-  <div>Free ZIP (13.3 MB) · SketchUp model, transparent three-quarter PNG and a DXF with four views.</div>
-  <span role="status"></span>
-  <div><a href="${productPath(CARAMEL_LISTING)}">View the full pack · $2.99</a></div>
-  <div>Adds Blender, FBX, textured OBJ, STL, 3MF and four more PNG views.</div>
- </div>
- <figure>
-  <img width="1800" height="600" loading="lazy" src="/preview/armchair-formats.webp" alt="The same chair as a front elevation from the DXF, an untextured STL mesh and a Blender render with caramel upholstery and walnut-stained wood.">
-  <figcaption><span>CAD · DXF<small>Free + full</small></span><span>STL · 3D print<small>Full pack</small></span><span>Blender<small>Full pack</small></span></figcaption>
- </figure>
-</aside>`;
 function storefront(collection='',productId=null,canCheckout=enabled()){
  const items=collection?publicListings.filter(p=>inCollection(p,collection)):[];
  const useTiles=tileCollections.has(collection);
