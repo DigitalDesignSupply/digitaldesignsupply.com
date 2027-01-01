@@ -1,8 +1,8 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2027-01-01T00:29:08Z",
-      "digest": "edd7a20c0b0bcb2104328ceb731da61df644ff208b6565f277e225ecc7520bef"
+      "lastmod": "2027-01-01T00:30:32Z",
+      "digest": "08c4cfdb6ed2bd87c988184c8290c4f2cfab566fcd1d46ef4f25e715c23a9a85"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
@@ -37,20 +37,20 @@
       "digest": "479443b87f42c586d163bf35d7adf314f7e2311de60014771a7c89aef90a026e"
     },
     "/3d-furniture": {
-      "lastmod": "2027-01-01T00:29:08Z",
-      "digest": "5eed225ae450c52e30b55749e3eac46f9a1bc81f450c83ba504bf9f0a84efc3a"
+      "lastmod": "2027-01-01T00:30:32Z",
+      "digest": "ff4df536d80506d31e5c8d4694872c94c1baf9631b34864844663412f39c02e7"
     },
     "/set-design-assets": {
-      "lastmod": "2027-01-01T00:29:08Z",
-      "digest": "ca3a36a1d470fb71faa07cbb278d3359fd66786b983c42d4942d14cb4b225fe2"
+      "lastmod": "2027-01-01T00:30:32Z",
+      "digest": "ff5620d4b80926beaa44401f4fa4be099275cae6cfcc4cfcd31d48c3713e2874"
     },
     "/landscape-design-assets": {
       "lastmod": "2026-12-30T17:41:08Z",
       "digest": "6fbffd516f4365cada4ce50c8cb07fbaa194aeb54b0c10ff2af9dd2e6798cb8d"
     },
     "/cad-drafting-assets": {
-      "lastmod": "2027-01-01T00:29:08Z",
-      "digest": "7dc55678ca9a2670dfb5f8b7167b9cdd01c014bbf91609e57500756daf388073"
+      "lastmod": "2027-01-01T00:30:32Z",
+      "digest": "fe35157d8043ec756a137bcafe53aa18bf9442f44582c3526eccaaa9a4f0a1a0"
     },
     "/compare-3d-furniture": {
       "lastmod": "2026-12-29T14:26:02Z",
@@ -77,8 +77,8 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2027-01-01T00:29:08Z",
-      "digest": "ccc28ad9adf57b9040cfcde12ab42e378503d6146b9561086a1a39702cafc4e4"
+      "lastmod": "2027-01-01T00:30:32Z",
+      "digest": "4e6b5613289bee349967b7229a3f204d12b347d60f85621baa668b7ca54d1d83"
     },
     "/products/bronze-mission-outdoor-wall-sconce": {
       "lastmod": "2027-01-01T00:29:08Z",
@@ -211,6 +211,10 @@
     "/products/round-slatted-eucalyptus-outdoor-dining-table": {
       "lastmod": "2026-12-30T17:41:08Z",
       "digest": "05b4fdc0a80cc9af576ff1e9f51bb41d25bf1569d51781bfae8d1ffe01455877"
+    },
+    "/products/carved-mango-wood-media-console-82": {
+      "lastmod": "2027-01-01T00:30:32Z",
+      "digest": "64295e715cbec81632edb031cf08b68ea9b367e58f810193e186a448172fbd5e"
     },
     "/products/ash-tapered-dining-table-200cm": {
       "lastmod": "2027-01-01T00:29:08Z",
