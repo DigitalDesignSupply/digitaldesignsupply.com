@@ -1,16 +1,16 @@
 {
   "pages": {
     "/": {
-      "lastmod": "2027-01-01T17:37:58Z",
-      "digest": "dc88fa9edc964e3b4ed702c496e0e5ede8770f4826cd694ba99fb58d610e4cf3"
+      "lastmod": "2027-01-01T17:41:28Z",
+      "digest": "3aa5dec5697fbde57d1f096ba527700859180bf2351763fc0b4f6d8a1379ada3"
     },
     "/custom-request": {
       "lastmod": "2026-12-29T04:59:58Z",
       "digest": "76506ed5c60f9126dee4dd98e5b188565763a3bfba15d41551ea33449cae9fdd"
     },
     "/chairs": {
-      "lastmod": "2027-01-01T02:20:30Z",
-      "digest": "0b7e509a4014cea8473b347dfdf46a6b9c6eade8b65d6490d84a9425f726944f"
+      "lastmod": "2027-01-01T17:41:28Z",
+      "digest": "2e7d9c7f003db38cc71eaafab0b54c916108b647d6cf7301c1d95b37a6c6630b"
     },
     "/sofas": {
       "lastmod": "2027-01-01T02:20:30Z",
@@ -41,20 +41,20 @@
       "digest": "0e62f9955f2a1a1234951c8f77e7e16a32480bdfc609ab252fc41c935bfbcb32"
     },
     "/3d-furniture": {
-      "lastmod": "2027-01-01T17:37:58Z",
-      "digest": "570f5320e09d1f17c7f7a1a3e59f83d05e54b57612e43816d34f786c4dbcfaa1"
+      "lastmod": "2027-01-01T17:41:28Z",
+      "digest": "271d01e339ca0ff58f700ba2dd775a12fa949b41c30fefae5fc5d2111b243941"
     },
     "/set-design-assets": {
-      "lastmod": "2027-01-01T17:37:58Z",
-      "digest": "5f876ac11c0d9890375ee9f60bce6ee29bdf5aed0ca28b31f8e37ce00860c468"
+      "lastmod": "2027-01-01T17:41:28Z",
+      "digest": "729d3831e70014a65becdd2c4ffaf742eb6aa6798f9f7fe5ec71462afb5b7bae"
     },
     "/landscape-design-assets": {
       "lastmod": "2027-01-01T00:51:23Z",
       "digest": "b6a1c0cc126b5a563dd8f694526425eceb7e9ebf0e6e42415ddc0a8f39841d29"
     },
     "/cad-drafting-assets": {
-      "lastmod": "2027-01-01T17:37:58Z",
-      "digest": "0363c1fb87fb23ffe27b2a686f28c306845a6ec195c12b70c4b6b63722687fdb"
+      "lastmod": "2027-01-01T17:41:28Z",
+      "digest": "01726b2bed538fbdfae96cbd08e9d396a1b111f493d089e1f5ae9992cb744854"
     },
     "/compare-3d-furniture": {
       "lastmod": "2026-12-29T14:26:02Z",
@@ -81,8 +81,8 @@
       "digest": "fb3ebf0ac8de118c39a89a39c54333551e48d74928f608e4a4d14e257ff51fd3"
     },
     "/changelog": {
-      "lastmod": "2027-01-01T17:37:58Z",
-      "digest": "cfb4890dddd6f3d425e177513e6b30672227194f65a29015be7f8437c6aa6214"
+      "lastmod": "2027-01-01T17:41:28Z",
+      "digest": "fe6ba798263ed9a19a766bd5407684e95a92cfc4e2db0d06f0372d7c0e656736"
     },
     "/products/textured-black-gooseneck-wall-sconce": {
       "lastmod": "2027-01-01T00:51:23Z",
@@ -323,6 +323,10 @@
     "/products/upholstered-ash-dining-chair": {
       "lastmod": "2027-01-01T00:29:08Z",
       "digest": "ebe1c90c74ee92aeea54f1219a3216a1e9b642b725810b06e6abb3f24d0a5fed"
+    },
+    "/products/black-mesh-office-chair": {
+      "lastmod": "2027-01-01T17:41:28Z",
+      "digest": "b7bcb0a0fbc0fc8e1f5e5ddee532361e21a076443209b35df9fa9891107f991b"
     },
     "/products/curved-back-ash-dining-chair": {
       "lastmod": "2027-01-01T00:29:08Z",
