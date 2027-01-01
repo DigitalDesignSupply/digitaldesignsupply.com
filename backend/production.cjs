@@ -2208,7 +2208,7 @@ function collectionCards(groups){
   sofas:['Sofas','individual sofa','Cement track arm loveseat','workflow-sofas.webp',960,366,560,45,390,270],
   tables:['Tables','individual table','Black pedestal dining table','workflow-tables.webp',960,366,565,10,390,345],
   bookcases:['Bookcases','design','Geometric half-moon bookcase pair','geometric-half-moon-bookcase-set-672x560.webp',672,560,20,106,384,380],
-  'cabinets-and-storage':['Cabinets &amp; Storage','storage piece','Wave front walnut credenza','workflow-cabinets-and-storage.webp',960,366,570,79,376,206],
+  'cabinets-and-storage':['Cabinets &amp; Storage','storage piece','Wave front walnut credenza','workflow-cabinets-and-storage.webp',960,366,282,115,270,145],
   'light-fixtures':['Light Fixtures','design','Bronze mission wall sconce','workflow-light-fixtures.webp',960,366,600,10,315,350],
   'decorative-details':['Decorative Details','decorative asset','Double scroll corbel','workflow-decorative-details.webp',960,366,603,8,310,350],
   'outdoor-furniture':['Outdoor Furniture','design','Antique bronze outdoor dining table and matching chairs','antique-bronze-patio-dining-set-672x538.webp',672,538,28,105,413,355]

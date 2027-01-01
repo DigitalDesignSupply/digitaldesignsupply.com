@@ -91,11 +91,6 @@
   display:block;position:absolute;left:var(--source-left);top:var(--source-top);
   width:var(--source-width);max-width:none;height:auto
 }
-/* The original studio render has a neutral backdrop; soften its edges into the card. */
-.dds-home #products .cabinets-and-storage-collection .format-crop {
-  mask-image:linear-gradient(to right,transparent,black 5%,black 95%,transparent),linear-gradient(to bottom,transparent,black 5%,black 95%,transparent);
-  mask-composite:intersect
-}
 @media (min-width:1000px) and (max-width:1160px) {
   .dds-home #products .format-title {padding:14px 12px 0;min-height:83px;gap:6px}
   .dds-home #products .format-title h3 {font-size:19px}
