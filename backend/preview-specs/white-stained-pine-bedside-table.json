@@ -1,0 +1,33 @@
+{
+  "id": "white-stained-pine-bedside-table",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "45c68c55ad2c5a1f0ec1994b089d26d8982cf3afad5f15787b320fdc7ac63fb8"
+    },
+    {
+      "label": "Detail",
+      "sha256": "d9237077447c6c0b120ff80c01a4325cfb7b0efd785d0a880a42e95e5e7a1edd"
+    },
+    {
+      "label": "Front",
+      "sha256": "bc0c5dbef0606669078063bf5b418f1546c06a6375f940ee256b1b1a3dc98cdc"
+    },
+    {
+      "label": "Right side",
+      "sha256": "e58210e19a6a4069b778c58590ce699ee51b2f2b392984dcddd54ff2f062c5f8"
+    },
+    {
+      "label": "Top removed",
+      "sha256": "4b98908368f66591fb072fcee9da90b8e6f860365b1756e322784cd178af927f"
+    }
+  ],
+  "files": {
+    "backend/cards/white-stained-pine-bedside-table-reference.jpg": "e43ab2ef299975001c1dece16f85b6d486151b149c4bcccc39b8251a8015c4f4",
+    "social/white-stained-pine-bedside-table.jpg": "19c46b3be51564b85089b53c9760a7aab593a1a10676b69dcedd0753527019ba",
+    "backend/tiles/white-stained-pine-bedside-table-192x160.webp": "ec66033d25d4f8c6b694ddb5e67db5837363669651a949aee14dab29838c6425",
+    "backend/tiles/white-stained-pine-bedside-table-336x280.webp": "02016ea6b42609405cecd506fb16380e58c0093b9185c89b11b7e12c71b10c5c",
+    "backend/tiles/white-stained-pine-bedside-table-512x427.webp": "68315a8ced26b1530d3fb6e3c2634bcb134045059de9dd6499c7c573e1e5856f",
+    "backend/tiles/white-stained-pine-bedside-table-672x560.webp": "0ef120c92048788873b64bdcdfe8788e70e148efe5176641abbfe2f66f4bbb43"
+  }
+}
