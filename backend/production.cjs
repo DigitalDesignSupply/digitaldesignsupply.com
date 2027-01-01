@@ -2201,28 +2201,32 @@ function previewAlt(p,tile=false){
  }
 }
 function collectionCards(groups){
- // Crop the existing public model views rather than generating replacement furniture.
- // The crop rectangles use source-image pixels (x, y, width, height).
+ // Use the original product art and its matching CAD drawing, without duplicating
+ // the entire multi-view sheet or inventing dimensions. Rectangles are source pixels.
  const covers={
-  chairs:['Chairs','individual chair','Chestnut Chesterfield armchair','workflow-chairs.webp',960,366,560,36,390,290],
-  sofas:['Sofas','individual sofa','Cement track arm loveseat','workflow-sofas.webp',960,366,560,45,390,270],
-  tables:['Tables','individual table','Black pedestal dining table','workflow-tables.webp',960,366,565,10,390,345],
-  bookcases:['Bookcases','design','Geometric half-moon bookcase pair','geometric-half-moon-bookcase-set-672x560.webp',672,560,20,106,384,380],
-  'cabinets-and-storage':['Cabinets &amp; Storage','storage piece','Wave front walnut credenza','workflow-cabinets-and-storage.webp',960,366,282,115,270,145],
-  'light-fixtures':['Light Fixtures','design','Bronze mission wall sconce','workflow-light-fixtures.webp',960,366,600,10,315,350],
-  'decorative-details':['Decorative Details','decorative asset','Double scroll corbel','workflow-decorative-details.webp',960,366,603,8,310,350],
-  'outdoor-furniture':['Outdoor Furniture','design','Antique bronze outdoor dining table and matching chairs','antique-bronze-patio-dining-set-672x538.webp',672,538,28,105,413,355]
+  chairs:['Chairs','individual chair','Chestnut Chesterfield armchair',['workflow-chairs.webp',960,366,560,36,390,290],['workflow-chairs.webp',960,366,12,85,252,205]],
+  sofas:['Sofas','individual sofa','Cement track arm loveseat',['workflow-sofas.webp',960,366,560,45,390,270],['workflow-sofas.webp',960,366,12,90,252,180]],
+  tables:['Tables','individual table','Black pedestal dining table',['workflow-tables.webp',960,366,565,10,390,345],['workflow-tables.webp',960,366,15,75,240,220]],
+  bookcases:['Bookcases','design','Geometric half-moon bookcase pair',['geometric-half-moon-bookcase-set-672x560.webp',672,560,20,106,384,380],['geometric-half-moon-bookcase-set-672x560.webp',672,560,420,104,236,181]],
+  'cabinets-and-storage':['Cabinets &amp; Storage','storage piece','Wave front walnut credenza',['workflow-cabinets-and-storage.webp',960,366,282,115,270,145],['workflow-cabinets-and-storage.webp',960,366,8,112,265,142]],
+  'light-fixtures':['Light Fixtures','design','Bronze mission wall sconce',['workflow-light-fixtures.webp',960,366,600,10,315,350],['workflow-light-fixtures.webp',960,366,51,43,178,288]],
+  'decorative-details':['Decorative Details','decorative asset','Double scroll corbel',['workflow-decorative-details.webp',960,366,603,8,310,350],['workflow-decorative-details.webp',960,366,55,32,171,302]],
+  'outdoor-furniture':['Outdoor Furniture','design','Antique bronze outdoor dining table and matching chairs',['antique-bronze-patio-dining-set-672x538.webp',672,538,28,105,413,355],['workflow-outdoor-patio-plan.webp',380,365,0,0,380,365]]
  };
+ function view(crop,kind,subject,index){
+  const [source,sw,sh,x,y,w,h]=crop;
+  const drafting=kind==='draft';
+  const width=Math.min(drafting?36:68,(drafting?55:83)*w/h/1.5);
+  const cropStyle='--crop-ratio:'+w+'/'+h+';--crop-width:'+width.toFixed(3)+'%;--source-width:'+(sw/w*100).toFixed(4)+'%;--source-left:'+(-x/w*100).toFixed(4)+'%;--source-top:'+(-y/h*100).toFixed(4)+'%';
+  return `<span class="format-crop format-${kind}" style="${cropStyle}"><img class="format-cover" width="${sw}" height="${sh}" loading="${index<4?'eager':'lazy'}" decoding="async" src="/preview/tiles/${source}" alt="${subject}, ${drafting?'CAD line drawing':'full-color model preview'}"></span>`;
+ }
  return groups.map(({id,items},index)=>{
-  const [title,noun,subject,source,sw,sh,x,y,w,h]=covers[id];
+  const [title,noun,subject,render,draft]=covers[id];
   const count=items.length+' '+noun+(items.length===1?'':'s');
-  const cropStyle='--crop-ratio:'+w+'/'+h+';--crop-width:'+Math.min(94,93*w/h/1.5).toFixed(3)+'%;--source-width:'+(sw/w*100).toFixed(4)+'%;--source-left:'+(-x/w*100).toFixed(4)+'%;--source-top:'+(-y/h*100).toFixed(4)+'%';
   return `<article class="product format-card ${id}-collection">
    <a class="format-link" href="/${id}" aria-label="Browse ${title} collection, ${count}">
     <div class="format-title"><div><h3>${title}</h3><span>${count}</span></div><b aria-hidden="true">→</b></div>
-    <div class="format-art"><span class="format-crop" style="${cropStyle}">
-     <img class="format-cover" width="${sw}" height="${sh}" loading="${index<4?'eager':'lazy'}" decoding="async" src="/preview/tiles/${source}" alt="${subject}, full-color model preview">
-    </span></div>
+    <div class="format-art">${view(draft,'draft',subject,index)}${view(render,'render',subject,index)}</div>
    </a>
   </article>`;
  }).join('');
@@ -4558,7 +4562,7 @@ const card=renderCover([{id:'chairs',items:chairs}]);
 assert(card.includes('href="/chairs"')&&card.includes(chairs.length+' individual chairs'));
 const largerCard=renderCover([{id:'chairs',items:[...chairs,{id:'new-chair'}]}]);
 assert(largerCard.includes((chairs.length+1)+' individual chairs'));
-assert.equal((largerCard.match(/<img /g)||[]).length,1);
+assert.equal((largerCard.match(/<img /g)||[]).length,2);
 assert(testHomeHtml.includes('const collectionPage="";'));
 assert(!testHomeHtml.includes('<nav class="collection-nav"'));
 assert.equal(productRoom({name:'Patio Dining Chair'}),'Outdoor');
@@ -4694,10 +4698,11 @@ const tableCard=renderCover([{id:'tables',items:tables}]);
 assert(tableCard.includes('href="/tables"')&&!tableCard.includes('data-add'));
 for(const html of [card,sofaCard,tableCard,bookcaseCard,storageCard,fixtureCard,decorativeCard,outdoorCard]){
  const slug=html.match(/href="\/([a-z-]+)"/)[1];
- const url=html.match(/src="(\/preview\/tiles\/[^"]+\.webp)"/)[1];
- assert(tileAssets.has(url),slug+' collection preview missing');
- assert.equal((html.match(/<img /g)||[]).length,1);
- assert(html.includes('full-color model preview'));
+ const urls=[...html.matchAll(/src="(\/preview\/tiles\/[^"]+\.webp)"/g)].map(m=>m[1]);
+ assert.equal(urls.length,2);
+ for(const url of urls)assert(tileAssets.has(url),slug+' collection preview missing: '+url);
+ assert.equal((html.match(/<img /g)||[]).length,2);
+ assert(html.includes('CAD line drawing')&&html.includes('full-color model preview'));
  assert(html.indexOf('<h3>')<html.indexOf('<img '));
  assert(!html.includes('workflow-split-')&&!html.includes('format-views')&&!html.includes('data-add'));
 }

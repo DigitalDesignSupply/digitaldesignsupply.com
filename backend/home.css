@@ -43,70 +43,83 @@
 .dds-home #filters .categories button {padding-inline:9px}
 .dds-home #filters .filtertools select {max-width:138px}
 .dds-home #products:has(.format-card) {grid-template-columns:repeat(4,minmax(0,1fr))}
-/* Category-first cards: full-colour source views, quiet color fields and one link. */
+/* A compact designer's study: colored title block, drafting paper, original CAD and model. */
 .dds-home #products .format-card {
-  --tile-bg:#e9e1d5;--tile-ink:#534b43;
+  --tile-accent:#65594d;--tile-paper:#f7f3ec;
   min-width:0;grid-column:auto;align-self:stretch;overflow:hidden;
-  border:1px solid var(--tile-bg);border-radius:10px;background:var(--tile-bg);
-  box-shadow:none;color:var(--tile-ink);isolation:isolate
+  border:1px solid color-mix(in srgb,var(--tile-accent) 53%,white);
+  border-radius:9px;background:var(--tile-paper);box-shadow:none;isolation:isolate
 }
-.dds-home #products .chairs-collection {--tile-bg:#f2d2c5;--tile-ink:#713b2c}
-.dds-home #products .sofas-collection {--tile-bg:#d2e3ed;--tile-ink:#284c65}
-.dds-home #products .tables-collection {--tile-bg:#f3e1b4;--tile-ink:#6e4e16}
-.dds-home #products .bookcases-collection {--tile-bg:#dfd8ef;--tile-ink:#53446e}
-.dds-home #products .cabinets-and-storage-collection {--tile-bg:#edd1de;--tile-ink:#70394f}
-.dds-home #products .light-fixtures-collection {--tile-bg:#cce7e2;--tile-ink:#245b55}
-.dds-home #products .decorative-details-collection {--tile-bg:#e8ded3;--tile-ink:#594e43}
-.dds-home #products .outdoor-furniture-collection {--tile-bg:#d8e8c9;--tile-ink:#345b33}
+.dds-home #products .chairs-collection {--tile-accent:#884938;--tile-paper:#f9f0e9}
+.dds-home #products .sofas-collection {--tile-accent:#355d78;--tile-paper:#eef3f6}
+.dds-home #products .tables-collection {--tile-accent:#8a611c;--tile-paper:#faf4e4}
+.dds-home #products .bookcases-collection {--tile-accent:#605078;--tile-paper:#f1edf6}
+.dds-home #products .cabinets-and-storage-collection {--tile-accent:#773d55;--tile-paper:#f7edf0}
+.dds-home #products .light-fixtures-collection {--tile-accent:#23625c;--tile-paper:#eaf4f0}
+.dds-home #products .decorative-details-collection {--tile-accent:#66584a;--tile-paper:#f7f3ec}
+.dds-home #products .outdoor-furniture-collection {--tile-accent:#425f36;--tile-paper:#eff4e8}
 .dds-home #products .format-link {
-  display:flex;flex-direction:column;flex:1;color:inherit;text-decoration:none;
-  min-width:0
+  display:flex;flex-direction:column;flex:1;color:inherit;text-decoration:none;min-width:0
 }
 .dds-home #products .format-title {
-  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
-  padding:18px 17px 0;min-height:80px
+  display:flex;align-items:flex-start;justify-content:space-between;gap:9px;
+  padding:14px 16px 12px;min-height:77px;
+  background:var(--tile-accent);color:#fffdf7
 }
 .dds-home #products .format-title > div {min-width:0}
 .dds-home #products .format-title h3 {
-  color:var(--tile-ink);font-size:clamp(20px,1.65vw,25px);
+  color:#fffdf7;font-size:clamp(20px,1.65vw,25px);
   font-weight:750;line-height:1.12;letter-spacing:-.035em;margin:0 0 5px;
   overflow-wrap:break-word
 }
 .dds-home #products .format-title span {
-  display:block;font-size:13px;line-height:1.25;color:#3e4943;font-weight:500
+  display:block;font-size:13px;line-height:1.25;color:#fffdf7;font-weight:500
 }
-.dds-home #products .format-title b {font:22px/1.2 Arial,sans-serif;flex:none;color:var(--tile-ink)}
+.dds-home #products .format-title b {font:22px/1.2 Arial,sans-serif;flex:none;color:#fffdf7}
 .dds-home #products .format-link:is(:hover,:focus-visible) h3 {text-decoration:underline;text-underline-offset:4px}
-.dds-home #products .format-link:focus-visible {outline:3px solid var(--tile-ink);outline-offset:-4px}
+.dds-home #products .format-link:focus-visible {outline:3px solid var(--tile-accent);outline-offset:-4px}
 .dds-home #products .format-art {
-  display:flex;align-items:center;justify-content:center;aspect-ratio:3/2;
-  margin-top:auto;min-width:0;padding:2px 10px 12px;overflow:hidden
+  position:relative;aspect-ratio:3/2;margin-top:auto;min-width:0;overflow:hidden;
+  /* Fine guide grid evokes drafting vellum without obscuring the model. */
+  background-color:var(--tile-paper);
+  background-image:linear-gradient(to right,color-mix(in srgb,var(--tile-accent) 8%,transparent) 1px,transparent 1px),
+                   linear-gradient(to bottom,color-mix(in srgb,var(--tile-accent) 8%,transparent) 1px,transparent 1px);
+  background-size:24px 24px
 }
 .dds-home #products .format-crop {
-  display:block;position:relative;overflow:hidden;flex:none;
-  width:var(--crop-width);aspect-ratio:var(--crop-ratio);
-  mix-blend-mode:multiply
+  display:block;position:absolute;overflow:hidden;width:var(--crop-width);
+  aspect-ratio:var(--crop-ratio);mix-blend-mode:multiply
+}
+.dds-home #products .format-draft {
+  top:9%;left:4%;opacity:.72;filter:grayscale(1);z-index:0;
+  mask-image:linear-gradient(to right,black 0%,black 86%,transparent 100%)
+}
+.dds-home #products .format-render {
+  right:3%;bottom:7%;z-index:1
 }
 .dds-home #products .format-cover {
   display:block;position:absolute;left:var(--source-left);top:var(--source-top);
   width:var(--source-width);max-width:none;height:auto
 }
+.dds-home #products .outdoor-furniture-collection .format-draft {
+  opacity:.82;filter:grayscale(1) brightness(.75) contrast(2)
+}
 @media (min-width:1000px) and (max-width:1160px) {
-  .dds-home #products .format-title {padding:14px 12px 0;min-height:83px;gap:6px}
+  .dds-home #products .format-title {padding:13px 11px 10px;min-height:82px;gap:5px}
   .dds-home #products .format-title h3 {font-size:19px}
 }
 @media (max-width:760px) {
   .dds-home #products:has(.format-card) {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .dds-home #products .format-title {padding:14px 11px 0;gap:5px;min-height:76px}
+  .dds-home #products .format-title {padding:12px 10px 10px;gap:5px;min-height:75px}
   .dds-home #products .format-title h3 {font-size:clamp(18px,3.7vw,23px)}
   .dds-home #products .format-title b {font-size:18px}
+  .dds-home #products .format-art {background-size:18px 18px}
 }
 @media (max-width:580px) {
-  .dds-home #products .format-title {padding:11px 10px 0;min-height:71px}
+  .dds-home #products .format-title {padding:10px 9px 8px;min-height:80px}
   .dds-home #products .format-title h3 {font-size:clamp(16px,4.3vw,20px)}
   .dds-home #products .format-title span {font-size:12px}
   .dds-home #products .format-title b {display:none}
-  .dds-home #products .format-art {padding:0 5px 9px}
 }
 
 .shop-assurance {display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;justify-content:space-between;margin-top:14px;color:#425149;font-size:14px}
