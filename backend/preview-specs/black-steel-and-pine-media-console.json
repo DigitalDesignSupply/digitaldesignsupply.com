@@ -1,0 +1,33 @@
+{
+  "id": "black-steel-and-pine-media-console",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "4b44767ac659076763e01eb8068acba16329a68064205b664c1cab17240ad1d4"
+    },
+    {
+      "label": "Detail",
+      "sha256": "203dd02925dedf2af9a35bf39e9ace41687f54ac040a36c0d66a4c2b74640dc8"
+    },
+    {
+      "label": "Front",
+      "sha256": "49167cedd2a40023118aa6347d6f4a7160ae91530efb9a5ec560083ee845945f"
+    },
+    {
+      "label": "Right side",
+      "sha256": "fc2026ccdd2b521d149ed42fe4645e104dc068d9fc8a13a854b8ff0cac939165"
+    },
+    {
+      "label": "Center door open",
+      "sha256": "dca577e6b37a11209fa537d2a9107073fd3ae1c0bdaf2c1d3163b02cc9d23b20"
+    }
+  ],
+  "files": {
+    "backend/cards/black-steel-and-pine-media-console-reference.jpg": "c3519ef322948a1ac48076d86fe1a1d45f2dc0e4eca2f584eb650b121580e425",
+    "social/black-steel-and-pine-media-console.jpg": "535820e54a0b4db86b151c5b888389d760b1793cbea4f5c366c5a8a799021dff",
+    "backend/tiles/black-steel-and-pine-media-console-192x160.webp": "85b1cd1df5d21997f15771b9e5327a2e6e58baafbd8b5627bbaf9b43c7775292",
+    "backend/tiles/black-steel-and-pine-media-console-336x280.webp": "13e309a4d1deb4d0fffacadca71e95ce854902830181af49abb0d193cfdd8288",
+    "backend/tiles/black-steel-and-pine-media-console-512x427.webp": "28eabbace6e80645dc978bb71ab27f7e6cc8b0eb3c4ac8f632917e8ddbae3c9b",
+    "backend/tiles/black-steel-and-pine-media-console-672x560.webp": "4c4cb88a8962f56696ad25830447ce231f8bcc9c03b7ccc3e73b5d48bd7dc783"
+  }
+}
