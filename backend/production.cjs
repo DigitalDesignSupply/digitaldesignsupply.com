@@ -99,7 +99,8 @@ const SOFA_ART=Object.freeze({
  "/preview/beige-ash-pendant-lamp-reference.jpg":{"filename":"Beige_Ash_Pendant_Lamp_Reference.jpg","file":"id:PVbe0j3d8MEAAAAAAAA_Rw","size":258153},
  "/preview/beige-ash-pendant-lamp-views.jpg":{"filename":"Beige_Ash_Pendant_Lamp_Views.jpg","file":"id:PVbe0j3d8MEAAAAAAAA_TA","size":254568},
  "/preview/beige-ash-pendant-lamp-cad.jpg":{"filename":"Beige_Ash_Pendant_Lamp_CAD.jpg","file":"id:PVbe0j3d8MEAAAAAAAA_SA","size":271341},
- "/preview/carved-mango-wood-media-console-82-reference.jpg":{"file":"id:PVbe0j3d8MEAAAAAAAA_cw","filename":"Carved_Mango_Wood_Media_Console_82_Reference.jpg","size":368411},
+ // Fall back to the seven-view sheet if the local composite is unavailable.
+ "/preview/carved-mango-wood-media-console-82-reference.jpg":{"file":"id:PVbe0j3d8MEAAAAAAAA_dg","filename":"Carved_Mango_Wood_Media_Console_82_Views.jpg","size":438154},
  "/preview/carved-mango-wood-media-console-82-views.jpg":{"file":"id:PVbe0j3d8MEAAAAAAAA_dg","filename":"Carved_Mango_Wood_Media_Console_82_Views.jpg","size":438154},
  "/preview/carved-mango-wood-media-console-82-cad.jpg":{"file":"id:PVbe0j3d8MEAAAAAAAA_cg","filename":"Carved_Mango_Wood_Media_Console_82_CAD.jpg","size":370061},
  "/preview/ash-tapered-dining-table-200cm-reference.jpg":{"file":"id:PVbe0j3d8MEAAAAAAAA_WA","filename":"Ash_Tapered_Dining_Table_200cm_Reference.jpg","size":165048},
@@ -1150,7 +1151,7 @@ const BOOKCASE_COLLECTION_CROPS=Object.freeze({
  [HALF_MOON.id]:{source:SOFA_ART[HALF_MOON.image],width:1800,height:1500,crop:[50,290,1015,1000]},
  [SUNMORY.id]:{source:SOFA_ART[SUNMORY.image],width:1800,height:1500,crop:[130,290,545,1010]}
 });
-const previewUrl=(id,src)=>id===DOCKSTA.id?src+'?v=2':src;
+const previewUrl=(id,src)=>(id===DOCKSTA.id||id===MANGO_CONSOLE.id)?src+'?v=2':src;
 const TABLE_COLLECTION_CROPS=Object.freeze({
  [ASH_TABLE_200.id]:{tile:'/preview/tiles/'+ASH_TABLE_200.id+'-672x560.webp',width:1800,height:1500,crop:[44,205,1712,1100]},
  [ASH_TABLE.id]:{tile:'/preview/tiles/'+ASH_TABLE.id+'-672x560.webp',width:1800,height:1500,crop:[115,100,1570,1300]},
@@ -2013,7 +2014,7 @@ function previewAlt(p,tile=false){
   case 'sunmory-tree-bookcase': return name+(tile?'three-quarter view':'three-quarter view and six orthographic views');
   case 'round-slatted-eucalyptus-outdoor-dining-table':
   case 'rectangular-slatted-eucalyptus-outdoor-dining-table':
-  case 'carved-mango-wood-media-console-82': return name+'five carved doors and matching end panels on a slender gunmetal frame';
+  case 'carved-mango-wood-media-console-82': return name+'three-quarter, front, left side and interior views with a close-up of the honeycomb carving';
   case 'ash-tapered-dining-table-200cm': return name+'long ash veneer top with a beveled edge and four tapered birch legs';
   case 'ash-tapered-dining-table': return name+'three-quarter view of pale ash top and tapered legs';
   case 'round-pedestal-dining-table-black':
@@ -2303,7 +2304,7 @@ const seoPrice=p=>p.price===0?'Free':'$'+Number(p.price).toFixed(2);
 const seoImage=p=>{
  if(p.id===DOCKSTA.id)return previewUrl(p.id,DOCKSTA.image);
  const jpg='/social/'+p.id+'.jpg';
- if(fs.existsSync(path.join(__dirname,'..',jpg)))return jpg;
+ if(fs.existsSync(path.join(__dirname,'..',jpg)))return previewUrl(p.id,jpg);
  if(Object.hasOwn(BRANDED_PREVIEW,p.id))return '/preview/branded/'+p.id+'.svg?v=dds1';
  if(p.id==='gold')return '/preview/catalog/'+p.id+'.webp';
  return /^\/preview\/[a-z0-9-]+\.(?:jpg|png|webp|svg)$/.test(p.image)?p.image:'';
@@ -4027,7 +4028,8 @@ assert.equal(resolveCard({id:CURVED_ASH_CHAIR.id}),CURVED_ASH_CHAIR.image);
 assert.equal(resolveCard({id:ACACIA_RECLINER.id}),ACACIA_RECLINER.image);
 assert.equal(resolveCard({id:ASH_PENDANT.id}),ASH_PENDANT.image);
 assert(localCards.has(DOCKSTA.image));
-assert.equal(resolveCard({id:MANGO_CONSOLE.id}),MANGO_CONSOLE.image);
+assert.equal(resolveCard({id:MANGO_CONSOLE.id}),MANGO_CONSOLE.image+'?v=2');
+assert.equal(seoImage(MANGO_CONSOLE),'/social/'+MANGO_CONSOLE.id+'.jpg?v=2');
 assert.equal(total(itemsFor([MANGO_CONSOLE.id])),299);
 assert.equal(checkoutForm(browser,itemsFor([MANGO_CONSOLE.id])).get('line_items[0][price]'),PRODUCTS[MANGO_CONSOLE.id].price);
 assert(productSpecs(MANGO_CONSOLE).includes('/s336299'));
@@ -4676,11 +4678,11 @@ for(const asset of ['dds-promo-wide','dds-promo-tall','dds-reel']){
 }
 assert.equal((await fetch(base+'/promo/production.cjs')).status,404);
 const headPreview=await fetch(base+SOFA_LISTING.image,{method:'HEAD'});assert.equal(headPreview.status,200);assert.equal(headPreview.headers.get('content-length'),String(firstBytes.length));
-for(const item of [MISSION_SCONCE,ASH_TABLE_200,CERAMIC_PENDANT,DOCKSTA,ASH_PENDANT,STOCKHOLM,LAUTERS,ROUND_ARM_SOFA,BONDHOLMEN_LOVESEAT,BONDHOLMEN_ARMCHAIR,EUCALYPTUS_TABLE,RECTANGULAR_EUCALYPTUS,ASH_PADDED_CHAIR,CURVED_ASH_CHAIR,ACACIA_RECLINER,CARAMEL_LISTING,CHAIR_LISTING,SOFA_LISTING]){
+for(const item of [MANGO_CONSOLE,MISSION_SCONCE,ASH_TABLE_200,CERAMIC_PENDANT,DOCKSTA,ASH_PENDANT,STOCKHOLM,LAUTERS,ROUND_ARM_SOFA,BONDHOLMEN_LOVESEAT,BONDHOLMEN_ARMCHAIR,EUCALYPTUS_TABLE,RECTANGULAR_EUCALYPTUS,ASH_PADDED_CHAIR,CURVED_ASH_CHAIR,ACACIA_RECLINER,CARAMEL_LISTING,CHAIR_LISTING,SOFA_LISTING]){
  const url='/'+shopCollection(item)+'?product='+item.id;
  const page=await (await fetch(base+url+'&utm_source=facebook')).text();
  assert(page.includes('<meta property="og:url" content="'+storeDomain+url+'">'));
- const imagePath='/social/'+item.id+'.jpg'+(item.id===DOCKSTA.id?'?v=2':'');
+ const imagePath='/social/'+item.id+'.jpg'+(item.id===DOCKSTA.id||item.id===MANGO_CONSOLE.id?'?v=2':'');
  assert(page.includes('<meta property="og:image" content="'+storeDomain+imagePath+'">'));
  const social=await fetch(base+imagePath);
  assert.equal(social.status,200);assert.equal(social.headers.get('content-type'),'image/jpeg');
