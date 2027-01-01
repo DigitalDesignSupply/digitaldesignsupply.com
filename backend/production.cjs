@@ -750,12 +750,13 @@ function event(name,fields={}){if(process.argv.includes('--self-test'))return;co
 const orderRef=id=>hash(id).slice(0,24);
 function orderPage(order,purchase=false){const {items,s}=order,id=s.id;const buyer=purchase&&heycatch.buyer(s);return '<span hidden id="dds-order" '+(buyer?'data-buyer="'+buyer+'" ':'')+'data-order="'+orderRef(id)+'" data-items="'+safeHtml(items.map(p=>p.id).join(','))+'" data-purchase="'+(purchase?'yes':'no')+'"></span><div class="eyebrow">Order confirmed · secure delivery</div><h1>Thank you for your order.</h1><p>Your digital assets are ready to download.</p><p class="muted">Order total: $'+(total(items)/100).toFixed(2)+' USD · Access expires '+new Date((s.created+maxAge)*1000).toISOString().slice(0,10)+' UTC</p><h2>Your files</h2><ul class="files">'+uniqueFiles(items).map((f,i)=>'<li><span>'+safeHtml(customerFilename(f))+'<small>'+(f.size/1e6).toFixed(2)+' MB</small></span><a class="btn" href="/download?session_id='+encodeURIComponent(id)+'&amp;file='+i+'">Download file</a></li>').join('')+'</ul><div class="recovery"><h2>Access on another device</h2><p>Save this private link to reopen your order on any browser until it expires. Anyone with this link can access your order; do not share it publicly.</p><a href="'+safeHtml(recoveryLink(s))+'">Open or copy your private order link</a></div><p><a href="/">Continue shopping</a></p>'}
 const emailConfigured=()=>Boolean(process.env.RESEND_API_KEY&&process.env.RECEIPT_FROM&&process.env.STRIPE_WEBHOOK_SECRET);
+const customerStories=require('./customer-stories.cjs');
 async function sendReceipt(order,call=stripe){
  if(!emailConfigured())throw Error('Receipt email not configured');
  const {s,items}=order;if(s.metadata?.sf_receipt_sent==='yes')return;
  const recipient=s.customer_details?.email;if(typeof recipient!=='string'||!recipient.includes('@'))throw Error('Receipt email unavailable');
  const link=recoveryLink(s),amount=(total(items)/100).toFixed(2),list=items.map(p=>p.name).join(', ');
- const response=await upstream('Receipt email','https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'stagefold-receipt-'+orderRef(s.id)},body:JSON.stringify({from:process.env.RECEIPT_FROM.replace(/^(?:Studio Supply|Stagefold)(?=\s*<)/i,'Digital Design Supply'),to:[recipient],subject:'Your Digital Design Supply order and downloads',text:'Thank you for your Digital Design Supply order. '+list+' — $'+amount+' USD. Your private download link (expires seven days after checkout): '+link,html:'<h1 style="color:#153b35;font-family:Arial,sans-serif">Thank you for your Digital Design Supply order.</h1><p>'+safeHtml(list)+' — $'+amount+' USD</p><p><a href="'+safeHtml(link)+'">Access your digital downloads</a></p><p>Keep this link private. It expires seven days after checkout.</p>'}),timeoutMs:12000});
+ const response=await upstream('Receipt email','https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'stagefold-receipt-'+orderRef(s.id)},body:JSON.stringify({from:process.env.RECEIPT_FROM.replace(/^(?:Studio Supply|Stagefold)(?=\s*<)/i,'Digital Design Supply'),to:[recipient],subject:'Your Digital Design Supply order and downloads',text:'Thank you for your Digital Design Supply order. '+list+' — $'+amount+' USD. Your private download link (expires seven days after checkout): '+link+'\n\n'+customerStories.invitation,html:'<h1 style="color:#153b35;font-family:Arial,sans-serif">Thank you for your Digital Design Supply order.</h1><p>'+safeHtml(list)+' — $'+amount+' USD</p><p><a href="'+safeHtml(link)+'">Access your digital downloads</a></p><p>Keep this link private. It expires seven days after checkout.</p><p>'+safeHtml(customerStories.invitation)+'</p>'}),timeoutMs:12000});
  if(!response.ok)throw Error('Receipt email HTTP '+response.status);
  await call('POST','checkout/sessions/'+encodeURIComponent(s.id),new URLSearchParams({'metadata[sf_receipt_sent]':'yes'}),'sf-receipt-mark-'+orderRef(s.id));event('receipt_sent',{order:orderRef(s.id)})
 }
@@ -3162,6 +3163,11 @@ function storefront(collection='',productId=null,canCheckout=enabled()){
 #product-suggestions [role=option]:hover,#product-suggestions [aria-selected=true]{background:var(--ink);color:var(--white)}
 @media(max-width:760px){.collection-page .search-wrap{flex:1 1 100%;max-width:none}#product-suggestions{width:100%}}
 </style></head>`);
+ if(!collection){
+   const stories=customerStories.renderStories(safeHtml);
+   if(stories)raw=raw.replace('</head>',()=>'<style>'+customerStories.css+'</style></head>')
+     .replace('<section class="section" id="about">',about=>stories+about);
+ }
  if(!collection)raw=promo.decorate(raw.replace(/<div class="actions"><a href="#shop"[\s\S]*?<\/div>/,homeCategories));
  if(!canCheckout)raw=raw.replace(/(<div id="demoBanner"[^>]*>)[^<]*/,'$1Checkout is temporarily closed.');
  if(!collection||collection==='chairs'||collection==='outdoor-furniture')raw=raw.replace('</head>',()=>'<style>'+mobileShopStyle+'</style></head>');
