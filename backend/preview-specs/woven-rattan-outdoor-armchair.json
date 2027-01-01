@@ -1,0 +1,33 @@
+{
+  "id": "woven-rattan-outdoor-armchair",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "6ffb5868a0ca160e95edbdb37e97ec0be8e5292f260a73997c9534cd1423dce5"
+    },
+    {
+      "label": "Detail",
+      "sha256": "a8e4450d02c66be21b85417b754025401d687d0990628b8dfe155a1c6e4439d1"
+    },
+    {
+      "label": "Front",
+      "sha256": "d9f06c37536b8f5abdd3a779d14df95f42a9aab03c3aec5e8b7aa0a36fa25e6d"
+    },
+    {
+      "label": "Right side",
+      "sha256": "66a97ad430dfdaef0e334a962b4745ab754faef689a4e4b299d365f04edc77ed"
+    },
+    {
+      "label": "Top",
+      "sha256": "a0cf81fc5a64cfd6808c8e367070d8848d46855119f0a4c9634f7234af12924f"
+    }
+  ],
+  "files": {
+    "backend/cards/woven-rattan-outdoor-armchair-reference.jpg": "4d746197c382cea2ae20dd2436f2b961c7f03424069801199615e445de820b39",
+    "social/woven-rattan-outdoor-armchair.jpg": "b0ba337a4d6ef029c6ef0d5a4612f75fc42197616de42a381c9e24252e294771",
+    "backend/tiles/woven-rattan-outdoor-armchair-192x160.webp": "e80a80fd32912c258d55132d9f5ba98f11c15498715d3c362606355c653a311c",
+    "backend/tiles/woven-rattan-outdoor-armchair-336x280.webp": "fdd4066a488c507de200b0e40da57022724f24792f3406ab00f79895aaca9561",
+    "backend/tiles/woven-rattan-outdoor-armchair-512x427.webp": "40f0a30a79f684b395a3677f9307803e7ceac9bce716dc8b0e14b2c0a2bddd25",
+    "backend/tiles/woven-rattan-outdoor-armchair-672x560.webp": "f67842ed2fa16857722caf61ee3e8c8a0ca7d4dc99887213ce22d800d70a0ab5"
+  }
+}

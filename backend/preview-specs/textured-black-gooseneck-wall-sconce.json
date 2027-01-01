@@ -1,0 +1,33 @@
+{
+  "id": "textured-black-gooseneck-wall-sconce",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "9092dfb5bdb56464d8016171fbb91987bab57b9975ed0325978ebc893342609c"
+    },
+    {
+      "label": "Detail",
+      "sha256": "4921c16f2aa8a6139b225644583f08c56faf74208f55dd3f06bd84422b053db2"
+    },
+    {
+      "label": "Front",
+      "sha256": "92537e11217cd228081687f5f432ef20a4dd53a68f1a3b0214ae3e93e14a3b95"
+    },
+    {
+      "label": "Right side",
+      "sha256": "1b236b7c3f5b9a46a6ad8ddcc5dacce0b17d0b7a2925c1138f4804de9d714608"
+    },
+    {
+      "label": "Underside",
+      "sha256": "c4bc855b28c478e30d7b797217d4ecab6624f3039588222999317246f17e96fb"
+    }
+  ],
+  "files": {
+    "backend/cards/textured-black-gooseneck-wall-sconce-reference.jpg": "b6afb5e6f80ba1d69444b7cc6658cea08a5606b85e7b6755f5a326494cc6ee48",
+    "social/textured-black-gooseneck-wall-sconce.jpg": "f636f43dd4c78ae0f05e08217dd7e622b42ffc2ddbffcfd1abce658bf6e8adda",
+    "backend/tiles/textured-black-gooseneck-wall-sconce-192x160.webp": "8d6a0597af8f89f35d24a49799aa5911f3481c1eeab1bc3bcbf7715e1ab7ff5c",
+    "backend/tiles/textured-black-gooseneck-wall-sconce-336x280.webp": "a91c2500067d0e20969e4e130d081f9e965d6a8c85887b4ea93da83099bfaf41",
+    "backend/tiles/textured-black-gooseneck-wall-sconce-512x427.webp": "9a3ed543f417d134417cb0b5bff119223ed346ad2b676551816245c5a369439c",
+    "backend/tiles/textured-black-gooseneck-wall-sconce-672x560.webp": "8993e78c55ba8e018bf36df3b07c5a5e4b02df427d0ea944bcdc213f5a961235"
+  }
+}
