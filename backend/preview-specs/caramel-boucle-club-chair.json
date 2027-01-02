@@ -1,0 +1,33 @@
+{
+  "id": "caramel-boucle-club-chair",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "f2e2496608d48ae66295b18a9f1d28c9aee52b518ca3a48ec5af17b618f1d36b"
+    },
+    {
+      "label": "Detail",
+      "sha256": "46a7d21a32507d65cdfafe5ccb3ac8fc507be1d448eb3d11f2d5554cbe7e0b05"
+    },
+    {
+      "label": "Front",
+      "sha256": "1f393197d428c4b7bc820ddda92f1750b5721a95a175c46d238096775b1a84cf"
+    },
+    {
+      "label": "Right side",
+      "sha256": "d882f9b4d48e849fe9d043f22d419eb0a521d83d65c17ad47b97425021e651f8"
+    },
+    {
+      "label": "Plan",
+      "sha256": "b196205c5947c00ca08ee9d692545f8a6bcc709d41d046659b746d5c4de2d045"
+    }
+  ],
+  "files": {
+    "backend/cards/caramel-boucle-club-chair-reference.jpg": "2554f1d5dd8f52b8f7f939d6e8ebcb8c33b26b9b9d8f00c25180d83f276a6dc4",
+    "social/caramel-boucle-club-chair.jpg": "7066a759454d25180d967fcd1c91f252de6721dba53fffc88902574a3e8730f1",
+    "backend/tiles/caramel-boucle-club-chair-192x160.webp": "78c7bbaee047f58e0b0b2b26bcfebf7e459b1578108232207d9a6dd9043b67a6",
+    "backend/tiles/caramel-boucle-club-chair-336x280.webp": "4769ab0080e4766f944cd57ec3c7cddad63e93167d0ceac7faf9d048661d56bf",
+    "backend/tiles/caramel-boucle-club-chair-512x427.webp": "5a23c71e16c1b79c430d28cc2b19565cc187e6cf1d6d0b4ace52173b73c9714b",
+    "backend/tiles/caramel-boucle-club-chair-672x560.webp": "abcfc099bdc972f2026cd201e21ed00bf0ed57455ebbedb3522dc14d11296a1f"
+  }
+}
