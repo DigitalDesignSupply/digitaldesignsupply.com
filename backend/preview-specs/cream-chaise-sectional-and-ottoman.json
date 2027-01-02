@@ -1,0 +1,33 @@
+{
+  "id": "cream-chaise-sectional-and-ottoman",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "9c7012b6ba1f1aa6840bab46538560c7a8a5b65118e6d708307975533c2e7dc5"
+    },
+    {
+      "label": "Detail",
+      "sha256": "b89e705cc399e5d423a287256fd37302faa75ecf0c58de8ad9c832584179d4d8"
+    },
+    {
+      "label": "Front",
+      "sha256": "51d553f442c59fdcd38b78fc51acdf6b2b2b19472a82a142f43e3b744b4893c7"
+    },
+    {
+      "label": "Right side",
+      "sha256": "4476a56ca006df5b9e84052d8890c0ceffb0fef0fe3911a4d9409e11f1f9ef02"
+    },
+    {
+      "label": "Plan",
+      "sha256": "f45e171f25066b28e2701167beb8491904deffea458c187fa60d6be675b25a13"
+    }
+  ],
+  "files": {
+    "backend/cards/cream-chaise-sectional-and-ottoman-reference.jpg": "3d4d698a35b9808de86e4cac452f2bf42809bf1e66b1c818efa3f6e1ae53de5c",
+    "social/cream-chaise-sectional-and-ottoman.jpg": "55d82460d7f2bedbfa66b550e8feb7530c3ff994a08ce56157e964d565a1a01f",
+    "backend/tiles/cream-chaise-sectional-and-ottoman-192x160.webp": "a328a3db385255c6a08edc0b27c3d69768e7a46314b3b962e12ef26e6ca66304",
+    "backend/tiles/cream-chaise-sectional-and-ottoman-336x280.webp": "1f970674fb9c5149eeb267525df8268752be0fe0c7a00111470e62ad4f6c5e70",
+    "backend/tiles/cream-chaise-sectional-and-ottoman-512x427.webp": "ab8d23e6d4182b86f35d396e3f8aa5bb72535724d603354c24e0081c88114d6b",
+    "backend/tiles/cream-chaise-sectional-and-ottoman-672x560.webp": "2c7d9c2c94b334fe8031621b62787c4a860440f29d90ed7decab2c4144fae1ae"
+  }
+}
