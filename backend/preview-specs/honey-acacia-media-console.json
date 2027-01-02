@@ -1,0 +1,33 @@
+{
+  "id": "honey-acacia-media-console",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "c7e094203dc5d53923f24b27322191beb0932c0184c934826439dcf324e59a58"
+    },
+    {
+      "label": "Detail",
+      "sha256": "00a1bd91a357809fd50d58ad3ce0c3afb53ffec146d5a4eb3e711ce604dfc1c9"
+    },
+    {
+      "label": "Front",
+      "sha256": "1a1670e633c60c8e0fb84ed134f8dfcc23596c08fa7fc230922c067587129ad3"
+    },
+    {
+      "label": "Right side",
+      "sha256": "d182a6ac9936fa9c4db927f0bcdeb0c0e8f61f2f59e3cc91a6a449b4c3a3a25e"
+    },
+    {
+      "label": "Rear",
+      "sha256": "421e67761452b765ededbaa41662d1607642397e4ce12be88c6e1675bb66b461"
+    }
+  ],
+  "files": {
+    "backend/cards/honey-acacia-media-console-reference.jpg": "69dbb421b06964dc7bf52dc1376e722f68efa9f09fde221ae876465ad5e15f36",
+    "social/honey-acacia-media-console.jpg": "777fdc4f39ddf9432bd065d3a0ab548eabc5ce7479cf8cf7b577fe6cf6d69607",
+    "backend/tiles/honey-acacia-media-console-192x160.webp": "f24d948675facafd51d8245d56769a2e2e6ea88c9edacb3b91d128cdf4982f10",
+    "backend/tiles/honey-acacia-media-console-336x280.webp": "bf0a6e29f30e7eb171f23ae4c28b9ff9c09b4f043da54d3dec9463ed5ee7f3b7",
+    "backend/tiles/honey-acacia-media-console-512x427.webp": "42ef242468db3864710b0a95e63296e2fee0ba14e9d28aa12cc3e144fe8a9b44",
+    "backend/tiles/honey-acacia-media-console-672x560.webp": "5ae5daeee93ca7110849d82a740651b1ec246226449d116ee0593defa81b9da1"
+  }
+}
