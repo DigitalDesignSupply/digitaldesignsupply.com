@@ -1,0 +1,33 @@
+{
+  "id": "green-swivel-barrel-chair",
+  "views": [
+    {
+      "label": "Three-quarter",
+      "sha256": "49d829454f5eb0aee2cc9371db50cf0cf43189eff869ae3252a591d4457585cd"
+    },
+    {
+      "label": "Detail",
+      "sha256": "a0489490ba46199b5cc62c3a08dc0767ca636498a25a326925b1e472507a61f8"
+    },
+    {
+      "label": "Front",
+      "sha256": "6e0c064aed2aa234c81e8a2bf263c421d38ce362cb4f3b6bb0e40c9fad39fb6b"
+    },
+    {
+      "label": "Right side",
+      "sha256": "bf8ffd69a20c92f72facf0f010ac2aa9b50578329a03d9469191c45bc7172161"
+    },
+    {
+      "label": "Plan",
+      "sha256": "c81fd978386d0fe34f2e22157cb16e751810fc58c939bd37f2a8779ccdb6830e"
+    }
+  ],
+  "files": {
+    "backend/cards/green-swivel-barrel-chair-reference.jpg": "dab26be9bbc9706d330001db818554af798c8ef4dd4a6d51f2e34f8e071049ac",
+    "social/green-swivel-barrel-chair.jpg": "8f4bf396fb8256f85aa39b08f1d28eb56760d330e1a8f4d195bbdd97a17cd71c",
+    "backend/tiles/green-swivel-barrel-chair-192x160.webp": "befdc251421be7c57c6ce70e592bc1f8c3f6c3321bd3c38a7f63ffffdd4d6736",
+    "backend/tiles/green-swivel-barrel-chair-336x280.webp": "8e5736b22baa90b9697ac08bfc1e64cc094c21c7654d6d82b2334e97300e9fad",
+    "backend/tiles/green-swivel-barrel-chair-512x427.webp": "c2bfa0e5c291b6cac45c84cd67d6bdc2821c894f2be231a16f821f9b017ce947",
+    "backend/tiles/green-swivel-barrel-chair-672x560.webp": "0b698dcf62ac4ba70e6bebedebf08f0627228de40bda5214afbc456bc8bd8d50"
+  }
+}
